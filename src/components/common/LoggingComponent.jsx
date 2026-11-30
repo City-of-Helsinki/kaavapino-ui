@@ -231,6 +231,7 @@ function LoggingComponent(props) {
               //Before this all values on fieldset that had been modified at somepoint were shown as changed every time
               filterFieldsetValues(option.newValue, option.oldValue);
             }
+            if (option.newValue === option.oldValue) return null;
             return (
               <Grid.Row key={listKey} as="li">
                 <Grid.Column width={14}>

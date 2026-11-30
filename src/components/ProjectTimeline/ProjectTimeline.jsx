@@ -203,7 +203,6 @@ function ProjectTimeline(props) {
     const drawableItems = []
     for (let i = 0; i < monthDates.length; i++) {
       const monthDate = monthDates[i]
-      console.log(monthDate)
       if (monthDate.milestone_types?.includes('inner_end')) innerEndDates.shift()
       const nextInnerEndDate = innerEndDates[0]?.milestoneDate ? dayjs(innerEndDates[0].milestoneDate) : null;
       let rendered = false
