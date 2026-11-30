@@ -1,11 +1,13 @@
 .timeline-graph-container {
+  --timeline-graph-background-color: #{$color-black-5};
+
   font-family: 'Helsinki Grotesk Medium', sans-serif;
   padding: 2.5rem 0rem 1.25rem 0rem;
   height: 11.125rem;
   margin-top: 1.25rem;
   overflow: hidden;
   position: relative;
-  background-color: $color-black-5;
+  background-color: var(--timeline-graph-background-color);
   
   .timeline-error-message {
     position: absolute;
@@ -96,9 +98,12 @@
         font-family: 'Helsinki Grotesk Medium', sans-serif;
         position: absolute;
         bottom: 1.75rem;
-        font-size: $size14;
-        width: 8rem;
+        font-size: $size16;
         color: $color-black-90;
+        inline-size: max-content;
+        writing-mode: horizontal-tb;
+        background-color: var(--timeline-graph-background-color);
+        line-height: 24px;
       }
       .deadline-milestone {
         .milestone-message {
@@ -106,6 +111,20 @@
           top: 2rem;
           line-height: normal;
           font-size: $size14;
+          display: flex;
+          flex-direction: column;
+          background-color: var(--timeline-graph-background-color);
+          color: $color-black-90;
+          line-height: 16px;
+          .milestone-message-label {
+            font-family: "Helsinki Grotesk Regular", sans-serif;
+            inline-size: max-content;
+            writing-mode: horizontal-tb;
+          }
+          .milestone-message-date {
+            inline-size: max-content;
+            writing-mode: horizontal-tb;
+          }
         }
         .milestone-icon {
           position: absolute;
@@ -194,12 +213,15 @@
           height: 4rem;
           border: 1px solid $color-metro;
           margin-top: -56px;
+          line-height: 16px;
           span {
-            left: 1.25rem;
-            top: 1rem;
+            position: relative;
+            left: $size4;
+            top: 2.5rem;
             color: $color-black-90;
             margin-top: -34px;
             font-weight: 700;
+            font-family: "Helsinki Grotesk Bold", sans-serif;
             font-size: $size14;
           }
         }
