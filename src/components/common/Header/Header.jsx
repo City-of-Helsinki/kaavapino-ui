@@ -6,19 +6,15 @@ import DocumentsPageHeader from './DocumentsPageHeader.jsx'
 import EditPageHeader from './EditPageHeader.jsx'
 import 'hds-core'
 import { useSelector } from 'react-redux'
-import { usersSelector } from '../../../selectors/userSelector.js'
+import { myUserSelector } from '../../../selectors/userSelector.js'
 import { authUserSelector } from '../../../selectors/authSelector.js'
 import PropTypes from 'prop-types'
 
 
 const Header = props => {
   const { t } = useTranslation()
-  const users = useSelector(state => usersSelector(state))
+  const currentUser = useSelector(state => myUserSelector(state))
   const user = useSelector(state => authUserSelector(state))
-
-  const currentUser = users.find(
-    item => user?.profile && item.id === user.profile.sub
-  )
 
   const currentEnv = process.env.REACT_APP_ENVIRONMENT
 
