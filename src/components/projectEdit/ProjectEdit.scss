@@ -68,7 +68,7 @@
   flex-direction: column;
   align-items: stretch;
   .timeline-graph-container {
-    background-color: transparent;
+    --timeline-graph-background-color: #{$color-white};
   }
 }
 
