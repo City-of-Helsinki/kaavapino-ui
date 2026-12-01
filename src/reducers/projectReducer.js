@@ -72,6 +72,9 @@ import {
   FETCH_ARCHIVED_PROJECTS_SUCCESSFUL,
   FETCH_ONHOLD_PROJECTS,
   FETCH_ONHOLD_PROJECTS_SUCCESSFUL,
+  FETCH_PROJECT_LIST_DEADLINES,
+  FETCH_PROJECT_LIST_DEADLINES_SUCCESSFUL,
+  FETCH_PROJECT_LIST_DEADLINES_FINISHED,
   SET_TOTAL_ARCHIVED_PROJECTS,
   SET_TOTAL_ONHOLD_PROJECTS,
   SET_ONHOLD_PROJECTS,
@@ -120,6 +123,9 @@ export const initialState = {
   onholdProjects: [],
   archivedProjects: [],
   loadingProjects: false,
+  // Project list timeline data keyed by project id: { [id]: { phase_start_date, deadlines } }
+  listDeadlines: {},
+  loadingListDeadlines: false,
   users: [],
   currentProject: null,
   currentProjectLoaded: false,
@@ -493,6 +499,7 @@ export const reducer = (state = initialState, action) => {
       }
     }
 
+    case LOCK_PROJECT_FIELD:
     case UNLOCK_PROJECT_FIELD: {
       return{
         ...state
@@ -506,64 +513,11 @@ export const reducer = (state = initialState, action) => {
       }
     }
 
-    case LOCK_PROJECT_FIELD: {
-      return{
-        ...state
-      }
-    }
-
-    case FETCH_PROJECTS: {
-      return {
-        ...state,
-        currentProject: null,
-        currentProjectLoaded: false,
-        loadingProjects: true,
-        projects: [],
-        ownProjects: [],
-        amountOfProjectsToIncrease: 10,
-        amountOfProjectsToShow: 10,
-        totalOnholdProjects: null,
-        totalArchivedProjects: null,
-        onholdProjects: [],
-        archivedProjects: []
-      }
-    }
-
-    case FETCH_OWN_PROJECTS: {
-      return {
-        ...state,
-        currentProject: null,
-        currentProjectLoaded: false,
-        loadingProjects: true,
-        projects: [],
-        ownProjects: [],
-        amountOfProjectsToIncrease: 10,
-        amountOfProjectsToShow: 10,
-        totalOnholdProjects: null,
-        totalArchivedProjects: null,
-        onholdProjects: [],
-        archivedProjects: []
-      }
-    }
-
-    case FETCH_ONHOLD_PROJECTS: {
-      return {
-        ...state,
-        currentProject: null,
-        currentProjectLoaded: false,
-        loadingProjects: true,
-        projects: [],
-        ownProjects: [],
-        amountOfProjectsToIncrease: 10,
-        amountOfProjectsToShow: 10,
-        totalOnholdProjects: null,
-        totalArchivedProjects: null,
-        onholdProjects: [],
-        archivedProjects: []
-      }
-    }
-
-    case FETCH_ARCHIVED_PROJECTS: {
+    case FETCH_PROJECTS:
+    case FETCH_OWN_PROJECTS:
+    case FETCH_ONHOLD_PROJECTS:
+    case FETCH_ARCHIVED_PROJECTS:
+    {
       return {
         ...state,
         currentProject: null,
@@ -628,7 +582,27 @@ export const reducer = (state = initialState, action) => {
         totalOwnProjects: null,
         totalProjects: null,
         totalOnholdProjects: null,
-        totalArchivedProjects: null
+        totalArchivedProjects: null,
+        listDeadlines: {},
+        loadingListDeadlines: false
+      }
+    }
+    case FETCH_PROJECT_LIST_DEADLINES: {
+      return {
+        ...state,
+        loadingListDeadlines: true
+      }
+    }
+    case FETCH_PROJECT_LIST_DEADLINES_SUCCESSFUL: {
+      return {
+        ...state,
+        listDeadlines: { ...state.listDeadlines, ...action.payload }
+      }
+    }
+    case FETCH_PROJECT_LIST_DEADLINES_FINISHED: {
+      return {
+        ...state,
+        loadingListDeadlines: false
       }
     }
     case CLEAR_EXTERNAL_DOCUMENTS: {

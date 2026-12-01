@@ -7,7 +7,8 @@ import {
   fetchArchivedProjects,
   createProject,
   clearProjects,
-  getProjectsOverviewFilters
+  getProjectsOverviewFilters,
+  fetchProjectListDeadlines
 } from '../../actions/projectActions'
 import { fetchProjectSubtypes } from '../../actions/projectTypeActions'
 import { fetchUsers } from '../../actions/userActions'
@@ -61,6 +62,8 @@ class ProjectListPage extends Component {
       tabName:"modified_at",
       tabDir:0
     }
+    // Ids of the visible projects whose deadlines were last requested
+    this.deadlinesRequestKey = null
   }
 
   getTabConfig = () => ({
@@ -122,6 +125,31 @@ class ProjectListPage extends Component {
     }
     if (prevProps.users !== this.props.users) {
       this.handleUsersListUpdate()
+    }
+    this.fetchDeadlinesForVisibleProjects()
+  }
+
+  getVisibleTabKey = () => {
+    const isExpert = authUtils.isExpert(this.props.currentUserId, this.props.users)
+    return isExpert ? this.state.activeTab : 'all'
+  }
+
+  fetchDeadlinesForVisibleProjects = () => {
+    const items = this.getTabConfig()[this.getVisibleTabKey()]?.items || []
+    if (items.length === 0) {
+      // List was cleared or is being reloaded; request again once the new items arrive
+      this.deadlinesRequestKey = null
+      return
+    }
+    if (!this.state.showGraph) {
+      return
+    }
+    const ids = items.map(project => project.id)
+    // Sorted so that client-side re-sorting of the same page doesn't trigger a new request
+    const requestKey = [...ids].sort((a, b) => a - b).join(',')
+    if (requestKey !== this.deadlinesRequestKey) {
+      this.deadlinesRequestKey = requestKey
+      this.props.fetchProjectListDeadlines(ids)
     }
   }
 
@@ -228,7 +256,7 @@ class ProjectListPage extends Component {
     } = this.props
 
     const isExpert = authUtils.isExpert(currentUserId, users)
-    const tabKey = isExpert ? this.state.activeTab : 'all';
+    const tabKey = this.getVisibleTabKey()
     return (
       <Tabs>
         <Tabs.TabPanel>{this.getProjectsPanel(tabKey, isExpert)}</Tabs.TabPanel>
@@ -310,7 +338,13 @@ class ProjectListPage extends Component {
     this.fetchProjectsByTabKey(this.state.activeTab, index, this.state.tabName, this.state.tabDir)
   }
 
-  toggleGraph = () => this.setState(prev => ({ showGraph: !prev.showGraph }))
+  toggleGraph = () => {
+    if (!this.state.showGraph) {
+      // Always fetch fresh deadlines when timelines are turned on (done in componentDidUpdate)
+      this.deadlinesRequestKey = null
+    }
+    this.setState(prev => ({ showGraph: !prev.showGraph }))
+  }
 
   fetchProjectsByTabKey = (tabKey, pageIndex, name, dir) => {
     const fetchFunction = this.getTabConfig()[tabKey]?.fetch
@@ -436,7 +470,8 @@ const mapDispatchToProps = {
   fetchProjectSubtypes,
   clearProjects,
   fetchArchivedProjects,
-  fetchOnholdProjects
+  fetchOnholdProjects,
+  fetchProjectListDeadlines
 }
 
 ProjectListPage.propTypes = {
@@ -461,6 +496,7 @@ ProjectListPage.propTypes = {
   fetchOwnProjects: PropTypes.func,
   fetchOnholdProjects: PropTypes.func,
   fetchArchivedProjects: PropTypes.func,
+  fetchProjectListDeadlines: PropTypes.func,
   createProject: PropTypes.func,
   history: PropTypes.object
 }

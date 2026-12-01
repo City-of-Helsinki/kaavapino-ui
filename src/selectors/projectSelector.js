@@ -62,6 +62,16 @@ export const loadingProjectsSelector = createSelector(
   ({ loadingProjects }) => loadingProjects
 )
 
+export const projectListDeadlinesSelector = createSelector(
+  selectProject,
+  ({ listDeadlines }) => listDeadlines
+)
+
+export const loadingProjectListDeadlinesSelector = createSelector(
+  selectProject,
+  ({ loadingListDeadlines }) => loadingListDeadlines
+)
+
 export const currentProjectSelector = createSelector(
   selectProject,
   project => project.currentProject || null

@@ -83,6 +83,9 @@ export const FETCH_ONHOLD_PROJECTS = "Fetch onhold projects"
 export const FETCH_ONHOLD_PROJECTS_SUCCESSFUL = "Fetch onhold projects successful"
 export const FETCH_ARCHIVED_PROJECTS = "Fetch archived projects"
 export const FETCH_ARCHIVED_PROJECTS_SUCCESSFUL = "Fetch arcvhived projects successful"
+export const FETCH_PROJECT_LIST_DEADLINES = "Fetch project list deadlines"
+export const FETCH_PROJECT_LIST_DEADLINES_SUCCESSFUL = "Fetch project list deadlines successful"
+export const FETCH_PROJECT_LIST_DEADLINES_FINISHED = "Fetch project list deadlines finished"
 export const SET_TOTAL_ARCHIVED_PROJECTS = "Set total archived projects"
 export const SET_TOTAL_ONHOLD_PROJECTS = "Set total onhold projects"
 export const SET_ONHOLD_PROJECTS = "Set onhold projects"
@@ -271,6 +274,18 @@ export const fetchProjectsSuccessful = projects => ({
 })
 export const clearProjects = () => ({
   type: CLEAR_PROJECTS
+})
+export const fetchProjectListDeadlines = ids => ({
+  type: FETCH_PROJECT_LIST_DEADLINES,
+  payload: ids
+})
+// deadlinesById: { [projectId]: { phase_start_date, deadlines } }
+export const fetchProjectListDeadlinesSuccessful = deadlinesById => ({
+  type: FETCH_PROJECT_LIST_DEADLINES_SUCCESSFUL,
+  payload: deadlinesById
+})
+export const fetchProjectListDeadlinesFinished = () => ({
+  type: FETCH_PROJECT_LIST_DEADLINES_FINISHED
 })
 
 export const setProjects = projects => ({ type: SET_PROJECTS, payload: projects })

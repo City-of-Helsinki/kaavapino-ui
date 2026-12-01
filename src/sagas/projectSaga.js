@@ -1,8 +1,8 @@
 import React from 'react'
 import axios from 'axios'
 import { eventChannel } from 'redux-saga';
-import { take, takeLatest, put, all, call, select, takeEvery, delay, race } from 'redux-saga/effects'
-import { isEqual, isEmpty } from 'lodash'
+import { take, takeLatest, put, all, call, select, takeEvery, delay, race, cancelled } from 'redux-saga/effects'
+import { isEqual, isEmpty, chunk } from 'lodash'
 import { push } from 'connected-react-router'
 import {
   editFormSelector,
@@ -49,6 +49,10 @@ import {
   UNLOCK_ALL_FIELDS,
   FETCH_PROJECTS,
   FETCH_OWN_PROJECTS,
+  CLEAR_PROJECTS,
+  FETCH_PROJECT_LIST_DEADLINES,
+  fetchProjectListDeadlinesSuccessful,
+  fetchProjectListDeadlinesFinished,
   fetchProjectsSuccessful,
   fetchOwnProjectsSuccessful,
   fetchProjectSuccessful,
@@ -179,6 +183,7 @@ export default function* projectSaga() {
     takeLatest(SET_POLL, setPoll),
     takeLatest(FETCH_PROJECTS, fetchProjects),
     takeLatest(FETCH_OWN_PROJECTS, fetchOwnProjects),
+    takeLatest(FETCH_PROJECT_LIST_DEADLINES, fetchProjectListDeadlinesSaga),
     takeLatest(FETCH_PROJECT_DEADLINES, fetchProjectDeadlines),
     takeLatest(INITIALIZE_PROJECT, initializeProject),
     takeLatest(CREATE_PROJECT, createProject),
@@ -523,6 +528,46 @@ function* fetchProjectDeadlines({ payload: projectId }) {
     yield put(fetchProjectDeadlinesSuccessful(deadlines))
   } catch (e) {
     yield put(error(e))
+  }
+}
+
+// Projects per deadlines request (backend allows at most 100)
+const DEADLINE_BATCH_SIZE = 5
+
+function* fetchProjectListDeadlinesSaga(action) {
+  // Results from a list that has been cleared (filters changed / page left) must not be stored
+  yield race({
+    fetch: call(fetchProjectListDeadlines, action),
+    clear: take(CLEAR_PROJECTS)
+  })
+}
+
+export function* fetchProjectListDeadlines({ payload: ids }) {
+  try {
+    const uniqueIds = [...new Set(ids || [])]
+    let firstError = null
+    for (const batch of chunk(uniqueIds, DEADLINE_BATCH_SIZE)) {
+      const batchError = yield call(fetchProjectListDeadlinesBatch, batch)
+      firstError = firstError || batchError
+    }
+    // Report only one error even if several batches failed
+    if (firstError) {
+      yield put(error(firstError))
+    }
+  } finally {
+    if (!(yield cancelled())) {
+      yield put(fetchProjectListDeadlinesFinished())
+    }
+  }
+}
+
+function* fetchProjectListDeadlinesBatch(ids) {
+  try {
+    const deadlinesById = yield call(projectApi.get, { query: { ids: ids.join(',') } }, 'deadlines/')
+    yield put(fetchProjectListDeadlinesSuccessful(deadlinesById))
+    return null
+  } catch (e) {
+    return e.response && e.response.status !== 404 ? e : null
   }
 }
 

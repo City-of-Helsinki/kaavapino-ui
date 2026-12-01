@@ -9,7 +9,9 @@ import { phasesSelector } from '../../selectors/phaseSelector'
 import {
   loadingProjectsSelector,
   pollingProjectsSelector,
-  amountOfProjectsToIncreaseSelector
+  amountOfProjectsToIncreaseSelector,
+  projectListDeadlinesSelector,
+  loadingProjectListDeadlinesSelector
 } from '../../selectors/projectSelector'
 import ListHeader from './ListHeader.jsx'
 import ListItem from './ListItem.jsx'
@@ -93,7 +95,9 @@ class List extends Component {
       toggleSearch,
       isExpert,
       modifyProject,
-      sortField
+      sortField,
+      listDeadlines,
+      loadingListDeadlines
     } = this.props
 
     const items = this.props.items
@@ -103,8 +107,10 @@ class List extends Component {
 
     items.forEach(
       (
-        { attribute_data, name, id, user, subtype, phase, pino_number, deadlines, onhold, modified_at }
+        { attribute_data, name, id, user, subtype, phase, pino_number, onhold, modified_at }
       ) => {
+        const deadlines = listDeadlines?.[id]?.deadlines
+        const loadingDeadlines = !deadlines && !!loadingListDeadlines
         const listItem = {
           name,
           projectId: attribute_data['hankenumero'] || '-',
@@ -125,6 +131,7 @@ class List extends Component {
             phases={phases}
             isExpert={isExpert}
             deadlines={deadlines}
+            loadingDeadlines={loadingDeadlines}
             onhold={onhold}
             attribute_data={attribute_data}
           />
@@ -159,7 +166,11 @@ class List extends Component {
         
         rowObject2[nameField] = this.props.showGraph && (
           <span className="project-list-item-graph"> 
-            <ProjectTimeline deadlines={deadlines} projectView={true} onhold={onhold} attribute_data={attribute_data}/>
+            {loadingDeadlines ? (
+              <LoadingSpinner small className="timeline-loader" theme={{ '--spinner-color': '#0000BF' }} />
+            ) : (
+              <ProjectTimeline deadlines={deadlines} projectView={true} onhold={onhold} attribute_data={attribute_data}/>
+            )}
           </span>
         )
         rowObject2.pino_number = `${listItem.pino_number}-graph`
@@ -241,7 +252,9 @@ const mapStateToProps = state => ({
   phases: phasesSelector(state),
   loadingProjects: loadingProjectsSelector(state),
   pollingProjects: pollingProjectsSelector(state),
-  amountOfProjectsToIncrease: amountOfProjectsToIncreaseSelector(state)
+  amountOfProjectsToIncrease: amountOfProjectsToIncreaseSelector(state),
+  listDeadlines: projectListDeadlinesSelector(state),
+  loadingListDeadlines: loadingProjectListDeadlinesSelector(state)
 })
 
 List.propTypes = {
@@ -256,6 +269,8 @@ List.propTypes = {
   t: PropTypes.func,
   newProjectTab: PropTypes.string,
   loadingProjects: PropTypes.bool,
+  listDeadlines: PropTypes.object,
+  loadingListDeadlines: PropTypes.bool,
   phases: PropTypes.array,
   searchOpen: PropTypes.bool,
   toggleSearch: PropTypes.func
