@@ -1448,6 +1448,8 @@ function* changeProjectPhase({ payload: phase }) {
       )
       window.scrollTo(0, 0);
       yield put(changeProjectPhaseSuccessful(updatedProject))
+    } else {
+      yield put(changeProjectPhaseFailure())
     }
   } catch (e) {
     yield put(error(e))
