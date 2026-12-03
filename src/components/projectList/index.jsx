@@ -141,9 +141,6 @@ class ProjectListPage extends Component {
       this.deadlinesRequestKey = null
       return
     }
-    if (!this.state.showGraph) {
-      return
-    }
     const ids = items.map(project => project.id)
     // Sorted so that client-side re-sorting of the same page doesn't trigger a new request
     const requestKey = [...ids].sort((a, b) => a - b).join(',')
@@ -338,13 +335,7 @@ class ProjectListPage extends Component {
     this.fetchProjectsByTabKey(this.state.activeTab, index, this.state.tabName, this.state.tabDir)
   }
 
-  toggleGraph = () => {
-    if (!this.state.showGraph) {
-      // Always fetch fresh deadlines when timelines are turned on (done in componentDidUpdate)
-      this.deadlinesRequestKey = null
-    }
-    this.setState(prev => ({ showGraph: !prev.showGraph }))
-  }
+  toggleGraph = () => this.setState(prev => ({ showGraph: !prev.showGraph }))
 
   fetchProjectsByTabKey = (tabKey, pageIndex, name, dir) => {
     const fetchFunction = this.getTabConfig()[tabKey]?.fetch
