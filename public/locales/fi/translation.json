@@ -263,7 +263,8 @@
     "load": "Lataa",
     "cancel": "Peruuta",
     "remove": "Poista",
-    "file-name":"Tiedostonimi: "
+    "file-name":"Tiedostonimi: ",
+    "invalid-image-type": "Valitse PNG- tai JPG-kuva."
 
   },
   "map": {

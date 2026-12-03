@@ -27,7 +27,8 @@ class File extends Component {
       current,
       uploading: false,
       reading: false,
-      isThisFieldSaving: false
+      isThisFieldSaving: false,
+      uploadError: null
     }
     this.inputRef = React.createRef()
     if (props.image) {
@@ -127,6 +128,13 @@ class File extends Component {
     if (!file) {
       return
     }
+    if (!['image/png', 'image/jpeg'].includes(file.type)) {
+      this.inputRef.current.value = ''
+      this.setState({ uploadError: this.props.t('file.invalid-image-type') })
+      return
+    }
+    this.setState({ uploadError: null })
+
     const path = e.target.value.split('\\')
     const onCompleted = () => {
       this.setState({ current: path[path.length - 1], reading: true })
@@ -235,7 +243,6 @@ class File extends Component {
           type="file"
           onChange={this.onChangeFile}
           disabled={isDisabled || this.props.saving}
-          // Limit to png, jpg/jpeg
           accept="image/png, image/jpeg"
         />
         {uploading && <Progress percent={percentCompleted} progress indicating />}
@@ -254,7 +261,7 @@ class File extends Component {
           </>
         }
         </div>
-        <NetworkErrorState fieldName={field.name} />
+        <NetworkErrorState fieldName={field.name} validationError={this.state.uploadError} />
       </div>
     )
   }
