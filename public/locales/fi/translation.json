@@ -257,8 +257,8 @@
   "file": {
     "remove-question": "Oletko varma, että haluat poistaa tiedoston {{current}}",
     "loading": "Ladataan...",
-    "choose-file": "Valitse tiedosto",
-    "change-file":"Vaihda tiedosto",
+    "choose-file": "Lisää kuva",
+    "change-file":"Vaihda kuva",
     "preview":"Esikatsele",
     "load": "Lataa",
     "cancel": "Peruuta",

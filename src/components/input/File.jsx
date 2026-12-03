@@ -235,6 +235,8 @@ class File extends Component {
           type="file"
           onChange={this.onChangeFile}
           disabled={isDisabled || this.props.saving}
+          // Limit to png, jpg/jpeg
+          accept="image/png, image/jpeg"
         />
         {uploading && <Progress percent={percentCompleted} progress indicating />}
         {filePreview}
