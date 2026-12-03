@@ -63,7 +63,7 @@ const FieldsetField = ({
   let title = field.character_limit
     ? t('project.fieldset-title', { label: field.label, max: field.character_limit })
     : field.label;
-  title += field?.required ? '*' : '';
+  title += field?.required ? ' *' : '';
 
   const errorText = required ? t('project.required-field') : syncError;
 

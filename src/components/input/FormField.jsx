@@ -206,29 +206,11 @@ const FormField = ({
       type: 'checkbox'
     }
     return (
-      <Form.Field
-        className={`checkbox-container small-margin'} ${showError ? 'error' : ''}`}
-      >
-        <Label>
+      <div className={`checkbox-container ${showError ? 'error' : ''}`}>
+        <label>
           <span className="checkbox">{renderField(newProps)}</span>
-        </Label>
-      </Form.Field>
-    )
-  }
-
-  const renderOnHoldCheckbox = () => {
-    const newProps = {
-      ...field,
-      type: 'checkbox-onhold'
-    }
-    return (
-      <Form.Field
-        className={`checkbox-container small-margin'} ${showError ? 'error' : ''}`}
-      >
-        <Label>
-          <span className="checkbox">{renderField(newProps)}</span>
-        </Label>
-      </Form.Field>
+        </label>
+      </div>
     )
   }
 
@@ -250,7 +232,7 @@ const FormField = ({
       : field.label)
 
     if (field.required || (isFieldset && projectUtils.isFieldSetRequired(field?.fieldset_attributes))) {
-      title += '*'
+      title += ' *'
     }
 
     const assistiveText = field.assistive_text
@@ -270,8 +252,8 @@ const FormField = ({
     }
 
     const LabelContainerAs = field.as === 'fieldset' ? 'legend' : 'div';
+    const LabelAs = field.as === 'fieldset' ? 'div' : 'label'
     return (
-
       <Form.Field
         id={field.name}
         className={`input-container ${isOneLineField ? 'small-margin' : ''} ${
@@ -282,7 +264,7 @@ const FormField = ({
         {!isOneLineField && !timetableBoolean && (
           <LabelContainerAs className='input-header-container'>
             <div className="input-header">
-              <Label
+              <LabelAs
                 as={field.as === "fieldset" ? "div" : "label"}
                 htmlFor={field.as === "fieldset" ? undefined : field.name}
                 className={`input-title${required ? ' highlight' : ''} ${field.type === "info_fieldset" ? ' hide' : ''}`}
@@ -291,7 +273,7 @@ const FormField = ({
                 { showLockMessage &&
                   <InputLockedMessage t={t} lockStatus={lockStatus} />
                 }
-              </Label>
+              </LabelAs>
             </div>
             <div className="input-header-icons">
             {!isReadOnly && (

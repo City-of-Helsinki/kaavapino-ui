@@ -21,6 +21,15 @@
       flex-flow: column;
       height: 100%;
       font-weight: 500;
+      font-family: "Helsinki Grotesk Medium", sans-serif !important;
+      background-color: transparent !important; 
+      color: $black1 !important;
+      font-size: $size16 !important;
+      letter-spacing: 0 !important;
+      line-height: $size24 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transition: none !important;
     }
     .hide{
       display: none;
@@ -1147,11 +1156,13 @@
   align-items: center;
   justify-content: flex-start;
   padding-top: 4px;
+
   .link-button {
-    margin-left: $size20;
-    svg{
-      color: $white;
-      margin-left: 4px;
+    margin-left: 1rem;
+    padding-left: $size14;
+    padding-right: $size14;
+    &:disabled {
+      opacity: 1 !important; // Override semantic-ui
     }
   }
 
@@ -1160,22 +1171,8 @@
     min-width: 300px;
   }
 
-  svg {
-    color: $color-white;
-  }
-
-  .link-status {
-    margin-left: $size20;
-    height: 49px;
-    color: $color-success;
-  }
-
-  .error ~ svg {
-    color: $color-error;
-  }
-
   .error-text {
-    width: 100%;
+    width: 328px;
     margin-top: $size8;
     margin-left: 0;
   }
@@ -1687,6 +1684,7 @@
 
 .link-input-wrapper {
   position: relative;
+  width: 328px;
   
   .link-spinner-overlay {
     position: absolute;
@@ -1710,6 +1708,12 @@
     border: none !important;
     opacity: 1 !important;
     pointer-events: auto !important;
+  }
+
+  .error {
+    input[type="text"],input[type="text"]:hover {
+      border-color: $color-error !important;
+    }
   }
   
   &.has-network-error {

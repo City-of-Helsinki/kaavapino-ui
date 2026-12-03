@@ -1,8 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { TextInput } from 'hds-react'
+import { TextInput, Button, IconLinkExternal } from 'hds-react'
 import isUrl from 'is-url'
 import ipRegex from 'ip-regex'
-import { IconCross, IconCheck, Button, IconLink } from 'hds-react'
 import { useSelector,useDispatch } from 'react-redux'
 import { savingSelector, lastModifiedSelector, lastSavedSelector } from '../../selectors/projectSelector'
 import { useTranslation } from 'react-i18next';
@@ -168,18 +167,13 @@ const Link = props => {
         {!multipleLinks && (
         <Button
           className="link-button"
-          disabled={!isLinkValid || props.disabled || saving || shouldDisableForErrors || isThisFieldSaving || isThisFieldNetworkError}
-          iconLeft={<IconLink />}
+          disabled={!isLinkValid || !currentValue || props.disabled || saving || shouldDisableForErrors || isThisFieldSaving || isThisFieldNetworkError}
+          iconRight={<IconLinkExternal />}
           onClick={openLink}
+          variant="supplementary"
         >
-          {t('project.open')}
+          {t('project.open-link')}
         </Button>
-        )}
-        {!multipleLinks && currentValue && isLinkValid && (
-        <IconCheck className="link-status" size="l" color="green" />
-        )}
-        {!multipleLinks && !isLinkValid && currentValue && currentValue.length > 0 && (
-        <IconCross className="link-status" size="l" color="red" />
         )}
         {!isLinkValid && currentValue && !multipleLinks && (
         <div className="error-text">{t('project.link-is-broken')}</div>

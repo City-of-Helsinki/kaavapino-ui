@@ -14,7 +14,7 @@ const InfoContent = props => {
     let count = 1;
     for (const link of props.link.split(';')){
       linkComponents.push(
-        <div className='link-container' key={count}>
+        <div className='info-link-container' key={count}>
           <Link className="link-underlined" to={{pathname:link}} target="_blank">
             {t('project.more-info') + (count>1 ? ` ${count}` : '')}
             <IconLinkExternal size="xs" aria-hidden="true" />
