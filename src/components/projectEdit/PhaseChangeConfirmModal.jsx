@@ -7,7 +7,13 @@ import { useTranslation } from 'react-i18next'
 import { focusTrapOnTabPressed } from '../project/projectModalUtils';
 import PropTypes from 'prop-types'
 
-const PhaseChangeConfirmModal = ({ open, callback, notLastPhase, currentProject }) => {
+const PhaseChangeConfirmModal = ({
+  open,
+  callback,
+  notLastPhase,
+  currentProject,
+  changingPhase
+}) => {
   const { t } = useTranslation()
 
   useEffect(() => {
@@ -45,11 +51,23 @@ const PhaseChangeConfirmModal = ({ open, callback, notLastPhase, currentProject 
       </Modal.Content>
       <Modal.Actions>
         <div className="form-buttons">
-          <Button id="confirm-phase-end-modal-cancel" variant="secondary" onClick={() => callback(false)}>
+          <Button
+            id="confirm-phase-end-modal-cancel"
+            variant="secondary"
+            disabled={changingPhase}
+            onClick={() => callback(false)}
+          >
             {t('common.cancel')}
           </Button>
-          <Button id="confirm-phase-end-modal-continue" variant="primary" onClick={() => callback(true)}>
-          {t('common.continue')}
+          <Button
+            id="confirm-phase-end-modal-continue"
+            variant="primary"
+            isLoading={changingPhase}
+            loadingText={t('loading')}
+            disabled={changingPhase}
+            onClick={() => callback(true)}
+          >
+            {t('common.continue')}
           </Button>
         </div>
       </Modal.Actions>
@@ -65,7 +83,8 @@ PhaseChangeConfirmModal.propTypes = {
   open: PropTypes.bool.isRequired,
   callback: PropTypes.func.isRequired,
   notLastPhase: PropTypes.bool.isRequired,
-  currentProject: PropTypes.object
+  currentProject: PropTypes.object,
+  changingPhase: PropTypes.bool
 }
 
 export default connect(mapStateToProps, null)(PhaseChangeConfirmModal)

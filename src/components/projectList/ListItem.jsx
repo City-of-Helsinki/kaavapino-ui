@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Popup } from 'semantic-ui-react'
+import { LoadingSpinner } from 'hds-react'
 import ProjectTimeline from '../ProjectTimeline/ProjectTimeline'
 import { truncate } from 'lodash'
 import Status from '../common/Status'
@@ -11,6 +12,7 @@ const MAX_PROJECT_NAME_LENGTH = 30
 const ListItem = ({
   showGraph,
   deadlines,
+  loadingDeadlines,
   onhold,
   item: {
     phaseName,
@@ -56,7 +58,11 @@ const ListItem = ({
       </div>
       {showGraph && (
         <div className="project-list-item-graph">
-          <ProjectTimeline deadlines={deadlines} projectView={true} onhold={onhold} attribute_data={attribute_data} />
+          {loadingDeadlines ? (
+            <LoadingSpinner small className="timeline-loader" theme={{ '--spinner-color': '#0000BF' }} />
+          ) : (
+            <ProjectTimeline deadlines={deadlines} projectView={true} onhold={onhold} attribute_data={attribute_data} />
+          )}
         </div>
       )}
     </div>
@@ -66,6 +72,7 @@ const ListItem = ({
 ListItem.propTypes = {
   showGraph : PropTypes.bool,
   deadlines: PropTypes.array,
+  loadingDeadlines: PropTypes.bool,
   onhold: PropTypes.bool,
   attribute_data: PropTypes.object,
   item: PropTypes.shape({

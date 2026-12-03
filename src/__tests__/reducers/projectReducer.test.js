@@ -19,7 +19,11 @@ import {
   PROJECT_FILE_UPLOAD_SUCCESSFUL,
   PROJECT_FILE_REMOVE_SUCCESSFUL,
   PROJECT_SET_CHECKING,
-  UPDATE_DATE_TIMELINE
+  UPDATE_DATE_TIMELINE,
+  CLEAR_PROJECTS,
+  FETCH_PROJECT_LIST_DEADLINES,
+  FETCH_PROJECT_LIST_DEADLINES_SUCCESSFUL,
+  FETCH_PROJECT_LIST_DEADLINES_FINISHED
 } from '../../actions/projectActions'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
@@ -149,6 +153,35 @@ describe('project reducer', () => {
       ...initialState,
       loadingProjects: true
     })
+  })
+
+  it('should merge project list deadlines by project id', () => {
+    const state = {
+      ...initialState,
+      listDeadlines: { 1: { deadlines: ['old'] }, 2: { deadlines: ['two'] } }
+    }
+    const nextState = project(state, {
+      type: FETCH_PROJECT_LIST_DEADLINES_SUCCESSFUL,
+      payload: { 1: { deadlines: ['new'] }, 3: { deadlines: [] } }
+    })
+    expect(nextState.listDeadlines).toEqual({
+      1: { deadlines: ['new'] },
+      2: { deadlines: ['two'] },
+      3: { deadlines: [] }
+    })
+  })
+
+  it('should track project list deadlines loading and reset it on CLEAR_PROJECTS', () => {
+    let state = project(initialState, { type: FETCH_PROJECT_LIST_DEADLINES, payload: [1] })
+    expect(state.loadingListDeadlines).toBe(true)
+    expect(project(state, { type: FETCH_PROJECT_LIST_DEADLINES_FINISHED }).loadingListDeadlines).toBe(false)
+
+    state = project(
+      { ...state, listDeadlines: { 1: { deadlines: [] } } },
+      { type: CLEAR_PROJECTS }
+    )
+    expect(state.listDeadlines).toEqual({})
+    expect(state.loadingListDeadlines).toBe(false)
   })
 
   it('should handle FETCH_PROJECT_SUCCESSFUL', () => {

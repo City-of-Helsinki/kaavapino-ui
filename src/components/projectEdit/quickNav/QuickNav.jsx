@@ -13,6 +13,7 @@ export default function QuickNav({
   saveProjectBase,
   handleCheck,
   saving,
+  changingPhase,
   isCurrentPhase,
   changePhase,
   notLastPhase,
@@ -282,6 +283,7 @@ export default function QuickNav({
       } else {
         saveProjectBase({ archived: true })
       }
+      return
     }
     setVerifying(false)
     setValidationOk(false)
@@ -487,6 +489,7 @@ export default function QuickNav({
           callback={phaseCallback}
           open={verifying}
           notLastPhase={notLastPhase}
+          changingPhase={changingPhase}
         />
       )}
       {isAdmin && !notLastPhase && allowPhaseClose && (
@@ -494,6 +497,7 @@ export default function QuickNav({
           callback={phaseCallback}
           open={verifying}
           notLastPhase={notLastPhase}
+          changingPhase={changingPhase}
         />
       )}
     </div>
@@ -505,6 +509,7 @@ QuickNav.propTypes = {
   saveProjectBase: PropTypes.func,
   handleCheck: PropTypes.func,
   saving: PropTypes.bool,
+  changingPhase: PropTypes.bool,
   isCurrentPhase: PropTypes.bool,
   changePhase: PropTypes.func,
   notLastPhase: PropTypes.bool,

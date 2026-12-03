@@ -5,6 +5,7 @@ import PropTypes from 'prop-types'
 import { history } from '../store'
 import { connect } from 'react-redux'
 import { logout } from '../actions/authActions'
+import { fetchMyUser } from '../actions/userActions'
 import { fetchPhases } from '../actions/phaseActions'
 import { fetchProjectTypes } from '../actions/projectTypeActions'
 import { initApiRequest } from '../actions/apiActions'
@@ -86,6 +87,7 @@ class App extends Component {
   }
 
   fetchBootstrapData() {
+    this.props.fetchMyUser()
     this.props.fetchPhases()
     this.props.fetchProjectTypes()
   }
@@ -206,12 +208,14 @@ App.propTypes = {
   logout: PropTypes.func,
   fetchPhases: PropTypes.func,
   fetchProjectTypes: PropTypes.func,
+  fetchMyUser: PropTypes.func,
   initApiRequest: PropTypes.func,
   t: PropTypes.func
 }
 
 const mapDispatchToProps = {
   logout,
+  fetchMyUser,
   fetchPhases,
   fetchProjectTypes,
   initApiRequest
