@@ -1705,7 +1705,7 @@
   input[type="text"]:disabled {
     background-color: #E6E6E6 !important;
     color: #808080 !important; // NOSONAR - WCAG 1.4.3 exempts disabled/inactive UI components from contrast requirements
-    border: none !important;
+    border-color: #E6E6E6 !important;
     opacity: 1 !important;
     pointer-events: auto !important;
   }
