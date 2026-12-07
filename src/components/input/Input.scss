@@ -4,9 +4,10 @@
   .input-header-container{
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    padding-bottom: 4px;
+    align-items: center;
+    margin-bottom: 4px;
     margin-top: 20px;
+    min-height: 34px;
   }
   .input-header {
     align-items: center;
