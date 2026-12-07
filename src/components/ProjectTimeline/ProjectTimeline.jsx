@@ -229,7 +229,8 @@ function ProjectTimeline(props) {
     let showMessage = null;
     let milestoneType = [];
     let listKey = 0;
-    const square_color = monthDate.midpoint?.phase_name === "Tarkistettu ehdotus" ? "white" : "black";
+    const phaseName = monthDate.milestone_phase_name ?? monthDate.midpoint?.phase_name
+    const square_color = phaseName === "Tarkistettu ehdotus" ? "white" : "black";
     monthDate.milestone_types.forEach(milestone_type => {
       switch (milestone_type) {
         case 'dashed_start':
@@ -267,7 +268,7 @@ function ProjectTimeline(props) {
           } else {
             let dateRangeString = `${date.date()}.${date.month() + 1}`;
             if (nextInnerEndDate) dateRangeString += `-${nextInnerEndDate.date()}.${nextInnerEndDate.month() + 1}`;
-            const labelKey = `deadlines.${monthDate.midpoint.phase_name === "Ehdotus" ? 'proposal-shown' : 'shown'}`
+            const labelKey = `deadlines.${phaseName === "Ehdotus" ? 'proposal-shown' : 'shown'}`
             showMessage = (
               <div
                 className={`milestone-message ${monthDate.milestone_space < 6 ? 'under' : ''

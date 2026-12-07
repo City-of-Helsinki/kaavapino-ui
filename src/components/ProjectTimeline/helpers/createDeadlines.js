@@ -340,6 +340,7 @@ function createMilestones(inputMonths, deadlines) {
           monthDates[monthIndex].milestone = true
           monthDates[monthIndex].milestoneDate = date.format('YYYY-MM-DD')
           monthDates[monthIndex].milestone_types = deadline.deadline.deadline_types
+          monthDates[monthIndex].milestone_phase_name = deadline.deadline.phase_name
         }
       }
     }
@@ -358,6 +359,7 @@ function fillMilestoneGaps(inputMonths) {
   let monthDates = inputMonths
   let milestoneType = null
   let milestoneDate = null
+  let milestonePhaseName = null
   let milestoneSpace = 0
   for (const monthDate of monthDates) {
     if (monthDate.milestone) {
@@ -366,11 +368,13 @@ function fillMilestoneGaps(inputMonths) {
           case 'dashed_start':
             milestoneType = 'dashed_mid'
             milestoneDate = monthDate.milestoneDate
+            milestonePhaseName = monthDate.milestone_phase_name
             milestoneSpace = 1
             break
           case 'inner_start':
             milestoneType = 'inner_mid'
             milestoneDate = monthDate.milestoneDate
+            milestonePhaseName = monthDate.milestone_phase_name
             milestoneSpace = 1
             break
           case 'dashed_end':
@@ -378,6 +382,7 @@ function fillMilestoneGaps(inputMonths) {
             monthDate.milestone_space = milestoneSpace
             milestoneType = null
             milestoneDate = null
+            milestonePhaseName = null
             milestoneSpace = 0
             break
           default:
@@ -388,6 +393,7 @@ function fillMilestoneGaps(inputMonths) {
       monthDate.milestone = true
       monthDate.milestoneDate = milestoneDate
       monthDate.milestone_types = [milestoneType]
+      monthDate.milestone_phase_name = milestonePhaseName
     }
     if (milestoneSpace > 0) {
       milestoneSpace++
