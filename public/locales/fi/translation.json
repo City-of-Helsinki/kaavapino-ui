@@ -383,7 +383,10 @@
     "presence-not-fit": "Esilläolo ei sovi aikajanalle lukituksen vuoksi.",
     "review-not-fit": "Nähtävilläolo ei sovi aikajanalle lukituksen vuoksi.",
     "board-not-fit": "Lautakunta ei sovi aikajanalle lukituksen vuoksi.",
-    "element-not-fit": "Etappi ei sovi aikajanalle lukituksen vuoksi."
+    "element-not-fit": "Etappi ei sovi aikajanalle lukituksen vuoksi.",
+    "field-state-unselected": "Valitse tila",
+    "field-state-inprogress": "Kesken",
+    "field-state-done": "Valmis"
   },
   "nav-header": {
     "latest-update": "Viimeisin muokkaus: {{latestUpdate}}",

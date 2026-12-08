@@ -1,0 +1,86 @@
+.field-state-container {
+  font-size: 14px;
+  font-family: "Helsinki Grotesk Regular", Arial, sans-serif;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: 28px;
+}
+
+.field-state-select {
+  width: 128px;
+  position: relative;
+  font-size: 14px;
+  font-family: "Helsinki Grotesk Regular", Arial, sans-serif;
+  font-weight: 400;
+}
+
+.field-state-select-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border: 1px solid #808080;
+  border-radius: 0;
+  color: #1a1a1a;
+  background: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.field-state-select-menu {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  width: 134px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #bfbfbf;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  list-style: none;
+  z-index: 10;
+}
+
+.field-state-select-option {
+  display: flex;
+  align-items: center;
+  min-height: 29px;
+  padding: 6px 12px;
+  color: #1a1a1a;
+  background: #ffffff;
+  cursor: pointer;
+
+  &[aria-selected="true"] {
+    background: #f2f2f2;
+  }
+}
+
+.field-state-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.field-state-option-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+}
+
+.field-state-role {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  border-left: 1px solid #bfbfbf;
+  color: #1a1a1a;
+  white-space: nowrap;
+}

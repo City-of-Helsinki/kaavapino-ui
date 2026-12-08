@@ -1,8 +1,9 @@
 import React, {useCallback,useState} from 'react'
 import CustomField from './CustomField.jsx'
 import Matrix from './Matrix'
-import { Form, Label } from 'semantic-ui-react'
+import { Form } from 'semantic-ui-react'
 import Info from './Info.jsx'
+import { FieldState } from './FieldState.jsx'
 import projectUtils from '../../utils/projectUtils'
 import inputUtils from '../../utils/inputUtils'
 import { showField } from '../../utils/projectVisibilityUtils'
@@ -253,6 +254,7 @@ const FormField = ({
 
     const LabelContainerAs = field.as === 'fieldset' ? 'legend' : 'div';
     const LabelAs = field.as === 'fieldset' ? 'div' : 'label'
+    const showFieldState = true;
     return (
       <Form.Field
         id={field.name}
@@ -260,6 +262,7 @@ const FormField = ({
           showError ? 'error' : ''} ${highlightStyle}`}
         as={field.as ? field.as : 'div'}
       >
+        {showFieldState && <FieldState t={t} />}
         {highlightStyle === "yellow" ? <div className={highlightStyle + " highlight-flag"}>{highlightedTag}</div> : ''}
         {!isOneLineField && !timetableBoolean && (
           <LabelContainerAs className='input-header-container'>
