@@ -7,7 +7,7 @@ export const FieldState = ({t}) => {
     {
       value: 'unselected',
       label: t('project.field-state-unselected'),
-      color: '#808080'
+      color: '#999999'
     },
     {
       value: 'inprogress',
@@ -17,7 +17,7 @@ export const FieldState = ({t}) => {
     {
       value: 'done',
       label: t('project.field-state-done'),
-      color: '#1a1a1a'
+      color: '#008741'
     }
   ]
 
@@ -75,7 +75,7 @@ export const FieldState = ({t}) => {
           </ul>
         )}
       </div>
-      <div className="field-state-role">User role placeholder</div>
+      <div className="field-state-role">Projektin vastuuhenkilö</div>
     </div>
   )
 }

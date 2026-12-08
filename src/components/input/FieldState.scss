@@ -1,3 +1,4 @@
+
 .field-state-container {
   font-size: 14px;
   font-family: "Helsinki Grotesk Regular", Arial, sans-serif;
@@ -6,10 +7,13 @@
   align-items: center;
   width: fit-content;
   height: 28px;
+  border: 1px solid $color-black-50;
+  box-sizing: content-box;
+  border-radius: 2px;
 }
 
 .field-state-select {
-  width: 128px;
+  min-width: fit-content;
   position: relative;
   font-size: 14px;
   font-family: "Helsinki Grotesk Regular", Arial, sans-serif;
@@ -19,13 +23,13 @@
 .field-state-select-control {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   width: 100%;
+  justify-content: space-between;
   min-height: 28px;
   height: 28px;
-  padding: 0 7px;
-  border: 1px solid #808080;
-  border-radius: 0;
+  padding: 0 $size8;
+  border: 0;
+  gap: $size8;
   color: #1a1a1a;
   background: #ffffff;
   font: inherit;
@@ -34,44 +38,42 @@
 
 .field-state-select-menu {
   position: absolute;
-  top: 28px;
-  left: 0;
-  width: 134px;
+  top: 32px;
+  width: 120px;
   margin: 0;
   padding: 0;
-  border: 1px solid #bfbfbf;
-  border-radius: 0;
+  border-radius: 2px;
   background: #ffffff;
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 8px 0 $color-black-50;
   list-style: none;
   z-index: 10;
 }
 
 .field-state-select-option {
   display: flex;
-  align-items: center;
-  min-height: 29px;
-  padding: 6px 12px;
+  min-height: 28px;
+  padding: $size2 $size8;
   color: #1a1a1a;
   background: #ffffff;
   cursor: pointer;
+  border-radius: 2px;
 
-  &[aria-selected="true"] {
-    background: #f2f2f2;
+  &:hover {
+    background: $color-bus-light;
   }
 }
 
 .field-state-option {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: $size8;
   white-space: nowrap;
 }
 
 .field-state-option-dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
+  width: $size8;
+  height: $size8;
+  flex: 0 0 $size8;
   border-radius: 50%;
 }
 
@@ -79,8 +81,9 @@
   display: flex;
   align-items: center;
   height: 28px;
-  padding: 0 8px;
-  border-left: 1px solid #bfbfbf;
+  width: fit-content;
+  padding: 0 $size8;
+  border-left: 1px solid $color-black-50;
   color: #1a1a1a;
   white-space: nowrap;
 }
