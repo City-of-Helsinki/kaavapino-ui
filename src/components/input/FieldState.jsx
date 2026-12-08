@@ -25,7 +25,7 @@ export const FieldState = ({t}) => {
     <span className="field-state-option">
       <span
         className="field-state-option-dot"
-        style={{ backgroundColor: option.color }}
+        style={{backgroundColor:  isPassive ? '#999' : option.color }}
       />
       <span>{option.label}</span>
     </span>
@@ -34,19 +34,28 @@ export const FieldState = ({t}) => {
   const [selectedOption, setSelectedOption] = useState(options[0])
   const [isOpen, setIsOpen] = useState(false)
 
+  // For debug, implement later
+  const isPassive = false;
+  const isReadonly = false;
+  const isOwnedByUser = false;
+  let extraClass = isPassive ? 'passive' : ''
+  extraClass = isReadonly ? 'readonly' : extraClass
+  extraClass = isOwnedByUser ? 'owned' : extraClass
+
   return (
-    <div className="field-state-container">
+    <div className={`field-state-container ${extraClass}`}>
       <div className="field-state-select">
         <button
           aria-expanded={isOpen}
           aria-haspopup="listbox"
           aria-label={t('project.field-state-unselected')}
-          className="field-state-select-control"
-          onClick={() => setIsOpen(open => !open)}
+          className={`field-state-select-control ${extraClass}`}
+          onClick={() => {if (!isReadonly) setIsOpen(open => !open)}}
           type="button"
+          disabled={isPassive}
         >
           {renderOption(selectedOption)}
-          <IconAngleDown size="xs"/>
+          {!isReadonly && <IconAngleDown size="xs"/>}
         </button>
         {isOpen && (
           <ul className="field-state-select-menu" role="listbox">
@@ -75,7 +84,7 @@ export const FieldState = ({t}) => {
           </ul>
         )}
       </div>
-      <div className="field-state-role">Projektin vastuuhenkilö</div>
+      <div className="field-state-role">{isOwnedByUser ? 'Sinun kenttäsi: ' : ''}Projektin vastuuhenkilö</div>
     </div>
   )
 }

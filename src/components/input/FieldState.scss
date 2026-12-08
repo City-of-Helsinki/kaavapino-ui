@@ -10,6 +10,17 @@
   border: 1px solid $color-black-50;
   box-sizing: content-box;
   border-radius: 2px;
+  &.owned {
+    background-color: #e5e5ff;
+  }
+  &.readonly {
+    background-color: #fff;
+  }
+  &.passive {
+    background-color: #fff;
+    pointer-events: none;
+    color: $color-black-40;
+  }
 }
 
 .field-state-select {
@@ -31,9 +42,19 @@
   border: 0;
   gap: $size8;
   color: #1a1a1a;
-  background: #ffffff;
   font: inherit;
   cursor: pointer;
+  background: #ffffff;
+  &.owned {
+    background-color: #e5e5ff;
+    .field-state-option-dot {
+      outline: 2px solid #fff;
+    }
+  }
+  &.readonly {
+    background-color: #fff !important;
+    pointer-events: none;
+  }
 }
 
 .field-state-select-menu {
@@ -53,7 +74,7 @@
   display: flex;
   min-height: 28px;
   padding: $size2 $size8;
-  color: #1a1a1a;
+  color: $color-black-90;
   background: #ffffff;
   cursor: pointer;
   border-radius: 2px;
@@ -86,4 +107,7 @@
   border-left: 1px solid $color-black-50;
   color: #1a1a1a;
   white-space: nowrap;
+}
+.passive > .field-state-role {
+  color: $color-black-40;
 }
