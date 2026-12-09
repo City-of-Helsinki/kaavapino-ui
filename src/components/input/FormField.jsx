@@ -1,7 +1,6 @@
 import React, {useCallback,useState} from 'react'
 import CustomField from './CustomField.jsx'
 import Matrix from './Matrix'
-import { Form } from 'semantic-ui-react'
 import Info from './Info.jsx'
 import { FieldState } from './FieldState.jsx'
 import projectUtils from '../../utils/projectUtils'
@@ -254,13 +253,13 @@ const FormField = ({
 
     const LabelContainerAs = field.as === 'fieldset' ? 'legend' : 'div';
     const LabelAs = field.as === 'fieldset' ? 'div' : 'label'
+    const FieldContainer = field.as || 'div'
     const showFieldState = true;
     return (
-      <Form.Field
+      <FieldContainer
         id={field.name}
-        className={`input-container ${isOneLineField ? 'small-margin' : ''} ${
+        className={`form-field input-container ${isOneLineField ? 'small-margin' : ''} ${
           showError ? 'error' : ''} ${highlightStyle}`}
-        as={field.as ? field.as : 'div'}
       >
         {showFieldState && <FieldState t={t} />}
         {highlightStyle === "yellow" ? <div className={highlightStyle + " highlight-flag"}>{highlightedTag}</div> : ''}
@@ -294,7 +293,7 @@ const FormField = ({
         {renderField(null)}
         {showError && !shouldHideError && <div className="error-text">{showError}</div>}
         {assistiveText && <div className='assistive-text'>{assistiveText}.</div>}
-      </Form.Field>
+      </FieldContainer>
     )
   }
   const renderComponent = () => {
