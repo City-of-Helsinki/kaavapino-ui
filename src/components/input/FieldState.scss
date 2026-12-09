@@ -12,6 +12,8 @@
   border-radius: 2px;
   &.owned {
     background-color: #e5e5ff;
+    border: 0;
+    padding: 1px;
   }
   &.readonly {
     background-color: #fff;
@@ -103,11 +105,42 @@
   align-items: center;
   height: 28px;
   width: fit-content;
-  padding: 0 $size8;
+  padding-left: 2px;
+  padding-right: $size8;
   border-left: 1px solid $color-black-50;
   color: #1a1a1a;
   white-space: nowrap;
 }
 .passive > .field-state-role {
   color: $color-black-40;
+}
+.owned > .field-state-role {
+  border-left: 1px solid #fff;
+}
+
+.icon-shield {
+  background-image: url("../../assets/shield.svg");
+  width: $size24;
+  height: $size24;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: 0;
+  cursor: pointer;
+  &:hover {
+    background-color: #fff;
+  }
+}
+
+.passive > .field-state-role > .icon-shield {
+  opacity: 0.4;
+}
+
+.protected-field-tooltip {
+  position: absolute;
+  top: -2rem;
+  left: 7.5rem;
+  background-color: #fff;
+  box-shadow: 0 2px 8px 0 $color-black-50;
+  padding: $size4 $size8;
 }

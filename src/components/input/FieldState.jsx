@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { IconAngleDown } from 'hds-react'
 import './FieldState.scss'
 
@@ -33,14 +33,29 @@ export const FieldState = ({t}) => {
 
   const [selectedOption, setSelectedOption] = useState(options[0])
   const [isOpen, setIsOpen] = useState(false)
+  const [tooltipOpen, setTooltipOpen] = useState(false)
+
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      // Close both tooltip and state select on outside click
+      if (!e.target.closest('.field-state-container')) {
+        setTooltipOpen(false)
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener('click', handleOutsideClick)
+    return () => document.removeEventListener('click', handleOutsideClick)
+  }, [])
 
   // For debug, implement later
   const isPassive = false;
   const isReadonly = false;
-  const isOwnedByUser = false;
+  const isOwnedByUser = true;
   let extraClass = isPassive ? 'passive' : ''
   extraClass = isReadonly ? 'readonly' : extraClass
   extraClass = isOwnedByUser ? 'owned' : extraClass
+
+  const isProtected = isOwnedByUser && true;
 
   return (
     <div className={`field-state-container ${extraClass}`}>
@@ -84,7 +99,25 @@ export const FieldState = ({t}) => {
           </ul>
         )}
       </div>
-      <div className="field-state-role">{isOwnedByUser ? 'Sinun kenttäsi: ' : ''}Projektin vastuuhenkilö</div>
+
+      <div className="field-state-role">
+        { isProtected &&
+          <>
+            <button 
+              type="button"
+              className="icon-shield"
+              onClick={() => setTooltipOpen(open => !open)}
+            />
+            <div 
+              className="protected-field-tooltip"
+              style={{display: tooltipOpen ? 'block' : 'none'}}
+            >
+                {t('project.field-protected')}
+            </div>
+          </>
+        }
+        {isOwnedByUser ? 'Sinun kenttäsi: ' : ''}Projektin vastuuhenkilö
+      </div>
     </div>
   )
 }

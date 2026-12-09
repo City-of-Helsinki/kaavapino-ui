@@ -386,7 +386,8 @@
     "element-not-fit": "Etappi ei sovi aikajanalle lukituksen vuoksi.",
     "field-state-unselected": "Valitse tila",
     "field-state-inprogress": "Kesken",
-    "field-state-done": "Valmis"
+    "field-state-done": "Valmis",
+    "field-protected": "Asiantuntijat eivät voi muokata tämän kentän tietoja."
   },
   "nav-header": {
     "latest-update": "Viimeisin muokkaus: {{latestUpdate}}",
