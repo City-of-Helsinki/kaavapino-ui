@@ -106,7 +106,7 @@
   align-items: center;
   height: 28px;
   width: fit-content;
-  padding-left: 2px;
+  padding-left: 8px;
   padding-right: $size8;
   border-left: 1px solid $color-black-50;
   color: #1a1a1a;
@@ -117,6 +117,10 @@
 }
 .owned > .field-state-role {
   border-left: 1px solid #fff;
+}
+
+.field-state-role:has(.icon-shield) {
+  padding-left: 2px;
 }
 
 .icon-shield {

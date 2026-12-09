@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { IconAngleDown } from 'hds-react'
 import './FieldState.scss'
 
-export const FieldState = ({t}) => {
+export const FieldState = ({t, fieldSubrole, isAdmin, isResponsible}) => {
   const options = [
     {
       value: 'unselected',
@@ -50,12 +50,12 @@ export const FieldState = ({t}) => {
   // For debug, implement later
   const isPassive = false;
   const isReadonly = false;
-  const isOwnedByUser = true;
+  const isOwnedByUser = isResponsible && (fieldSubrole?.toLowerCase().includes("vastuuhenkilö"));
   let extraClass = isPassive ? 'passive' : ''
   extraClass = isReadonly ? 'readonly' : extraClass
   extraClass = isOwnedByUser ? 'owned' : extraClass
 
-  const isProtected = isOwnedByUser && true;
+  const isProtected = isOwnedByUser;
 
   return (
     <div className={`field-state-container ${extraClass}`}>
@@ -116,7 +116,7 @@ export const FieldState = ({t}) => {
             </div>
           </>
         }
-        {isOwnedByUser ? 'Sinun kenttäsi: ' : ''}Projektin vastuuhenkilö
+        {isOwnedByUser ? 'Sinun kenttäsi: ' : ''}{fieldSubrole}
       </div>
     </div>
   )

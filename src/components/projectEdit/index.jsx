@@ -791,6 +791,8 @@ class ProjectEditPage extends Component {
               submitErrors={submitErrors}
               title={`${currentSchema.list_prefix}. ${currentSchema.title}`}
               isExpert={isExpert}
+              isAdmin={isAdmin}
+              isResponsible={isTheResponsiblePerson}
               setRef={this.setRef}
               setFormInitialized={this.setFormInitialized}
               unlockAllFields={this.unlockAllFields}

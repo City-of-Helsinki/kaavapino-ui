@@ -61,6 +61,7 @@ const FormField = ({
   allowedToEdit,
   timetable_editable,
   isAdmin,
+  isResponsible,
   ...rest
 }) => {
   const [lockStatus, setLockStatus] = useState({})
@@ -261,7 +262,7 @@ const FormField = ({
         className={`form-field input-container ${isOneLineField ? 'small-margin' : ''} ${
           showError ? 'error' : ''} ${highlightStyle}`}
       >
-        {showFieldState && <FieldState t={t} />}
+        {showFieldState && <FieldState t={t} fieldSubrole={field.field_subroles} isAdmin={isAdmin} isResponsible={isResponsible} />}
         {highlightStyle === "yellow" ? <div className={highlightStyle + " highlight-flag"}>{highlightedTag}</div> : ''}
         {!isOneLineField && !timetableBoolean && (
           <LabelContainerAs className='input-header-container'>
