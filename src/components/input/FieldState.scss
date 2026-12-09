@@ -10,6 +10,7 @@
   border: 1px solid $color-black-50;
   box-sizing: content-box;
   border-radius: 2px;
+  margin-bottom: 4px;
   &.owned {
     background-color: #e5e5ff;
     border: 0;
@@ -129,6 +130,11 @@
   cursor: pointer;
   &:hover {
     background-color: #fff;
+  }
+  &:active,
+  &:focus {
+    outline: 2px solid $color-coat-of-arms;
+    outline-offset: -2px;
   }
 }
 

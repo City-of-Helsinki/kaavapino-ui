@@ -1,12 +1,12 @@
 @use 'hds-core';
 
 .input-container {
+  margin-top: 20px;
   .input-header-container{
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 4px;
-    margin-top: 20px;
     min-height: 34px;
   }
   .input-header {
