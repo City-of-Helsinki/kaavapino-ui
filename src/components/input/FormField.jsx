@@ -6,7 +6,7 @@ import { FieldState } from './FieldState.jsx'
 import projectUtils from '../../utils/projectUtils'
 import inputUtils from '../../utils/inputUtils'
 import { showField } from '../../utils/projectVisibilityUtils'
-import { EDIT_PROJECT_TIMETABLE_FORM } from '../../constants'
+import { EDIT_PROJECT_TIMETABLE_FORM, EDIT_PROJECT_FORM } from '../../constants'
 import InputLockedMessage from './InputLockedMessage.jsx'
 import { useSelector } from 'react-redux'
 import { withTranslation } from 'react-i18next'
@@ -254,7 +254,7 @@ const FormField = ({
     const LabelContainerAs = field.as === 'fieldset' ? 'legend' : 'div';
     const LabelAs = field.as === 'fieldset' ? 'div' : 'label'
     const FieldContainer = field.as || 'div'
-    const showFieldState = true;
+    const showFieldState = field.editable && formName == EDIT_PROJECT_FORM;
     return (
       <FieldContainer
         id={field.name}
