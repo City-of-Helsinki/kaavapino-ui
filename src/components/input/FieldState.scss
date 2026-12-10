@@ -19,10 +19,11 @@
   &.readonly {
     background-color: #fff;
   }
-  &.passive {
+  &.passive:not(.owned){
     background-color: #fff;
     pointer-events: none;
     color: $color-black-40;
+    border-color: $color-black-40;
   }
 }
 
@@ -57,6 +58,9 @@
   &.readonly {
     background-color: #fff !important;
     pointer-events: none;
+  }
+  &.passive {
+    color: $color-black-40;
   }
 }
 

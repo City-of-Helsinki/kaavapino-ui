@@ -23,7 +23,11 @@ import {
   CLEAR_PROJECTS,
   FETCH_PROJECT_LIST_DEADLINES,
   FETCH_PROJECT_LIST_DEADLINES_SUCCESSFUL,
-  FETCH_PROJECT_LIST_DEADLINES_FINISHED
+  FETCH_PROJECT_LIST_DEADLINES_FINISHED,
+  FETCH_PROJECT_ATTRIBUTE_STATES_SUCCESSFUL,
+  SET_PROJECT_ATTRIBUTE_STATE,
+  SET_PROJECT_ATTRIBUTE_STATE_SUCCESSFUL,
+  SET_PROJECT_ATTRIBUTE_STATE_FAILED
 } from '../../actions/projectActions'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
@@ -182,6 +186,90 @@ describe('project reducer', () => {
     )
     expect(state.listDeadlines).toEqual({})
     expect(state.loadingListDeadlines).toBe(false)
+  })
+
+  it('should index fetched attribute states by their field identifiers', () => {
+    const nextState = project(initialState, {
+      type: FETCH_PROJECT_ATTRIBUTE_STATES_SUCCESSFUL,
+      payload: [
+        {
+          state: 'in_progress',
+          project_name: 'Test project',
+          attribute_identifier: 'description',
+          fieldset_attribute_identifier: null,
+          fieldset_attribute_index: null
+        },
+        {
+          state: 'completed',
+          project_name: 'Test project',
+          attribute_identifier: 'name',
+          fieldset_attribute_identifier: 'owners',
+          fieldset_attribute_index: 0
+        }
+      ]
+    })
+
+    expect(nextState.attributeStates).toEqual({
+      description: 'in_progress',
+      'owners[0].name': 'completed'
+    })
+  })
+
+  it('should optimistically save and roll back a field state on failure', () => {
+    const pendingState = project(
+      { ...initialState, attributeStates: { description: 'in_progress' } },
+      {
+        type: SET_PROJECT_ATTRIBUTE_STATE,
+        payload: {
+          projectName: 'Test project',
+          attributeIdentifier: 'description',
+          attributeState: 'completed'
+        }
+      }
+    )
+
+    expect(pendingState.attributeStates.description).toBe('completed')
+    expect(pendingState.pendingAttributeStates.description.requestedState).toBe(
+      'completed'
+    )
+
+    const rolledBackState = project(pendingState, {
+      type: SET_PROJECT_ATTRIBUTE_STATE_FAILED,
+      payload: {
+        attributeIdentifier: 'description',
+        requestedState: 'completed'
+      }
+    })
+
+    expect(rolledBackState.attributeStates.description).toBe('in_progress')
+    expect(rolledBackState.pendingAttributeStates).toEqual({})
+  })
+
+  it('should keep an optimistic field state after a successful save', () => {
+    const pendingState = project(initialState, {
+      type: SET_PROJECT_ATTRIBUTE_STATE,
+      payload: {
+        projectName: 'Test project',
+        attributeIdentifier: 'description',
+        attributeState: 'completed'
+      }
+    })
+    const savedState = project(pendingState, {
+      type: SET_PROJECT_ATTRIBUTE_STATE_SUCCESSFUL,
+      payload: {
+        attributeState: {
+          state: 'completed',
+          project_name: 'Test project',
+          attribute_identifier: 'description',
+          fieldset_attribute_identifier: null,
+          fieldset_attribute_index: null
+        },
+        requestedState: 'completed'
+      }
+    })
+
+    expect(savedState.attributeStates.description).toBe('completed')
+    expect(savedState.pendingAttributeStates).toEqual({})
   })
 
   it('should handle FETCH_PROJECT_SUCCESSFUL', () => {

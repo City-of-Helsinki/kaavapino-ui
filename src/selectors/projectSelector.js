@@ -99,6 +99,11 @@ export const currentProjectIdSelector = createSelector(
 
 export const savingSelector = createSelector(selectProject, project => project?.saving)
 
+export const savingAttributeStateSelector = createSelector(
+  selectProject,
+  project => Object.keys(project?.pendingAttributeStates || {}).length > 0
+)
+
 export const changingPhaseSelector = createSelector(
   selectProject,
   project => project.changingPhase

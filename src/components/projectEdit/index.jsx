@@ -19,7 +19,8 @@ import {
   showTimetable,
   showFloorArea,
   fetchDisabledDatesStart,
-  resetAttributeData
+  resetAttributeData,
+  fetchProjectAttributeStates
 } from '../../actions/projectActions'
 import { fetchSchemas, clearSchemas } from '../../actions/schemaActions'
 import { fetchDocuments } from '../../actions/documentActions'
@@ -124,6 +125,7 @@ class ProjectEditPage extends Component {
   }
   componentDidMount() {
     document.title = "Kaavapino - " + this.props.project.name;
+    this.props.fetchProjectAttributeStates(this.props.project.id)
     this.props.switchDisplayedPhase(this.props.currentProject.phase)
     localStorage.removeItem("changedValues")
     window.addEventListener('resize', this.handleResize)
@@ -888,6 +890,7 @@ ProjectEditPage.propTypes = {
   formSelector: PropTypes.object,
   reset: PropTypes.func,
   resetAttributeData: PropTypes.func,
+  fetchProjectAttributeStates: PropTypes.func,
   documents: PropTypes.array,
   disabledDates: PropTypes.object,
   showFloorAreaForm: PropTypes.bool,
@@ -976,7 +979,8 @@ const mapDispatchToProps = {
   showFloorArea,
   fetchDisabledDatesStart,
   reset,
-  resetAttributeData
+  resetAttributeData,
+  fetchProjectAttributeStates
 }
 
 export default withRouter(

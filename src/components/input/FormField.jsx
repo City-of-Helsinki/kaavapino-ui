@@ -262,7 +262,15 @@ const FormField = ({
         className={`form-field input-container ${isOneLineField ? 'small-margin' : ''} ${
           showError ? 'error' : ''} ${highlightStyle}`}
       >
-        {showFieldState && <FieldState t={t} fieldSubrole={field.field_subroles} isAdmin={isAdmin} isResponsible={isResponsible} />}
+        {showFieldState && (
+          <FieldState
+            t={t}
+            attributeIdentifier={field.name}
+            fieldSubrole={field.field_subroles}
+            isAdmin={isAdmin}
+            isResponsible={isResponsible}
+          />
+        )}
         {highlightStyle === "yellow" ? <div className={highlightStyle + " highlight-flag"}>{highlightedTag}</div> : ''}
         {!isOneLineField && !timetableBoolean && (
           <LabelContainerAs className='input-header-container'>

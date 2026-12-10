@@ -104,7 +104,13 @@ import {
   RESET_NETWORK_STATUS,
   SET_TIMELINE_LOCKED_GROUP,
   RESTORE_TIMELINE_SNAPSHOT,
-  CLEAR_SUPPRESS_TIMELINE_VALIDATION
+  CLEAR_SUPPRESS_TIMELINE_VALIDATION,
+  FETCH_PROJECT_ATTRIBUTE_STATES,
+  FETCH_PROJECT_ATTRIBUTE_STATES_SUCCESSFUL,
+  FETCH_PROJECT_ATTRIBUTE_STATES_FAILED,
+  SET_PROJECT_ATTRIBUTE_STATE,
+  SET_PROJECT_ATTRIBUTE_STATE_SUCCESSFUL,
+  SET_PROJECT_ATTRIBUTE_STATE_FAILED
 } from '../actions/projectActions'
 
 import timeUtil from '../utils/timeUtil'
@@ -171,12 +177,118 @@ export const initialState = {
   network: { status: 'ok', hasError: false, errorMessage: '', okMessage: '', tempFieldContents: '' },
   timelineLockedGroup: null,
   timelineSnapshot: null,
-  suppressTimelineValidation: false
+  suppressTimelineValidation: false,
+  attributeStates: {},
+  pendingAttributeStates: {},
+  loadingAttributeStates: false
 }
+
+const attributeStateKey = ({
+  attribute_identifier: attributeIdentifier,
+  fieldset_attribute_identifier: fieldsetIdentifier,
+  fieldset_attribute_index: fieldsetIndex
+}) =>
+  fieldsetIdentifier
+    ? `${fieldsetIdentifier}[${fieldsetIndex}].${attributeIdentifier}`
+    : attributeIdentifier
 
 export const reducer = (state = initialState, action) => {
 
   switch (action.type) {
+    case FETCH_PROJECT_ATTRIBUTE_STATES: {
+      return {
+        ...state,
+        attributeStates: {},
+        pendingAttributeStates: {},
+        loadingAttributeStates: true
+      }
+    }
+
+    case FETCH_PROJECT_ATTRIBUTE_STATES_SUCCESSFUL: {
+      return {
+        ...state,
+        attributeStates: action.payload.reduce((states, attributeState) => {
+          states[attributeStateKey(attributeState)] = attributeState.state
+          return states
+        }, {}),
+        loadingAttributeStates: false
+      }
+    }
+
+    case FETCH_PROJECT_ATTRIBUTE_STATES_FAILED: {
+      return {
+        ...state,
+        loadingAttributeStates: false
+      }
+    }
+
+    case SET_PROJECT_ATTRIBUTE_STATE: {
+      const { attributeIdentifier, attributeState } = action.payload
+      const pending = state.pendingAttributeStates[attributeIdentifier]
+
+      if (pending) {
+        return state
+      }
+
+      return {
+        ...state,
+        attributeStates: {
+          ...state.attributeStates,
+          [attributeIdentifier]: attributeState
+        },
+        pendingAttributeStates: {
+          ...state.pendingAttributeStates,
+          [attributeIdentifier]: {
+            requestedState: attributeState,
+            previousState: state.attributeStates[attributeIdentifier] || 'empty'
+          }
+        }
+      }
+    }
+
+    case SET_PROJECT_ATTRIBUTE_STATE_SUCCESSFUL: {
+      const { attributeState, requestedState } = action.payload
+      const identifier = attributeStateKey(attributeState)
+      const pending = state.pendingAttributeStates[identifier]
+
+      if (!pending || pending.requestedState !== requestedState) {
+        return state
+      }
+
+      const pendingAttributeStates = { ...state.pendingAttributeStates }
+      delete pendingAttributeStates[identifier]
+
+      return {
+        ...state,
+        attributeStates: {
+          ...state.attributeStates,
+          [identifier]: attributeState.state
+        },
+        pendingAttributeStates
+      }
+    }
+
+    case SET_PROJECT_ATTRIBUTE_STATE_FAILED: {
+      const { attributeIdentifier, requestedState } = action.payload
+      const pending = state.pendingAttributeStates[attributeIdentifier]
+
+      if (!pending || pending.requestedState !== requestedState) {
+        return state
+      }
+
+      const pendingAttributeStates = { ...state.pendingAttributeStates }
+      delete pendingAttributeStates[attributeIdentifier]
+
+      return {
+        ...state,
+        attributeStates: {
+          ...state.attributeStates,
+          [attributeIdentifier]: pending.previousState
+        },
+        pendingAttributeStates
+      }
+    }
+
     case SET_NETWORK_STATUS: {
     	const { status, errorMessage, okMessage, tempFieldContents } = action.payload || {}
     	return {
@@ -716,7 +828,10 @@ export const reducer = (state = initialState, action) => {
       return {
         ...state,
         currentProject: null,
-        currentProjectLoaded: false
+        currentProjectLoaded: false,
+        attributeStates: {},
+        pendingAttributeStates: {},
+        loadingAttributeStates: false
       }
     }
 

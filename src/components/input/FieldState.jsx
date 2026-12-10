@@ -1,25 +1,43 @@
 import React, { useState, useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { IconAngleDown } from 'hds-react'
+import { setProjectAttributeState } from '../../actions/projectActions'
 import './FieldState.scss'
 
-export const FieldState = ({t, fieldSubrole, isAdmin, isResponsible}) => {
+export const FieldState = ({
+  t,
+  attributeIdentifier,
+  fieldSubrole,
+  isResponsible,
+}) => {
   const options = [
     {
-      value: 'unselected',
+      value: 'empty',
       label: t('project.field-state-unselected'),
       color: '#999999'
     },
     {
-      value: 'inprogress',
+      value: 'in_progress',
       label: t('project.field-state-inprogress'),
       color: '#ffc61e'
     },
     {
-      value: 'done',
+      value: 'completed',
       label: t('project.field-state-done'),
       color: '#008741'
     }
   ]
+
+  const dispatch = useDispatch()
+  const projectName = useSelector(state => state.project.currentProject?.name)
+  const attributeState = useSelector(
+    state => state.project.attributeStates?.[attributeIdentifier] || 'empty'
+  )
+  const isSaving = useSelector(
+    state =>
+      state.project.loadingAttributeStates ||
+      !!state.project.pendingAttributeStates?.[attributeIdentifier]
+  )
 
   const renderOption = option => (
     <span className="field-state-option">
@@ -31,7 +49,8 @@ export const FieldState = ({t, fieldSubrole, isAdmin, isResponsible}) => {
     </span>
   )
 
-  const [selectedOption, setSelectedOption] = useState(options[0])
+  const selectedOption =
+    options.find(option => option.value === attributeState) || options[0]
   const [isOpen, setIsOpen] = useState(false)
   const [tooltipOpen, setTooltipOpen] = useState(false)
 
@@ -48,14 +67,23 @@ export const FieldState = ({t, fieldSubrole, isAdmin, isResponsible}) => {
   }, [])
 
   // For debug, implement later
-  const isPassive = false;
+  const isPassive = isSaving;
   const isReadonly = false;
   const isOwnedByUser = isResponsible && (fieldSubrole?.toLowerCase().includes("vastuuhenkilö"));
-  let extraClass = isPassive ? 'passive' : ''
-  extraClass = isReadonly ? 'readonly' : extraClass
+  let extraClass = isReadonly ? 'readonly' : ''
   extraClass = isOwnedByUser ? 'owned' : extraClass
+  extraClass += isPassive ? ' passive' : ""
 
   const isProtected = isOwnedByUser;
+
+  const selectOption = option => {
+    if (option.value !== selectedOption.value && projectName) {
+      dispatch(
+        setProjectAttributeState(projectName, attributeIdentifier, option.value)
+      )
+    }
+    setIsOpen(false)
+  }
 
   return (
     <div className={`field-state-container ${extraClass}`}>
@@ -63,11 +91,11 @@ export const FieldState = ({t, fieldSubrole, isAdmin, isResponsible}) => {
         <button
           aria-expanded={isOpen}
           aria-haspopup="listbox"
-          aria-label={t('project.field-state-unselected')}
+          aria-label={selectedOption.label}
           className={`field-state-select-control ${extraClass}`}
           onClick={() => {if (!isReadonly) setIsOpen(open => !open)}}
           type="button"
-          disabled={isPassive}
+          disabled={isPassive || isSaving}
         >
           {renderOption(selectedOption)}
           {!isReadonly && <IconAngleDown size="xs"/>}
@@ -79,15 +107,11 @@ export const FieldState = ({t, fieldSubrole, isAdmin, isResponsible}) => {
                 aria-selected={option.value === selectedOption.value}
                 className="field-state-select-option"
                 key={option.value}
-                onClick={() => {
-                  setSelectedOption(option)
-                  setIsOpen(false)
-                }}
+                onClick={() => selectOption(option)}
                 onKeyDown={event => {
                   if (event.key === 'Enter' || event.key === ' ') {
                     event.preventDefault()
-                    setSelectedOption(option)
-                    setIsOpen(false)
+                    selectOption(option)
                   }
                 }}
                 role="option"
