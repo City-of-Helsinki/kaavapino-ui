@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { IconAngleDown } from 'hds-react'
-import { setProjectAttributeState } from '../../actions/projectActions'
+import { useFieldState } from '../../hooks/useFieldState'
 import './FieldState.scss'
 
 
@@ -32,22 +32,14 @@ export const FieldState = ({
     }
   ]
 
-  const dispatch = useDispatch()
-  const projectName = useSelector(state => state.project.currentProject?.name)
-  const attributeState = useSelector(
-    state => state.project.attributeStates?.[attributeIdentifier] || 'empty'
-  )
-  const isSaving = useSelector(
-    state =>
-      state.project.loadingAttributeStates ||
-      !!state.project.pendingAttributeStates?.[attributeIdentifier]
-  )
+  const { fieldState, isSaving, setFieldState } =
+    useFieldState(attributeIdentifier)
   const userRole = useSelector(state => state.user?.myUser?.privilege_name);
 
   const [isOpen, setIsOpen] = useState(false)
   const [tooltipOpen, setTooltipOpen] = useState(false)
   const selectedOption =
-    OPTIONS.find(option => option.value === attributeState) || OPTIONS[0]
+    OPTIONS.find(option => option.value === fieldState) || OPTIONS[0]
 
   useEffect(() => {
     const handleOutsideClick = (e) => {
@@ -80,11 +72,7 @@ export const FieldState = ({
   const isProtected = isOwnedByUser;
 
   const selectOption = option => {
-    if (option.value !== selectedOption.value && projectName) {
-      dispatch(
-        setProjectAttributeState(projectName, attributeIdentifier, option.value)
-      )
-    }
+    setFieldState(option.value)
     setIsOpen(false)
   }
 
