@@ -50,6 +50,10 @@
   font: inherit;
   cursor: pointer;
   background: #ffffff;
+  &:focus {
+    outline: 2px solid $color-coat-of-arms;
+    outline-offset: -2px;
+  }
   &.owned {
     background-color: #e5e5ff;
     .field-state-option-dot {
@@ -62,6 +66,7 @@
   }
   &.passive {
     color: $color-black-40;
+    cursor: wait;
   }
 }
 

@@ -47,6 +47,7 @@ export const FieldState = ({
     OPTIONS.find(option => option.value === fieldState) || OPTIONS[0]
   const selectedIndex = OPTIONS.indexOf(selectedOption)
   const isPassive = isSaving
+  const isUnavailable = isReadonly || isPassive
   const controlLabel = fieldSubrole
     ? `${fieldSubrole}: ${selectedOption.label}`
     : selectedOption.label
@@ -104,6 +105,8 @@ export const FieldState = ({
   const isProtected = isOwnedByUser;
 
   const openMenu = (index = selectedIndex) => {
+    if (isUnavailable) return
+
     setTooltipOpen(false)
     setActiveIndex(index)
     setIsOpen(true)
@@ -120,6 +123,8 @@ export const FieldState = ({
   }
 
   const handleControlKeyDown = event => {
+    if (isUnavailable) return
+
     const targetIndex = {
       ArrowDown: isOpen ? (activeIndex + 1) % OPTIONS.length : selectedIndex,
       ArrowUp: isOpen
@@ -168,6 +173,7 @@ export const FieldState = ({
       showStateDropdown && (
       <div className="field-state-select">
         <button
+          aria-disabled={isPassive || undefined}
           aria-expanded={isOpen}
           aria-haspopup="listbox"
           aria-controls={isOpen ? menuId : undefined}
@@ -175,13 +181,14 @@ export const FieldState = ({
           className={`field-state-select-control ${extraClass}`}
           id={controlId}
           onClick={() => {
+            if (isUnavailable) return
             if (isOpen) closeMenu()
             else openMenu()
           }}
           onKeyDown={handleControlKeyDown}
           ref={controlRef}
           type="button"
-          disabled={isReadonly || isPassive || isSaving}
+          disabled={isReadonly}
         >
           {renderOption(selectedOption)}
           {!isReadonly && <IconAngleDown aria-hidden="true" size="xs"/>}
