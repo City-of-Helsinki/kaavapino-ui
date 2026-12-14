@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import { IconAngleDown } from 'hds-react'
 import { useFieldState } from '../../hooks/useFieldState'
 import './FieldState.scss'
@@ -36,12 +36,24 @@ export const FieldState = ({
 
   const [isOpen, setIsOpen] = useState(false)
   const [tooltipOpen, setTooltipOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const containerRef = useRef(null)
+  const controlRef = useRef(null)
+  const optionRefs = useRef([])
+  const controlId = useId()
+  const menuId = `${controlId}-menu`
+  const tooltipId = `${controlId}-tooltip`
   const selectedOption =
     OPTIONS.find(option => option.value === fieldState) || OPTIONS[0]
+  const selectedIndex = OPTIONS.indexOf(selectedOption)
+  const isPassive = isSaving
+  const controlLabel = fieldSubrole
+    ? `${fieldSubrole}: ${selectedOption.label}`
+    : selectedOption.label
 
   useEffect(() => {
     const handleOutsideClick = (e) => {
-      if (!e.target.closest('.field-state-container')) {
+      if (!containerRef.current?.contains(e.target)) {
         setTooltipOpen(false)
         setIsOpen(false)
       }
@@ -50,9 +62,33 @@ export const FieldState = ({
     return () => document.removeEventListener('click', handleOutsideClick)
   }, [])
 
+  useEffect(() => {
+    if (!isOpen) return
+    optionRefs.current[activeIndex]?.focus()
+  }, [activeIndex, isOpen])
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key !== 'Escape') return
+
+      if (tooltipOpen) {
+        setTooltipOpen(false)
+      }
+      if (isOpen) {
+        event.preventDefault()
+        setIsOpen(false)
+        controlRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleEscape)
+    return () => document.removeEventListener('keydown', handleEscape)
+  }, [isOpen, tooltipOpen])
+
   const renderOption = option => (
     <span className="field-state-option">
       <span
+        aria-hidden="true"
         className="field-state-option-dot"
         style={{backgroundColor:  isPassive ? '#999' : option.color }}
       />
@@ -60,7 +96,6 @@ export const FieldState = ({
     </span>
   )
 
-  const isPassive = isSaving;
   const isOwnedByUser = fieldRole === "Vastuuhenkilö" ? isResponsible : userRole === fieldRole
   let extraClass = isReadonly ? 'readonly' : ''
   extraClass = isOwnedByUser ? 'owned' : extraClass
@@ -68,44 +103,109 @@ export const FieldState = ({
 
   const isProtected = isOwnedByUser;
 
+  const openMenu = (index = selectedIndex) => {
+    setTooltipOpen(false)
+    setActiveIndex(index)
+    setIsOpen(true)
+  }
+
+  const closeMenu = (restoreFocus = false) => {
+    setIsOpen(false)
+    if (restoreFocus) controlRef.current?.focus()
+  }
+
   const selectOption = option => {
     setFieldState(option.value)
-    setIsOpen(false)
+    closeMenu(true)
+  }
+
+  const handleControlKeyDown = event => {
+    const targetIndex = {
+      ArrowDown: isOpen ? (activeIndex + 1) % OPTIONS.length : selectedIndex,
+      ArrowUp: isOpen
+        ? (activeIndex - 1 + OPTIONS.length) % OPTIONS.length
+        : selectedIndex,
+      Home: 0,
+      End: OPTIONS.length - 1
+    }[event.key]
+
+    if (targetIndex !== undefined) {
+      event.preventDefault()
+      openMenu(targetIndex)
+    } else if (event.key === 'Escape' && isOpen) {
+      event.preventDefault()
+      closeMenu(true)
+    }
+  }
+
+  const handleOptionKeyDown = (event, index, option) => {
+    const targetIndex = {
+      ArrowDown: (index + 1) % OPTIONS.length,
+      ArrowUp: (index - 1 + OPTIONS.length) % OPTIONS.length,
+      Home: 0,
+      End: OPTIONS.length - 1
+    }[event.key]
+
+    if (targetIndex !== undefined) {
+      event.preventDefault()
+      setActiveIndex(targetIndex)
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      selectOption(option)
+    } else if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      closeMenu(true)
+    }
   }
 
   return (
-    <div className={`field-state-container ${extraClass}`}>
+    <div
+      className={`field-state-container ${extraClass}`}
+      ref={containerRef}
+    >
       {
       showStateDropdown && (
       <div className="field-state-select">
         <button
           aria-expanded={isOpen}
           aria-haspopup="listbox"
-          aria-label={selectedOption.label}
+          aria-controls={isOpen ? menuId : undefined}
+          aria-label={controlLabel}
           className={`field-state-select-control ${extraClass}`}
-          onClick={() => {if (!isReadonly) setIsOpen(open => !open)}}
+          id={controlId}
+          onClick={() => {
+            if (isOpen) closeMenu()
+            else openMenu()
+          }}
+          onKeyDown={handleControlKeyDown}
+          ref={controlRef}
           type="button"
-          disabled={isPassive || isSaving}
+          disabled={isReadonly || isPassive || isSaving}
         >
           {renderOption(selectedOption)}
-          {!isReadonly && <IconAngleDown size="xs"/>}
+          {!isReadonly && <IconAngleDown aria-hidden="true" size="xs"/>}
         </button>
         {isOpen && (
-          <ul className="field-state-select-menu" role="listbox">
-            {OPTIONS.map(option => (
+          <ul
+            aria-labelledby={controlId}
+            className="field-state-select-menu"
+            id={menuId}
+            onBlur={event => {
+              if (!event.currentTarget.contains(event.relatedTarget)) closeMenu()
+            }}
+            role="listbox"
+          >
+            {OPTIONS.map((option, index) => (
               <li
                 aria-selected={option.value === selectedOption.value}
                 className="field-state-select-option"
                 key={option.value}
                 onClick={() => selectOption(option)}
-                onKeyDown={event => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault()
-                    selectOption(option)
-                  }
-                }}
+                onKeyDown={event => handleOptionKeyDown(event, index, option)}
+                ref={element => { optionRefs.current[index] = element }}
                 role="option"
-                tabIndex={0}
+                tabIndex={index === activeIndex ? 0 : -1}
               >
                 {renderOption(option)}
               </li>
@@ -121,11 +221,20 @@ export const FieldState = ({
             <button 
               type="button"
               className="icon-shield"
-              onClick={() => setTooltipOpen(open => !open)}
+              aria-controls={tooltipId}
+              aria-describedby={tooltipOpen ? tooltipId : undefined}
+              aria-expanded={tooltipOpen}
+              aria-label={t('project.field-protected')}
+              onClick={() => {
+                setIsOpen(false)
+                setTooltipOpen(open => !open)
+              }}
             />
             <div 
               className="protected-field-tooltip"
-              style={{display: tooltipOpen ? 'block' : 'none'}}
+              hidden={!tooltipOpen}
+              id={tooltipId}
+              role="tooltip"
             >
                 {t('project.field-protected')}
             </div>

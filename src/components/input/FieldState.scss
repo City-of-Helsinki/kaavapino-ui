@@ -8,6 +8,7 @@
   width: fit-content;
   height: 28px;
   border: 1px solid $color-black-50;
+  position: relative;
   box-sizing: content-box;
   border-radius: 2px;
   margin-bottom: 4px;
@@ -86,8 +87,11 @@
   cursor: pointer;
   border-radius: 2px;
 
-  &:hover {
+  &:hover,
+  &:focus {
     background: $color-bus-light;
+    outline: 2px solid $color-coat-of-arms;
+    outline-offset: -2px;
   }
 }
 
