@@ -10,7 +10,8 @@ export const FieldState = ({
   attributeIdentifier,
   fieldRole,
   fieldSubrole,
-  isResponsible
+  isResponsible,
+  showStateDropdown
 }) => {
 
   const OPTIONS = [
@@ -89,6 +90,8 @@ export const FieldState = ({
 
   return (
     <div className={`field-state-container ${extraClass}`}>
+      {
+      showStateDropdown && (
       <div className="field-state-select">
         <button
           aria-expanded={isOpen}
@@ -125,8 +128,9 @@ export const FieldState = ({
           </ul>
         )}
       </div>
+      )}
 
-      <div className="field-state-role">
+      <div className={"field-state-role" + (showStateDropdown ? '' : ' no-dropdown')}>
         { isProtected &&
           <>
             <button 

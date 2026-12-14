@@ -115,6 +115,10 @@
   border-left: 1px solid $color-black-50;
   color: #1a1a1a;
   white-space: nowrap;
+  &.no-dropdown {
+    border-left: 0 !important;
+    padding-left: 0 !important;
+  }
 }
 .passive > .field-state-role {
   color: $color-black-40;
