@@ -1,12 +1,12 @@
 import React, {useCallback,useState} from 'react'
 import CustomField from './CustomField.jsx'
 import Matrix from './Matrix'
-import { Form, Label } from 'semantic-ui-react'
 import Info from './Info.jsx'
+import { FieldState } from './FieldState.jsx'
 import projectUtils from '../../utils/projectUtils'
 import inputUtils from '../../utils/inputUtils'
 import { showField } from '../../utils/projectVisibilityUtils'
-import { EDIT_PROJECT_TIMETABLE_FORM } from '../../constants'
+import { EDIT_PROJECT_TIMETABLE_FORM, EDIT_PROJECT_FORM } from '../../constants'
 import InputLockedMessage from './InputLockedMessage.jsx'
 import { useSelector } from 'react-redux'
 import { withTranslation } from 'react-i18next'
@@ -66,6 +66,7 @@ const FormField = ({
   const [lockStatus, setLockStatus] = useState({})
   const savingField = useSelector(state => state.project.savingField)
   const testingConnection = useSelector(state => state.project.testingConnection)
+  const loggedInUser = useSelector(state => state.user?.myUser)
   const handleBlurSave = useCallback(() => {
     if (typeof handleSave === 'function') {
       handleSave(field.name)
@@ -253,13 +254,28 @@ const FormField = ({
 
     const LabelContainerAs = field.as === 'fieldset' ? 'legend' : 'div';
     const LabelAs = field.as === 'fieldset' ? 'div' : 'label'
+    const FieldContainer = field.as || 'div'
+    const STATEFUL_FIELD_TYPES = ['short_text', 'rich_text','rich_text_short', 'fieldset']
+    const showFieldState = field.editable && formName == EDIT_PROJECT_FORM;
+    const showStateDropdown = showFieldState && STATEFUL_FIELD_TYPES.includes(field.type)
+
+    const isResponsible = formValues?.vastuuhenkilo_nimi && formValues?.vastuuhenkilo_nimi === loggedInUser?.id
     return (
-      <Form.Field
+      <FieldContainer
         id={field.name}
-        className={`input-container ${isOneLineField ? 'small-margin' : ''} ${
+        className={`form-field input-container ${isOneLineField ? 'small-margin' : ''} ${
           showError ? 'error' : ''} ${highlightStyle}`}
-        as={field.as ? field.as : 'div'}
       >
+        {showFieldState && (
+          <FieldState
+            t={t}
+            attributeIdentifier={field.name}
+            fieldRole={field.field_roles}
+            fieldSubrole={field.field_subroles}
+            isResponsible={isResponsible}
+            showStateDropdown={showStateDropdown}
+          />
+        )}
         {highlightStyle === "yellow" ? <div className={highlightStyle + " highlight-flag"}>{highlightedTag}</div> : ''}
         {!isOneLineField && !timetableBoolean && (
           <LabelContainerAs className='input-header-container'>
@@ -291,7 +307,7 @@ const FormField = ({
         {renderField(null)}
         {showError && !shouldHideError && <div className="error-text">{showError}</div>}
         {assistiveText && <div className='assistive-text'>{assistiveText}.</div>}
-      </Form.Field>
+      </FieldContainer>
     )
   }
   const renderComponent = () => {

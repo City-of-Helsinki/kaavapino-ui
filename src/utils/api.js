@@ -49,6 +49,9 @@ export const documentsApi = new Api('/v1/projects/:id/documents/')
 
 export const phaseApi = new Api('/v1/phases/')
 export const projectApi = new Api('/v1/projects/')
+export const projectAttributeStatesApi = new Api(
+  '/v1/projects/:projectId/attribute_states/'
+)
 export const projectDeadlinesApi = new Api('/v1/deadlines/')
 export const projectDateTypesApi = new Api("/v1/deadlines/date_types/")
 export const projectDateValidateApi = new Api("/v1/deadlines/validate/")
@@ -67,6 +70,7 @@ export const overviewFloorAreaTargetApi = new Api('/v1/targetfloorareas/')
 export const cardSchemaApi = new Api('/v1/cardschema/')
 export const externalDocumentsApi = new Api('/v1/projects/:id/external_documents/')
 export const attributesApi = new Api('/v1/attributes/')
+export const attributeStateApi = new Api('/v1/attributes/set_state/')
 export const attributesApiLock = new Api('/v1/attributes/lock/')
 export const attributesApiUnlock = new Api('/v1/attributes/unlock/')
 export const attributesApiUnlockAll = new Api('/v1/attributes/unlock_all/')

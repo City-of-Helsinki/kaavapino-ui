@@ -96,6 +96,27 @@
   }
 }
 
+.new-project-form {
+  padding-top: 20px;
+  .full-width {
+    width: 100%;
+  }
+  .two-columns {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    .form-field {
+      width: 100%;
+      margin-bottom: 0 !important;
+    }
+  }
+  [class^="Select-module"][disabled] {
+    color: #999;
+  }
+}
+
 @media screen and (min-width: 600px) {
   .form-modal {
     .subtype-input-container .radio-input-container {

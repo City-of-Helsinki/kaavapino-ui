@@ -177,8 +177,8 @@ class NewProjectFormModal extends Component {
           {isEdit ? t('project-base.modify') : t('project-base.add')}
         </Modal.Header>
         <Modal.Content as="section">
-          <Form>
-            <Form.Group widths="equal" as="section">
+          <Form className="new-project-form">
+            <section className="full-width">
               {this.getFormField({
                 className: 'ui fluid input',
                 field: {
@@ -197,8 +197,8 @@ class NewProjectFormModal extends Component {
                   multiple: false
                 }
               })}
-            </Form.Group>
-            <Form.Group widths="equal" as="section">
+            </section>
+            <section className="two-columns">
               {this.getFormField({
                 field: {
                   id : "new_project_" + PROJECT_NAME,
@@ -220,7 +220,7 @@ class NewProjectFormModal extends Component {
                   help_text: t('project-base.responsible-help')
                 }
               })}
-            </Form.Group>
+            </section>
             {this.getFormField({
               field: {
                 name: PUBLIC,

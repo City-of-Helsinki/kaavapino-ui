@@ -43,7 +43,7 @@
     margin-top: 5px;
     width: 100%;
   }
-  .ui.form .field > .selection.dropdown {
+  .ui.form .form-field > .selection.dropdown {
     padding: 6px 16px 6px 4px;
     min-height: 40px;
     font-size: $size14;
@@ -65,8 +65,8 @@
   .collapse-content {
     padding: 0 12px;
   }
-  .field,
-  .ui.form .field {
+  .form-field,
+  .ui.form .form-field {
     margin-top: 0;
   }
   .ui.dropdown > .text {

@@ -138,7 +138,13 @@ import {
   restoreTimelineSnapshot,
   resetFormErrors,
   SET_NETWORK_STATUS,
-  RESET_NETWORK_STATUS
+  RESET_NETWORK_STATUS,
+  FETCH_PROJECT_ATTRIBUTE_STATES,
+  fetchProjectAttributeStatesSuccessful,
+  fetchProjectAttributeStatesFailed,
+  SET_PROJECT_ATTRIBUTE_STATE,
+  setProjectAttributeStateSuccessful,
+  setProjectAttributeStateFailed
 } from '../actions/projectActions'
 import { startSubmit, stopSubmit, setSubmitSucceeded, change } from 'redux-form'
 import { error } from '../actions/apiActions'
@@ -161,7 +167,9 @@ import {
   pingApi,
   getAttributeDataApi,
   projectDateTypesApi,
-  projectDateValidateApi
+  projectDateValidateApi,
+  projectAttributeStatesApi,
+  attributeStateApi
 } from '../utils/api'
 import { usersSelector } from '../selectors/userSelector'
 import {
@@ -227,8 +235,39 @@ export default function* projectSaga() {
     takeLatest(GET_ATTRIBUTE_DATA, getAttributeData),
     takeLatest(SET_ATTRIBUTE_DATA, setAttributeData),
     takeLatest(FETCH_DISABLED_DATES_START, getProjectDisabledDeadlineDates),
-    takeLatest(VALIDATE_DATE, validateDate)
+    takeLatest(VALIDATE_DATE, validateDate),
+    takeLatest(FETCH_PROJECT_ATTRIBUTE_STATES, fetchProjectAttributeStates),
+    takeEvery(SET_PROJECT_ATTRIBUTE_STATE, setProjectAttributeState)
   ])
+}
+
+export function* fetchProjectAttributeStates({ payload: projectId }) {
+  try {
+    const attributeStates = yield call(
+      projectAttributeStatesApi.get,
+      { path: { projectId } }
+    )
+    yield put(fetchProjectAttributeStatesSuccessful(attributeStates))
+  } catch (e) {
+    yield put(fetchProjectAttributeStatesFailed())
+    yield put(error(e))
+  }
+}
+
+export function* setProjectAttributeState({ payload }) {
+  const { projectName, attributeIdentifier, attributeState } = payload
+
+  try {
+    const savedState = yield call(attributeStateApi.post, {
+      project_name: projectName,
+      attribute_identifier: attributeIdentifier,
+      attribute_state: attributeState
+    })
+    yield put(setProjectAttributeStateSuccessful(savedState, attributeState))
+  } catch (e) {
+    yield put(setProjectAttributeStateFailed(attributeIdentifier, attributeState))
+    yield put(error(e))
+  }
 }
 //Check if user has access to internet
 function createOnlineChannel() {

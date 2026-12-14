@@ -1,6 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { Form, Label } from 'semantic-ui-react';
+import { Label } from 'semantic-ui-react';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import { checkingSelector, formErrorListSelector } from '../../../selectors/projectSelector.js';
@@ -95,7 +95,7 @@ const FieldsetField = ({
   const containerClass = `input-container ${errorText || isNetworkErrorField ? 'error' : ''} ${fieldsetDisabled ? 'disabled-fieldset' : ''}`;
   return (
     <div className={containerClass}>
-      <Form.Field required={required} className={isHighlighted ? "yellow-fieldset" : ""}>
+      <div className={`form-field${required ? 'required' : ''}${isHighlighted ? "yellow-fieldset" : ""}`}>
         {isHighlighted && <div className={"yellow-fieldset" + " highlight-flag"}>{highlightedTag}</div>}
         {getInputHeader()}
         <CustomField
@@ -129,7 +129,7 @@ const FieldsetField = ({
           <NetworkErrorState fieldName={name} />
         )}
         {field.assistive_text && <div className='assistive-text'>{field.assistive_text}.</div>}
-      </Form.Field>
+      </div>
     </div>
   );
 };

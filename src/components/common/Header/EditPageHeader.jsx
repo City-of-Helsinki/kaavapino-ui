@@ -4,7 +4,13 @@ import { Navigation, Button, IconAngleLeft, IconCheck, IconErrorFill, LoadingSpi
 import { useHistory } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { setTestingConnection } from '../../../actions/projectActions.js';
-import { lastSavedSelector, projectNetworkSelector, savingSelector, selectedPhaseSelector } from '../../../selectors/projectSelector';
+import {
+  lastSavedSelector,
+  projectNetworkSelector,
+  savingAttributeStateSelector,
+  savingSelector,
+  selectedPhaseSelector
+} from '../../../selectors/projectSelector';
 import { schemaSelector } from '../../../selectors/schemaSelector.js';
 import schemaUtils from '../../../utils/schemaUtils';
 import { useInterval } from '../../../hooks/connectionPoller.js';
@@ -25,7 +31,9 @@ const EditPageHeader = ({ title, pollConnection, currentSectionIndex, location }
 
   const projectNetwork = useSelector(state => projectNetworkSelector(state));
   const lastSaved = useSelector(state => lastSavedSelector(state));
-  const saving = useSelector(state => savingSelector(state));
+  const savingProject = useSelector(state => savingSelector(state));
+  const savingAttributeState = useSelector(state => savingAttributeStateSelector(state));
+  const saving = savingProject || savingAttributeState;
   const schema = useSelector(state => schemaSelector(state));
   const selectedPhase = useSelector(state => selectedPhaseSelector(state));
   const isConnectionRestored = projectNetwork?.status === 'success' || lastSaved?.status === 'connection_restored';

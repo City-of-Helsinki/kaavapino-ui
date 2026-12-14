@@ -107,9 +107,14 @@ h4 {
   border: none;
   margin: 0;
 }
-.ui.form .field {
+.ui.form .form-field {
   margin: 0 $size4 $size32 0;
 }
+
+.ui.form .fieldset-container .form-field {
+  margin: 0;
+}
+
 .ui.dimmer {
   z-index: $z-index-bg-dimmer;
 }
@@ -280,13 +285,13 @@ ul {
   }
 }
 
-.project-input-container .ui.segment .field {
+.project-input-container .ui.segment .form-field {
   border-left: 6px solid transparent;
   margin-left: -22px;
 }
 
 .project-input-container .ui.segment {
-  .field.yellow {
+  .form-field.yellow {
     border-left: 6px solid $tagyellow;
     margin-top: 63px;
 
@@ -301,7 +306,7 @@ ul {
     }
   }
 
-  .field.yellow-fieldset{
+  .form-field.yellow-fieldset{
     border-left: 6px solid #ffc61f;
     margin-left: -6px !important;
     margin-top: 20px;
