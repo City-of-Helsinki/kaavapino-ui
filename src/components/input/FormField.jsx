@@ -256,7 +256,8 @@ const FormField = ({
     const LabelAs = field.as === 'fieldset' ? 'div' : 'label'
     const FieldContainer = field.as || 'div'
     const STATEFUL_FIELD_TYPES = ['short_text', 'rich_text','rich_text_short', 'fieldset']
-    const showFieldState = field.editable && formName == EDIT_PROJECT_FORM && STATEFUL_FIELD_TYPES.includes(field.type);
+    const showFieldState = field.editable && formName == EDIT_PROJECT_FORM;
+    const showStateDropdown = showFieldState && STATEFUL_FIELD_TYPES.includes(field.type)
 
     const isResponsible = formValues?.vastuuhenkilo_nimi && formValues?.vastuuhenkilo_nimi === loggedInUser?.id
     return (
@@ -272,7 +273,7 @@ const FormField = ({
             fieldRole={field.field_roles}
             fieldSubrole={field.field_subroles}
             isResponsible={isResponsible}
-            showStateDropdown={true}
+            showStateDropdown={showStateDropdown}
           />
         )}
         {highlightStyle === "yellow" ? <div className={highlightStyle + " highlight-flag"}>{highlightedTag}</div> : ''}
