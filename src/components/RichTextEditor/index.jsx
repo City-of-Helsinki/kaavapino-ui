@@ -68,7 +68,7 @@ const formats = [
 function RichTextEditor(props) {
   const {
     input: { value, ...inputProps },
-    fieldData: { required },
+    fieldData: { required, field_roles: fieldRole },
     largeField,
     disabled,
     meta,
@@ -92,7 +92,8 @@ function RichTextEditor(props) {
     attributeData,
     phaseIsClosed,
     fieldDisabled,
-    checking
+    checking,
+    formValues
   } = props
 
   const dispatch = useDispatch()
@@ -104,6 +105,7 @@ function RichTextEditor(props) {
   const lockedStatus = useSelector(state => lockedSelector(state))
   const fieldComments = useSelector(fieldCommentsSelector)
   const userId = useSelector(userIdSelector)
+  const loggedInUserId = useSelector(state => state.user?.myUser?.id)
   const projectId = useSelector(currentProjectIdSelector)
   const connection = useSelector(state => pollSelector(state))
   const lastSaved = useSelector(state => lastSavedSelector(state))
@@ -112,7 +114,12 @@ function RichTextEditor(props) {
   const connectionErrorFields = useSelector(connectionErrorFieldsSelector) || []
   const fieldsWithAnyError = useSelector(fieldsWithAnyErrorSelector) || []
   const testingConnection = useSelector(testingConnectionSelector)
-  const { setFieldState } = useFieldState(inputProps.name)
+  const { setFieldState } = useFieldState(inputProps.name, {
+    fieldRole,
+    isResponsible:
+      formValues?.vastuuhenkilo_nimi &&
+      formValues.vastuuhenkilo_nimi === loggedInUserId
+  })
 
   const [showComments, setShowComments] = useState(false)
   const [toolbarVisible, setToolbarVisible] = useState(false)

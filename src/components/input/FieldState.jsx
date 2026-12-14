@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { useSelector } from 'react-redux'
 import { IconAngleDown } from 'hds-react'
 import { useFieldState } from '../../hooks/useFieldState'
 import './FieldState.scss'
@@ -32,9 +31,8 @@ export const FieldState = ({
     }
   ]
 
-  const { fieldState, isSaving, setFieldState } =
-    useFieldState(attributeIdentifier)
-  const userRole = useSelector(state => state.user?.myUser?.privilege_name);
+  const { fieldState, isReadonly, isSaving, setFieldState, userRole } =
+    useFieldState(attributeIdentifier, { fieldRole, isResponsible })
 
   const [isOpen, setIsOpen] = useState(false)
   const [tooltipOpen, setTooltipOpen] = useState(false)
@@ -63,7 +61,6 @@ export const FieldState = ({
   )
 
   const isPassive = isSaving;
-  const isReadonly = userRole === "Asiantuntija" && fieldRole !== "Asiantuntija";
   const isOwnedByUser = fieldRole === "Vastuuhenkilö" ? isResponsible : userRole === fieldRole
   let extraClass = isReadonly ? 'readonly' : ''
   extraClass = isOwnedByUser ? 'owned' : extraClass

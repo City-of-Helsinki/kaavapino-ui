@@ -2,9 +2,13 @@ import { useCallback, useEffect, useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { setProjectAttributeState } from '../actions/projectActions'
 
-export const useFieldState = attributeIdentifier => {
+export const useFieldState = (
+  attributeIdentifier,
+  { fieldRole, isResponsible } = {}
+) => {
   const dispatch = useDispatch()
   const projectName = useSelector(state => state.project.currentProject?.name)
+  const userRole = useSelector(state => state.user?.myUser?.privilege_name)
   const fieldState = useSelector(
     state =>
       state.project.attributeStates?.[attributeIdentifier] || 'empty'
@@ -15,6 +19,9 @@ export const useFieldState = attributeIdentifier => {
       !!state.project.pendingAttributeStates?.[attributeIdentifier]
   )
   const pendingRef = useRef(isSaving)
+  const isReadonly =
+    (userRole === 'Asiantuntija' && fieldRole !== 'Asiantuntija') ||
+    (userRole === 'Vastuuhenkilö' && !isResponsible)
 
   useEffect(() => {
     pendingRef.current = isSaving
@@ -25,7 +32,8 @@ export const useFieldState = attributeIdentifier => {
       if (
         !projectName ||
         pendingRef.current ||
-        fieldState === nextState
+        fieldState === nextState ||
+        isReadonly
       ) {
         return
       }
@@ -39,8 +47,14 @@ export const useFieldState = attributeIdentifier => {
         )
       )
     },
-    [attributeIdentifier, dispatch, fieldState, projectName]
+    [
+      attributeIdentifier,
+      dispatch,
+      fieldState,
+      isReadonly,
+      projectName
+    ]
   )
 
-  return { fieldState, isSaving, setFieldState }
+  return { fieldState, isReadonly, isSaving, setFieldState, userRole }
 }

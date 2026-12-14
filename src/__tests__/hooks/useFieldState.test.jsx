@@ -8,9 +8,9 @@ import { useFieldState } from '../../hooks/useFieldState'
 
 const mockStore = configureStore()
 
-const renderFieldState = project => {
-  const store = mockStore({ project })
-  const hook = renderHook(() => useFieldState('description'), {
+const renderFieldState = (project, options = {}, user) => {
+  const store = mockStore({ project, user })
+  const hook = renderHook(() => useFieldState('description', options), {
     wrapper: ({ children }) => (
       <Provider store={store}>{children}</Provider>
     )
@@ -61,6 +61,24 @@ describe('useFieldState', () => {
 
     act(() => result.current.setFieldState('in_progress'))
 
+    expect(store.getActions()).toEqual([])
+  })
+
+  it('does not save a state without the required field role', () => {
+    const { result, store } = renderFieldState(
+      {
+        currentProject: { name: 'Test project' },
+        attributeStates: { description: 'completed' },
+        pendingAttributeStates: {},
+        loadingAttributeStates: false
+      },
+      { fieldRole: 'Vastuuhenkilö', isResponsible: false },
+      { myUser: { privilege_name: 'Vastuuhenkilö' } }
+    )
+
+    act(() => result.current.setFieldState('in_progress'))
+
+    expect(result.current.isReadonly).toBe(true)
     expect(store.getActions()).toEqual([])
   })
 })
