@@ -92,9 +92,11 @@
   cursor: pointer;
   border-radius: 2px;
 
-  &:hover,
-  &:focus {
+  &:hover {
     background: $color-bus-light;
+  }
+
+  &:focus-visible {
     outline: 2px solid $color-coat-of-arms;
     outline-offset: -2px;
   }
