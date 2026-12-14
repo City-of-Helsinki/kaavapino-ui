@@ -61,12 +61,12 @@ const FormField = ({
   allowedToEdit,
   timetable_editable,
   isAdmin,
-  isResponsible,
   ...rest
 }) => {
   const [lockStatus, setLockStatus] = useState({})
   const savingField = useSelector(state => state.project.savingField)
   const testingConnection = useSelector(state => state.project.testingConnection)
+  const loggedInUser = useSelector(state => state.user?.myUser)
   const handleBlurSave = useCallback(() => {
     if (typeof handleSave === 'function') {
       handleSave(field.name)
@@ -255,7 +255,11 @@ const FormField = ({
     const LabelContainerAs = field.as === 'fieldset' ? 'legend' : 'div';
     const LabelAs = field.as === 'fieldset' ? 'div' : 'label'
     const FieldContainer = field.as || 'div'
-    const showFieldState = field.editable && formName == EDIT_PROJECT_FORM;
+    console.log(field.type)
+    const STATEFUL_FIELD_TYPES = ['short_text', 'rich_text','rich_text_short', 'fieldset']
+    const showFieldState = field.editable && formName == EDIT_PROJECT_FORM && STATEFUL_FIELD_TYPES.includes(field.type);
+
+    const isResponsible = formValues?.vastuuhenkilo_nimi && formValues?.vastuuhenkilo_nimi === loggedInUser?.id
     return (
       <FieldContainer
         id={field.name}
@@ -266,8 +270,8 @@ const FormField = ({
           <FieldState
             t={t}
             attributeIdentifier={field.name}
+            fieldRole={field.field_roles}
             fieldSubrole={field.field_subroles}
-            isAdmin={isAdmin}
             isResponsible={isResponsible}
           />
         )}

@@ -4,13 +4,16 @@ import { IconAngleDown } from 'hds-react'
 import { setProjectAttributeState } from '../../actions/projectActions'
 import './FieldState.scss'
 
+
 export const FieldState = ({
   t,
   attributeIdentifier,
+  fieldRole,
   fieldSubrole,
-  isResponsible,
+  isResponsible
 }) => {
-  const options = [
+
+  const OPTIONS = [
     {
       value: 'empty',
       label: t('project.field-state-unselected'),
@@ -38,6 +41,23 @@ export const FieldState = ({
       state.project.loadingAttributeStates ||
       !!state.project.pendingAttributeStates?.[attributeIdentifier]
   )
+  const userRole = useSelector(state => state.user?.myUser?.privilege_name);
+
+  const [isOpen, setIsOpen] = useState(false)
+  const [tooltipOpen, setTooltipOpen] = useState(false)
+  const selectedOption =
+    OPTIONS.find(option => option.value === attributeState) || OPTIONS[0]
+
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (!e.target.closest('.field-state-container')) {
+        setTooltipOpen(false)
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener('click', handleOutsideClick)
+    return () => document.removeEventListener('click', handleOutsideClick)
+  }, [])
 
   const renderOption = option => (
     <span className="field-state-option">
@@ -49,27 +69,9 @@ export const FieldState = ({
     </span>
   )
 
-  const selectedOption =
-    options.find(option => option.value === attributeState) || options[0]
-  const [isOpen, setIsOpen] = useState(false)
-  const [tooltipOpen, setTooltipOpen] = useState(false)
-
-  useEffect(() => {
-    const handleOutsideClick = (e) => {
-      // Close both tooltip and state select on outside click
-      if (!e.target.closest('.field-state-container')) {
-        setTooltipOpen(false)
-        setIsOpen(false)
-      }
-    }
-    document.addEventListener('click', handleOutsideClick)
-    return () => document.removeEventListener('click', handleOutsideClick)
-  }, [])
-
-  // For debug, implement later
   const isPassive = isSaving;
-  const isReadonly = false;
-  const isOwnedByUser = isResponsible && (fieldSubrole?.toLowerCase().includes("vastuuhenkilö"));
+  const isReadonly = userRole === "Asiantuntija" && fieldRole !== "Asiantuntija";
+  const isOwnedByUser = fieldRole === "Vastuuhenkilö" ? isResponsible : userRole === fieldRole
   let extraClass = isReadonly ? 'readonly' : ''
   extraClass = isOwnedByUser ? 'owned' : extraClass
   extraClass += isPassive ? ' passive' : ""
@@ -102,7 +104,7 @@ export const FieldState = ({
         </button>
         {isOpen && (
           <ul className="field-state-select-menu" role="listbox">
-            {options.map(option => (
+            {OPTIONS.map(option => (
               <li
                 aria-selected={option.value === selectedOption.value}
                 className="field-state-select-option"
