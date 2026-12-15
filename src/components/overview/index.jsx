@@ -16,7 +16,6 @@ import { fetchUsers } from '../../actions/userActions'
 import { usersSelector } from '../../selectors/userSelector'
 import { userIdSelector } from '../../selectors/authSelector'
 import authUtils from '../../utils/authUtils'
-import MobileView from './MobileView'
 import Header from '../common/Header/Header'
 import PropTypes from 'prop-types'
 
@@ -63,19 +62,7 @@ const Overview = ({
     return filters
   }
 
-  const isResponsible = authUtils.isResponsible( currentUserId, users)
   const isExpert = authUtils.isExpert( currentUserId, users)
-  
-  if (isMobile) {
-    return (
-      <MobileView
-        filterList={filterData}
-        isExpert={isExpert}
-        isResponsible={isResponsible}
-      />
-    )
-  }
-
   return (
     <>
       <Header/>

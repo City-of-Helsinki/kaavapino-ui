@@ -1,6 +1,5 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Popup } from 'semantic-ui-react'
 import { LoadingSpinner } from 'hds-react'
 import ProjectTimeline from '../ProjectTimeline/ProjectTimeline'
 import { truncate } from 'lodash'
@@ -31,26 +30,16 @@ const ListItem = ({
     <div className="project-list-item-container">
       <div className="project-list-item">
         <span className="project-list-item-name left field-ellipsis">
-          <Popup
-            trigger={
-              <Link className="project-name" to={`/projects/${id}`}>
-                {truncate(name, { length: MAX_PROJECT_NAME_LENGTH })}
-              </Link>
-            }
-            on="hover"
-            content={name}
-          />
+          <Link className="project-name" to={`/projects/${id}`}>
+            {truncate(name, { length: MAX_PROJECT_NAME_LENGTH })}
+          </Link>
         </span>
         <span className="left field-ellipsis">{projectId}</span>
         <span className="project-list-item-pino field-ellipsis left">
           {pino_number}
         </span>
         <span className="left field-ellipsis">{subtype}</span>
-        <Popup
-          trigger={<span className="field-ellipsis left">{user}</span>}
-          on="hover"
-          content={user}
-        />
+        <span className="field-ellipsis left">{user}</span>
         <span className="project-list-item-phase left field-ellipsis">
           <Status color={phaseColor} /> {phaseName}
         </span>
