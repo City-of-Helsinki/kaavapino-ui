@@ -3,6 +3,31 @@
   max-width: 1200px;
   width: calc(100% - 32px);
   
+  .overview-content-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 1200px;
+  }
+  h2 {
+    font-size: 1.125rem !important;
+  }
+  .overview-map-container,
+  .overview-floor-area-container,
+  .overview-projects-container {
+    background-color: #f2f2f2;
+    padding: 16px 24px 24px 24px;
+  }
+
+  .overview-projects-container {
+    width: 50%;
+  }
+  @media (max-width: 768px) {
+    .overview-projects-container {
+      width: 100%;
+    }
+  }
+
   .nav-header-content {
     margin-top: 0px !important;
   }
@@ -14,10 +39,7 @@
       min-height: 56px;
     }
   }
-  .committee-diagram {
-    height: 200px;
-    background-color: $accessible-grey;
-  }
+
   .geometry-input-container {
     .geometry-input {
       height: 750px;
@@ -76,18 +98,6 @@
     }
   }
 
-  .ui.segment {
-    box-shadow: none;
-    padding: 0 $size16;
-  }
-
-  .ui.grid > .column:not(.row) {
-    padding: $size16;
-  }
-
-  .ui.grid {
-    margin: -($size16);
-  }
 }
 .floor-area {
   margin-bottom: 20px;
@@ -186,6 +196,13 @@
     background-color: $accessible-grey;
   }
 }
+
+.map-header {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+}
+
 .map-area {
   .filters-list {
     margin-bottom: 20px;
@@ -247,19 +264,4 @@
   min-height: 32px;
   max-height: 32px;
   margin: 10px;
-}
-
-.filters-list {
-  .ui.segment {
-    box-shadow: none;
-    padding: 0 $size12;
-  }
-
-  .ui.grid > .column:not(.row) {
-    padding: $size12;
-  }
-
-  .ui.grid {
-    margin: -($size12);
-  }
 }
