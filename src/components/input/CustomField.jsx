@@ -11,7 +11,6 @@ import Link from './Link.jsx'
 import DateTime from './DateTime.jsx'
 import { Field, FieldArray } from 'redux-form'
 import CustomRadioButton from './CustomRadioButton.jsx'
-import ToggleButton from './ToggleButton.jsx'
 import HDSToggleButton from './HDSToggleButton.jsx'
 import RichTextEditor from '../RichTextEditor'
 import OnHoldCheckbox from './OnholdCheckbox.jsx'
@@ -406,11 +405,6 @@ class CustomField extends Component {
     )
   }
 
-  renderToggle = props => {
-    const { handleBlurSave } = this.props
-    return <ToggleButton onBlur={handleBlurSave} {...props} />
-  }
-
   renderHDSToggle = props => {
     const { handleBlurSave } = this.props;
     return <HDSToggleButton onBlur={handleBlurSave} {...props} />
@@ -672,7 +666,6 @@ class CustomField extends Component {
       case 'boolean':
         return this.renderBooleanRadio
       case 'toggle':
-        return this.renderToggle
       case 'hds-toggle':
         return this.renderHDSToggle
       case 'string':

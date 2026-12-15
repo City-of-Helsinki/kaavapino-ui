@@ -299,11 +299,6 @@ const FormField = ({
     if (isCheckBox && formName === EDIT_PROJECT_TIMETABLE_FORM) {
       return renderCheckBox()
     }
-
-    // Only for project timetable modal
-    if (field.type === 'checkbox-onhold') {
-      return renderOnHoldCheckbox()
-    }
     // Only for project timetable modal
     if (isDeadlineInfo && formName === EDIT_PROJECT_TIMETABLE_FORM) {
       return renderDeadlineInfoField()

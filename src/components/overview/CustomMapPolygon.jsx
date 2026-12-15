@@ -1,6 +1,5 @@
 import React from 'react'
 import { Polygon, Popup } from 'react-leaflet'
-import { Grid } from 'semantic-ui-react'
 import { Button } from 'hds-react'
 import { useTranslation } from 'react-i18next'
 import { withRouter } from 'react-router-dom'
@@ -32,58 +31,68 @@ const CustomMapPolygon = ({
     }
 
     return (
-      <Grid columns="equal" className="tooltip">
-        <Grid.Row>
-          <Grid.Column>{project.pino_number}</Grid.Column>
-        </Grid.Row>
-        <Grid.Row>
-          <Grid.Column className="header">{project.name}</Grid.Column>
-        </Grid.Row>
-        <Grid.Row>
-          <Grid.Column>{t('floor-area.tooltip.phase')}</Grid.Column>
-          <Grid.Column textAlign="right">
+      <div className="map-polygon-tooltip">
+        <div className="map-polygon-tooltip__row">
+          <div className="map-polygon-tooltip__column">{project.pino_number}</div>
+        </div>
+        <div className="map-polygon-tooltip__row">
+          <div className="map-polygon-tooltip__column map-polygon-tooltip__header">
+            {project.name}
+          </div>
+        </div>
+        <div className="map-polygon-tooltip__row">
+          <div className="map-polygon-tooltip__column">
+            {t('floor-area.tooltip.phase')}
+          </div>
+          <div className="map-polygon-tooltip__column map-polygon-tooltip__column--right">
             <span
               style={{ backgroundColor: project.phase?.color_code }}
-              className="dot"
+              className="map-polygon-tooltip__phase-dot"
             ></span>
-            <span className="value">{project.phase?.name}</span>
-          </Grid.Column>
-        </Grid.Row>
-        <Grid.Row>
-          <Grid.Column>{t('floor-area.tooltip.process-size')}</Grid.Column>
-          <Grid.Column className="value" textAlign="right">
+            <span className="map-polygon-tooltip__value">
+              {project.phase?.name}
+            </span>
+          </div>
+        </div>
+        <div className="map-polygon-tooltip__row">
+          <div className="map-polygon-tooltip__column">
+            {t('floor-area.tooltip.process-size')}
+          </div>
+          <div className="map-polygon-tooltip__column map-polygon-tooltip__column--right map-polygon-tooltip__value">
             {project.subtype?.name}
-          </Grid.Column>
-        </Grid.Row>
-        <Grid.Row>
-          <Grid.Column>{t('floor-area.tooltip.responsible-person')}</Grid.Column>
-          <Grid.Column className="value" textAlign="right">
+          </div>
+        </div>
+        <div className="map-polygon-tooltip__row">
+          <div className="map-polygon-tooltip__column">
+            {t('floor-area.tooltip.responsible-person')}
+          </div>
+          <div className="map-polygon-tooltip__column map-polygon-tooltip__column--right map-polygon-tooltip__value">
             {project.user_name}
-          </Grid.Column>
-        </Grid.Row>
-        <Grid.Row>
-          <Grid.Column className="button-area">
+          </div>
+        </div>
+        <div className="map-polygon-tooltip__row">
+          <div className="map-polygon-tooltip__column map-polygon-tooltip__button-area">
             <Button
               onClick={() => goToProjectCard(project.pk)}
-              className="tooltip-button"
+              className="map-polygon-tooltip__button"
               variant="supplementary"
             >
               {t('floor-area.tooltip.show-project-card')}
             </Button>
-          </Grid.Column>
-          <Grid.Column className="button-area" textAlign="right">
+          </div>
+          <div className="map-polygon-tooltip__column map-polygon-tooltip__column--right map-polygon-tooltip__button-area">
             {isPrivileged && (
               <Button
                 onClick={() => goToProjectEdit(project.pk)}
-                className="tooltip-button"
+                className="map-polygon-tooltip__button"
                 variant="supplementary"
               >
                 {t('floor-area.tooltip.modify')}
               </Button>
             )}
-          </Grid.Column>
-        </Grid.Row>
-      </Grid>
+          </div>
+        </div>
+      </div>
     )
   }
 

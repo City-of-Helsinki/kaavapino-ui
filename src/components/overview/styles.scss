@@ -129,6 +129,63 @@
 
   min-width: 300px;
 }
+.map-polygon-tooltip {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+  z-index: 80;
+  font-family: 'Helsinki Grotesk Regular', sans-serif;
+
+  &__row {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  &__column {
+    flex: 1 1 0;
+    min-width: 0;
+
+    &--right {
+      text-align: right;
+    }
+  }
+
+  &__header,
+  &__value {
+    font-family: 'Helsinki Grotesk Bold', sans-serif;
+  }
+
+  &__header {
+    border-bottom: 1px solid gray;
+    font-size: $size16;
+    margin-bottom: 2px;
+  }
+
+  &__button-area {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  &__button {
+    height: 25px;
+
+    span {
+      margin: 0;
+      padding-right: 0;
+      padding-left: 7px;
+    }
+  }
+
+  &__phase-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background-color: $accessible-grey;
+  }
+}
 .map-area {
   .filters-list {
     margin-bottom: 20px;
