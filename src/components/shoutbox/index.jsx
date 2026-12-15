@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react'
-import { Button } from 'semantic-ui-react'
 import './shoutbox.scss'
 import Comments from './comments'
 import { useOutsideClick } from '../../hooks/useOutsideClick'
@@ -11,9 +10,8 @@ import { useTranslation } from 'react-i18next'
 
 const ShoutBoxButton = ({ unreadCommentsCount, ...rest }) => {
   const { t } = useTranslation()
-
   return (
-    <Button className="shoutbox-button" {...rest}>
+    <button className="shoutbox-button" onClick={rest?.onClick}>
       <div>{t('shoutbox.title')}</div>
       <div className="comment-icon-container">
         <div className="comment-icon" />
@@ -21,7 +19,7 @@ const ShoutBoxButton = ({ unreadCommentsCount, ...rest }) => {
           <div className="unread-comments-count">{unreadCommentsCount}</div>
         )}
       </div>
-    </Button>
+    </button>
   )
 }
 

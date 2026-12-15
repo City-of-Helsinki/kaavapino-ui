@@ -1,7 +1,7 @@
 import React, {useCallback,useState} from 'react'
 import CustomField from './CustomField.jsx'
 import Matrix from './Matrix'
-import { Form, Label } from 'semantic-ui-react'
+import { Form } from 'semantic-ui-react'
 import Info from './Info.jsx'
 import projectUtils from '../../utils/projectUtils'
 import inputUtils from '../../utils/inputUtils'

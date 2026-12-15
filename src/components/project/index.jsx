@@ -50,7 +50,7 @@ import { withRouter } from 'react-router-dom'
 import Header from '../common/Header/Header.jsx'
 import { downloadDocument } from '../../actions/documentActions'
 import authUtils from '../../utils/authUtils'
-import ConfirmationModal from '../common/ConfirmationModal.jsx'
+import DlResetConfirmModal from '../common/DlResetConfirmModal.jsx'
 import PropTypes from 'prop-types'
 import './Project.scss'
 
@@ -534,7 +534,7 @@ class ProjectPage extends Component {
   }
 
   renderConfirmationDialog = () => {
-    return <ConfirmationModal callback={this.callback} open={this.state.showConfirm} />
+    return <DlResetConfirmModal callback={this.callback} open={this.state.showConfirm} />
   }
 
   callback = (value) => {

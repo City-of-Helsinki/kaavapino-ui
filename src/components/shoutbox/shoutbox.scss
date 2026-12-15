@@ -75,7 +75,7 @@ $comment-list-height-mobile: calc(
 }
 
 /* Override semantic ui button styles */
-.shoutbox-button.ui.button {
+.shoutbox-button {
   align-items: center;
   background: #007293;
   color: white;
@@ -142,7 +142,7 @@ $comment-list-height-mobile: calc(
     }
   }
 
-  .shoutbox-button.ui.button {
+  .shoutbox-button {
     left: 0;
     height: 80px;
     padding: 0 24px;
