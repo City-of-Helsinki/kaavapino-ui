@@ -904,38 +904,6 @@ header{
         }
       }
 
-      .nav-header-info {
-        font-size: $size14;
-        line-height: $size24;
-        margin-top: 0;
-        padding-right: 20px;
-
-        @media screen and (max-width: 599px) {
-          width: 100%;
-          }
-
-        .ui.dropdown {
-          align-items: center;
-          display: inline-flex;
-
-          .menu {
-            max-width: 100%;
-          }
-        }
-
-        .text {
-          max-width: calc(100% - 32px);
-        }
-
-        button{
-          font-size: $size16;
-          font-family: 'Helsinki Grotesk Medium', sans-serif;
-        }
-        button:focus-within{
-          box-shadow: 0 0 0 3px $color-coat-of-arms;
-        }
-      }
-
       .nav-select-container{
         padding-left: 0;
         margin-left: 0;
@@ -1094,29 +1062,6 @@ header{
   width: 100%;
 }
 
-.log-item:not(:last-child) {
-  padding-bottom: 10px;
-}
-.log-item {
-  &.deleted {
-   background-color: red;
-  }
-}
-.log-card {
-  font-size: $size16;
-  max-width: 320px;
-  max-height: 200px;
-  width: 100%;
-  overflow: auto;
-  position: absolute;
-  z-index: 4;
-  margin-top: 5px;
-  margin-left: -69px;
-  .ui.grid>.row {
-    padding-top: 5px;
-    padding-bottom: 5px;
-  }
-}
 .inline {
   display: inline;
 }

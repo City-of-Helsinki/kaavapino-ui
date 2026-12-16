@@ -1,0 +1,45 @@
+.nav-header-info {
+  font-size: $size14;
+  line-height: $size24;
+  margin-top: 0;
+  padding-right: 20px;
+  position: relative;
+
+  button{
+    font-size: $size16;
+    font-family: 'Helsinki Grotesk Medium', sans-serif;
+  }
+  button:focus-within{
+    box-shadow: 0 0 0 3px $color-coat-of-arms;
+  }
+}
+
+.log-card {
+  position: absolute;
+  right: 1.25rem;
+  font-size: $size16;
+  width: 320px;
+  max-height: 200px;
+  overflow: auto;
+  padding: 0;
+  z-index: 4;
+  margin-top: 5px;
+  ul {
+    padding-left: 24px;
+  }
+}
+
+.changelog-item{
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  padding-right: 16px;
+  margin-top:16px;
+  .show-value {
+    max-width:80%;
+  }
+  .info-icon {
+    height: 24px;
+    width: 24px;
+  }
+}
