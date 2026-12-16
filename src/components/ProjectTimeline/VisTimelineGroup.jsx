@@ -1815,14 +1815,11 @@ const VisTimelineGroup = forwardRef(({ groups, items, deadlines, visValues, dead
         <ConfirmModal
           openConfirmModal={openConfirmModal}
           headerText={"Haluatko poistaa rivin?"}
-          contentText={""}
+          contentText={"Jos poistat tämän rivin, et voi palauttaa sitä myöhemmin."}
           button1Text={"Peruuta"}
           button2Text={"Poista rivi"}
           onButtonPress1={handleCancelRemove}
           onButtonPress2={handleRemoveGroup}
-          style={"timetable-danger-modal"}
-          buttonStyle1={"secondary"}
-          buttonStyle2={"danger"}
         />
       </>
       : <LoadingSpinner theme={{ '--spinner-color': '#0000BF' }} />

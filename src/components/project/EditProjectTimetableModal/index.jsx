@@ -1071,9 +1071,6 @@ class EditProjectTimeTableModal extends Component {
               button2Text={"Hylkää muutokset"} 
               onButtonPress1={this.handleCancelCancel} 
               onButtonPress2={this.handleContinueCancel}
-              style={"timetable-danger-modal"}
-              buttonStyle1={"secondary"}
-              buttonStyle2={"danger"}
             />
         </Modal.Content>
         <Modal.Actions>
