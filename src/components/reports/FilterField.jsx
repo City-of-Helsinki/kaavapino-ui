@@ -5,8 +5,6 @@ import SelectInput from '../input/SelectInput'
 import { TextInput } from 'hds-react'
 import { REPORT_FORM } from '../../constants'
 import CustomADUserCombobox from '../input/CustomADUserCombobox'
-import { isArray } from 'lodash'
-import { Grid } from 'semantic-ui-react'
 
 function FilterField({ type, id, options, change, disabled, inputType, name }) {
   const [start, setStart] = useState(null)
@@ -34,7 +32,7 @@ function FilterField({ type, id, options, change, disabled, inputType, name }) {
       <CustomADUserCombobox
         input={{
           onChange: value => {
-            if (!isArray(value)) {
+            if (!Array.isArray(value)) {
               value && change(REPORT_FORM, id, value.id)
             } else {
               let returnValue = []
@@ -53,7 +51,7 @@ function FilterField({ type, id, options, change, disabled, inputType, name }) {
   const renderSelect = () => {
     return (
       <SelectInput
-        multiple={type === 'multiple' || type === 'set' ? true : false}
+        multiple={!!(type === 'multiple' || type === 'set')}
         options={options}
         className="filter-field"
         disabled={disabled}
@@ -69,8 +67,6 @@ function FilterField({ type, id, options, change, disabled, inputType, name }) {
     return (
       <div>
         <div className="range-filters">
-          <Grid>
-            <Grid.Column width={7}>
               <TextInput
                 onChange={event => {
                   setStart(event.target.value)
@@ -81,11 +77,7 @@ function FilterField({ type, id, options, change, disabled, inputType, name }) {
                 disabled={disabled}
                 aria-label="Alkupvm"
               />
-            </Grid.Column>
-            <Grid.Column className="center-horizontal" width={1}>
               -
-            </Grid.Column>
-            <Grid.Column width={7}>
               <TextInput
                 onChange={event => {
                   setEnd(event.target.value)
@@ -95,8 +87,6 @@ function FilterField({ type, id, options, change, disabled, inputType, name }) {
                 disabled={disabled}
                 aria-label="Loppu pvm"
               />
-            </Grid.Column>
-          </Grid>
         </div>
       </div>
     )
