@@ -2,7 +2,6 @@ import React from 'react'
 import { connect } from 'react-redux'
 import { downloadDocument, downloadDocumentPreview } from '../../actions/documentActions'
 import { Button } from 'hds-react'
-import { Grid } from 'semantic-ui-react'
 import { withRouter } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import dayjs from 'dayjs'
@@ -60,42 +59,40 @@ function Document({
   }
 
   return (
-    <Grid columns="equal" className="document-row ">
-      <Grid.Column>
+    <div className="document-row">
+      <div className="document-row__information">
         <span className="document-title document-header">{name}</span>
         <span className="document-last-loaded">
           <span>{t('project.document-last-loaded')} </span>
           <span>{lastDownloaded ? dayjs(lastDownloaded).format('DD.MM.YYYY HH:mm') : ''}</span>
         </span>
-      </Grid.Column>
+      </div>
 
-      <Grid.Column textAlign="right">
-          <>
-            <Button
-              size='small'
-              variant="secondary"
-              onClick={() => {preview()}}
-              href={file}
-              className="document-button"
-              disabled={disablePreview(phaseEnded,schema) || !downloadingDocumentReady}
-            >
-              {t('project.load-preview')}
-            </Button>
-            {isThePersonResponsible && (
-              <Button
-                size='small'
-                variant="primary"
-                onClick={() => download()}
-                href={file}
-                className="document-button"
-                disabled={disableDownload(phaseEnded,hideButtons,schema) || !downloadingDocumentReady}
-              >
-                {t('project.load')}
-              </Button>
-            )}
-          </>
-      </Grid.Column>
-    </Grid>
+      <div className="document-row__actions">
+        <Button
+          size='small'
+          variant="secondary"
+          onClick={() => {preview()}}
+          href={file}
+          className="document-button"
+          disabled={disablePreview(phaseEnded,schema) || !downloadingDocumentReady}
+        >
+          {t('project.load-preview')}
+        </Button>
+        {isThePersonResponsible && (
+          <Button
+            size='small'
+            variant="primary"
+            onClick={() => download()}
+            href={file}
+            className="document-button"
+            disabled={disableDownload(phaseEnded,hideButtons,schema) || !downloadingDocumentReady}
+          >
+            {t('project.load')}
+          </Button>
+        )}
+      </div>
+    </div>
   )
 }
 

@@ -9,15 +9,30 @@
       font-family: "Helsinki Grotesk Medium", sans-serif;
     }
 
-    .ui.grid {
-      margin: 0 0 $size16 0;
-    }
-
-    .ui.grid:last-of-type {
-      margin-bottom: $size20;
-    }
-
     .document-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: $size16;
+      padding: $size24 $size32;
+      gap: $size32;
+      background-color: $light-gray3;
+
+      &:last-child {
+        margin-bottom: $size20;
+      }
+
+      &__information {
+        min-width: 0;
+      }
+
+      &__actions {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
       .document-title {
         margin: 0;
         line-height: $size24;
@@ -41,7 +56,6 @@
         margin-left: 15px;
       }
 
-      background-color: $light-gray3;
     }
   }
 
@@ -96,12 +110,4 @@
     }
   }
 
-  .document-row .column {
-    padding: $size24 $size32 !important;
-    &.right {
-      display: flex !important;
-      align-items: center;
-      justify-content: flex-end;
-    }
-  }
 }
