@@ -2,8 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react'
 import PropTypes from 'prop-types'
 import DropdownFilter from './DropdownFilter'
 import projectUtils from '../../../utils/projectUtils'
-import { Grid } from 'semantic-ui-react'
 import CustomADUserCombobox from '../../input/CustomADUserCombobox'
+import './styles.scss'
 function FilterList({ filterList, currentFilter, onChange, defaultYear, onUserChange }) {
   const [filters, setFilters] = useState(currentFilter)
 
@@ -41,7 +41,7 @@ function FilterList({ filterList, currentFilter, onChange, defaultYear, onUserCh
     return filterList.map((field, index) => {
       if (field.value_type === 'user') {
         return (
-          <Grid.Column key={`${field.name}`}>
+          <div className="filters-list__item" key={`${field.name}`}>
             <CustomADUserCombobox
               label={field.name}
               input={{
@@ -53,11 +53,11 @@ function FilterList({ filterList, currentFilter, onChange, defaultYear, onUserCh
               placeholder={field.name}
               name={field.name}
             />
-          </Grid.Column>
+          </div>
         )
       }
       return (
-        <Grid.Column key={`${field.name}`}>
+        <div className="filters-list__item" key={`${field.name}`}>
           <DropdownFilter
             key={`${field.name}-filter`}
             name={field.name}
@@ -69,16 +69,16 @@ function FilterList({ filterList, currentFilter, onChange, defaultYear, onUserCh
             multiSelect={!field.accepts_year}
             yearSelect={field.accepts_year}
           />
-        </Grid.Column>
+        </div>
       )
     })
   }
 
   return (
     <div className="filters-list">
-      <Grid stackable columns="equal">
+      <div className="filters-list__items">
         {getFiltersList()}
-      </Grid>
+      </div>
     </div>
   )
 }
