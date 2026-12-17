@@ -16,7 +16,6 @@ import {
   reportLoadingSelector,
   externalReportsUrlSelector
 } from '../../selectors/reportSelector'
-import { Form } from 'semantic-ui-react'
 import ReportFilters from './ReportFilters'
 import { Button, LoadingSpinner, IconLinkExternal } from 'hds-react'
 import { useTranslation } from 'react-i18next'
@@ -188,7 +187,13 @@ function ReportBuilder(props) {
       return null
     }
     return (
-      <Form onSubmit={handleSubmit} className="report-builder-container">
+      <form
+        className="report-builder-container"
+        onSubmit={event => {
+          event.preventDefault()
+          handleSubmit()
+        }}
+      >
         {selectedReport && (
           <div className="report-filter-container">
             <h2>{selectedReport.name}</h2>
@@ -244,7 +249,7 @@ function ReportBuilder(props) {
             </Button>
           </>
         )}
-      </Form>
+      </form>
     )
   }
 

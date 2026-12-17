@@ -64,36 +64,16 @@
     margin-right: 10px;
   }
 }
-.preview-modal {
-  overflow: auto;
+.preview-modal.preview-modal {
+  width: min(1350px, calc(100vw - 32px)) !important;
 
-  @media screen and (min-width: 1350px) {
-    width: 1350px !important;
+  .preview-modal__actions {
+    padding-top: 16px;
   }
 
-  .content {
-    margin-left: 30px !important;
-    margin-right: 30px !important;
-    margin-bottom: 20px;
-
+  .preview-modal__content {
+    padding-bottom: 20px;
     text-overflow: ellipsis;
-  }
-  .actions {
-    margin-right: 0 !important;
-    margin-left: 0 !important;
-    margin-top: 50px !important;
-    margin-bottom: 0 !important;
-
-    .report-create-button {
-      margin-top: 30px;
-      align-self: center;
-      margin-right: 10px;
-    }
-    .report-cancel-button {
-      margin-top: 30px;
-      align-self: center;
-      margin-right: 10px;
-    }
   }
 }
 .table-data-row {
