@@ -1,43 +1,22 @@
 import React, { Component } from 'react'
-import { reduxForm } from 'redux-form'
+import { reduxForm, getFormValues } from 'redux-form'
 import { DOWNLOAD_PROJECT_DATA_FORM } from '../../../constants'
 import FormField from '../../input/FormField.jsx'
 import { connect } from 'react-redux'
 import PropTypes from 'prop-types'
 import { phasesSelector } from '../../../selectors/phaseSelector'
-import { Modal, Form } from 'semantic-ui-react'
 import { getProjectSnapshot, resetProjectSnapshot } from '../../../actions/projectActions'
-import { getFormValues } from 'redux-form'
 import { currentProjectSelector } from '../../../selectors/projectSelector'
 import { CSVLink } from 'react-csv'
 import { withTranslation } from 'react-i18next'
 import { isObject } from 'lodash'
 import toPlaintext from 'quill-delta-to-plaintext'
-import { Button } from 'hds-react'
+import { Button, Dialog } from 'hds-react'
 import dayjs from 'dayjs'
 
-import ModalCloseButton from '../ModalCloseButton/ModalCloseButton.jsx';
-import { focusTrapOnTabPressed } from '../projectModalUtils';
 import './styles.scss'
 
 class DownloadProjectDataModal extends Component {
-
-  handleTabKeyDown = (event) => {
-    focusTrapOnTabPressed(event, 'download-project-data-modal')
-  }
-
-  componentWillUnmount () {
-    document.removeEventListener('keydown', this.handleTabKeyDown)
-  }
-
-  componentDidUpdate(prevProps) {
-    if (prevProps.open && !this.props.open) {
-      document.removeEventListener('keydown', this.handleTabKeyDown)
-    }
-    if (!prevProps.open && this.props.open) {
-      document.addEventListener('keydown', this.handleTabKeyDown)
-    }
-  }
 
   getFormField = fieldProps => {
     return (
@@ -71,7 +50,8 @@ class DownloadProjectDataModal extends Component {
         phaseList.push({
           label: phase.name,
           value: phase.id,
-          text: phase.name
+          text: phase.name,
+          index: phase.index ?? phaseList.length
         })
       }
     })
@@ -120,40 +100,40 @@ class DownloadProjectDataModal extends Component {
 
   render() {
     const { currentProject, formValues, t } = this.props
-    const phaseId = formValues && formValues['phase']
-    const date = formValues && formValues['date']
+
+    if (!this.props.open) {
+      return null
+    }
+
+    const phaseId = formValues?.['phase']
+    const date = formValues?.['date']
 
     const modifiedData = this.getModifiedData(
       currentProject.projectSnapshot ? currentProject.projectSnapshot.attribute_data : []
     )
     const phaseFileName = this.getPhaseFileName(phaseId)
 
-    const fileName = phaseFileName
-      ? `${currentProject.name}_${phaseFileName}.csv`
-      : date
-      ? `${currentProject.name}_${dayjs(date).format('YYYYMMDD_HHmmSS')}.csv`
-      : null
+    const fileName =
+      `${currentProject.name}_${phaseFileName || (date && dayjs(date).format('YYYYMMDD_HHmmSS')) || ''}.csv`
 
     return (
-      <Modal
+      <Dialog
         id="download-project-data-modal"
+        aria-labelledby="download-project-data-modal-title"
+        aria-describedby="download-project-data-modal-content"
         className="form-modal download-project"
-        size={'tiny'}
-        onClose={this.handleClose}
-        open={this.props.open}
-        onMount={() => {
-          const firstElement = document.querySelector('#close-download-project-data-modal-button')
-          if (firstElement) {
-            firstElement.focus();
-          }
-        }}
-        closeIcon={<ModalCloseButton onClose={this.handleClose} id="close-download-project-data-modal-button"/>}
+        isOpen={this.props.open}
+        close={this.handleClose}
+        closeButtonLabelText={t('common.close')}
       >
-        <Modal.Header>{t('print-project-data.title')}</Modal.Header>
-        <Modal.Content>
+        <Dialog.Header
+          id="download-project-data-modal-title"
+          title={t('print-project-data.title')}
+        />
+        <Dialog.Content id="download-project-data-modal-content">
           {t('print-project-data.info')}
-          <Form>
-            <Form.Group widths="equal">
+          <form onSubmit={event => event.preventDefault()}>
+            <div className="download-project-data-fields">
               {this.getFormField({
                 field: {
                   name: 'phase',
@@ -164,7 +144,7 @@ class DownloadProjectDataModal extends Component {
                 }
               })}
               {this.getFormField({
-                className: 'ui fluid input',
+                className: 'download-project-data-field',
                 field: {
                   name: 'date',
                   label: t('print-project-data.date-label'),
@@ -173,11 +153,8 @@ class DownloadProjectDataModal extends Component {
                   editable: true
                 }
               })}
-            </Form.Group>
-          </Form>
-          <Button variant="secondary" onClick={this.loadClicked}>
-            {t('print-project-data.load-project-data')}
-          </Button>
+            </div>
+          </form>
           <div className="download-csv">
             {currentProject.projectSnapshot && fileName && (
               <div>
@@ -190,13 +167,21 @@ class DownloadProjectDataModal extends Component {
               </div>
             )}
           </div>
-        </Modal.Content>
-        <Modal.Actions>
-          <Button id="download-project-data-cancel-button" variant="secondary" onClick={this.handleClose}>
+        </Dialog.Content>
+        <Dialog.ActionButtons>
+          <Button
+            id="download-project-data-cancel-button"
+            type="button"
+            variant="secondary"
+            onClick={this.handleClose}
+          >
             {t('print-project-data.button-close')}
           </Button>
-        </Modal.Actions>
-      </Modal>
+          <Button type="button" variant="primary" onClick={this.loadClicked}>
+            {t('print-project-data.load-project-data')}
+          </Button>
+        </Dialog.ActionButtons>
+      </Dialog>
     )
   }
 }
