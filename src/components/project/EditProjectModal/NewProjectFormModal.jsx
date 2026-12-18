@@ -1,7 +1,5 @@
 import React, { Component } from 'react'
-import ReactDOM from 'react-dom'
 import PropTypes from 'prop-types'
-import { Modal, Form } from 'semantic-ui-react'
 import { reduxForm, getFormSubmitErrors, getFormValues } from 'redux-form'
 import projectUtils from '../../../utils/projectUtils'
 import './NewProjectFormModal.scss'
@@ -9,10 +7,8 @@ import { connect } from 'react-redux'
 import { NEW_PROJECT_FORM } from '../../../constants'
 import { newProjectSubtypeSelector } from '../../../selectors/formSelector'
 import FormField from '../../input/FormField.jsx'
-import { Button } from 'hds-react';
+import { Button, Dialog } from 'hds-react';
 import { withTranslation } from 'react-i18next'
-import ModalCloseButton from '../ModalCloseButton/ModalCloseButton.jsx';
-import { focusTrapOnTabPressed } from '../projectModalUtils';
 
 const PROJECT_NAME = 'name'
 const USER = 'user'
@@ -57,7 +53,6 @@ class NewProjectFormModal extends Component {
   }
 
   componentWillUnmount() {
-    document.removeEventListener('keydown', this.handleKeyDown);
     this.setBackgroundInert(false);
   }
 
@@ -72,13 +67,6 @@ class NewProjectFormModal extends Component {
     if (prevProps.modalOpen !== this.props.modalOpen) {
       this.setBackgroundInert(this.props.modalOpen);
     }
-    if (prevProps.modalOpen && !this.props.modalOpen) {
-      document.removeEventListener('keydown', this.handleKeyDown)
-    }
-     if (!prevProps.modalOpen && this.props.modalOpen) {
-      document.addEventListener('keydown', this.handleKeyDown)
-    }
-
     if (prevProps.submitting && this.props.submitSucceeded) {
       this.handleClose()
     } else if (
@@ -89,10 +77,6 @@ class NewProjectFormModal extends Component {
     ) {
       this.setState({ loading: false })
     }
-  }
-
-  handleKeyDown = (event) => {
-    focusTrapOnTabPressed(event, 'new-project-form-modal')
   }
 
   formatUsers = () => {
@@ -129,6 +113,10 @@ class NewProjectFormModal extends Component {
   }
 
   render() {
+    if (!this.props.modalOpen) {
+      return null
+    }
+
     const { loading } = this.state
     const { currentProject, selectedSubType, initialValues, formValues, t, isEditable } = this.props
     const showXLProjectOptions = selectedSubType === 5
@@ -153,32 +141,24 @@ class NewProjectFormModal extends Component {
     const hideSave = hideSaveButton()
 
     return (
-      <>
-      {this.props.modalOpen && ReactDOM.createPortal(
-        <div className="new-project-form-modal-backdrop" aria-hidden="true" />,
-        document.body
-      )}
-      <Modal
+      <Dialog
         id="new-project-form-modal"
+        aria-labelledby="new-project-form-modal-title"
+        aria-describedby="new-project-form-modal-content"
         className="form-modal project-edit"
-        size={'small'}
-        onClose={this.handleClose}
-        open={this.props.modalOpen}
-        onMount={() => {
-          const modalElement = document.querySelector("#close-new-project-modal-button")
-          if (modalElement) {
-            modalElement.focus()
-          }
-        }}
-        closeIcon={<ModalCloseButton onClose={this.handleClose} id="close-new-project-modal-button" />}
-        as="dialog"
+        isOpen
+        close={this.handleClose}
+        closeButtonLabelText={t('common.close')}
+        boxShadow
+        theme={{ '--overlay-color': 'rgba(0, 0, 0, 0.4)' }}
       >
-        <Modal.Header as="h2">
-          {isEdit ? t('project-base.modify') : t('project-base.add')}
-        </Modal.Header>
-        <Modal.Content as="section">
-          <Form>
-            <Form.Group widths="equal" as="section">
+        <Dialog.Header
+          id="new-project-form-modal-title"
+          title={isEdit ? t('project-base.modify') : t('project-base.add')}
+        />
+        <Dialog.Content id="new-project-form-modal-content">
+          <form className="ui form" onSubmit={event => event.preventDefault()}>
+            <section className="fields equal width">
               {this.getFormField({
                 className: 'ui fluid input',
                 field: {
@@ -197,8 +177,8 @@ class NewProjectFormModal extends Component {
                   multiple: false
                 }
               })}
-            </Form.Group>
-            <Form.Group widths="equal" as="section">
+            </section>
+            <section className="fields equal width">
               {this.getFormField({
                 field: {
                   id : "new_project_" + PROJECT_NAME,
@@ -220,7 +200,7 @@ class NewProjectFormModal extends Component {
                   help_text: t('project-base.responsible-help')
                 }
               })}
-            </Form.Group>
+            </section>
             {this.getFormField({
               field: {
                 name: PUBLIC,
@@ -284,9 +264,9 @@ class NewProjectFormModal extends Component {
                 })}
               </fieldset>
             )}
-          </Form>
-        </Modal.Content>
-        <Modal.Actions as="section">
+          </form>
+        </Dialog.Content>
+        <Dialog.ActionButtons className="new-project-form-modal-actions">
           <div className="form-buttons">
             <Button variant="secondary" disabled={loading} onClick={this.handleClose}>
               {t('project.cancel')}
@@ -302,9 +282,8 @@ class NewProjectFormModal extends Component {
               {isEdit ? t('project.save') : t('project.create-project')}
             </Button>
           </div>
-        </Modal.Actions>
-      </Modal>
-      </>
+        </Dialog.ActionButtons>
+      </Dialog>
     )
   }
 }

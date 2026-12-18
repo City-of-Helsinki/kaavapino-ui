@@ -389,6 +389,17 @@ footer{
   display: none;
 }
 
+
+.warning-box {
+  background-color: $color-warning;
+  border-radius: 2px;
+  border: 1px solid $color-warning2;
+  color: $color-black;
+  font-size: $size16;
+  margin-top: $size16;
+  padding: 16px 32px;
+}
+
 /* using # root to eliminate the need of using !important*/
 #root ~ .ui {
   .modals {
@@ -447,15 +458,6 @@ footer{
     }
   }
 
-  .warning-box {
-    background-color: $color-warning;
-    border-radius: 2px;
-    border: 1px solid $color-warning2;
-    color: $color-black;
-    font-size: $size16;
-    margin-top: $size16;
-    padding: 16px 32px;
-  }
 
   @media screen and (min-width: 600px) {
     .modal {
