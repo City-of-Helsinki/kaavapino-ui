@@ -1,8 +1,77 @@
-.edit-project-timetable-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 1199;
+html.edit-project-timetable-scroll-lock {
+  overflow: hidden;
+}
+
+body > div:has(> #edit-project-timetable-modal) {
+  z-index: $z-index-bg-dimmer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 0 0;
+  overflow: visible;
+  touch-action: auto;
+  line-height: 1;
+}
+
+#edit-project-timetable-modal {
+  display: block;
+  flex: 0 0 auto;
+  height: 100%;
+  visibility: visible !important;
+  border-top: 0;
+  border-radius: 0.28571429rem;
+  background: #fff;
+  text-align: left;
+  user-select: text;
+  transform-origin: 50% 25%;
+  // Keeps fixed-position descendants (e.g. the timeline lock indicator) anchored to the modal.
+  will-change: top, left, margin, transform, opacity;
+
+  > .header {
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    box-shadow: none;
+    color: rgba(0, 0, 0, 0.85);
+    line-height: 1.28571429em;
+    font-weight: bold;
+  }
+
+  > .content {
+    display: block;
+    width: auto;
+    font-size: 1em;
+    line-height: 1.4;
+    padding: 0;
+    background: #fff;
+  }
+
+  > .actions {
+    padding: 0;
+    text-align: right;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  #edit-project-timetable-modal > .header {
+    padding-right: 2.25rem;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  #edit-project-timetable-modal {
+    > .header {
+      padding: 0.75rem 2.25rem 0.75rem 1rem !important;
+    }
+
+    > .content {
+      padding: 1rem !important;
+    }
+
+    > .actions {
+      padding: 1rem 1rem 0 !important;
+    }
+  }
 }
 
 .edit-project-timetable-form-modal {
