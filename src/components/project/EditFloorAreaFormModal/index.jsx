@@ -1,6 +1,5 @@
 import React, { Component } from 'react'
 import PropTypes from 'prop-types'
-import { Modal, Form } from 'semantic-ui-react'
 import { reduxForm, getFormSubmitErrors, getFormValues } from 'redux-form'
 import { connect } from 'react-redux'
 import { EDIT_FLOOR_AREA_FORM } from '../../../constants'
@@ -9,9 +8,11 @@ import Collapse from '../../common/collapse'
 import './styles.scss'
 import { floorAreaSectionsSelector } from '../../../selectors/schemaSelector'
 import { withTranslation } from 'react-i18next'
-import { Button } from 'hds-react'
+import { Button, Dialog } from 'hds-react'
 import ModalCloseButton from '../ModalCloseButton/ModalCloseButton.jsx'
 import { focusTrapOnTabPressed } from '../projectModalUtils';
+
+const MODAL_ID = 'edit-floor-area-form-modal'
 
 const FloorAreaTotals = ({ formValues, floorAreaSections, attributeData }) => {
   //formValues can return empty at initiation, attributeData always has the correct structure
@@ -58,6 +59,9 @@ class EditFloorAreaFormModal extends Component {
     const { initialize, attributeData } = this.props
     initialize(attributeData)
     document.addEventListener('keydown', this.handleKeyDown)
+    if (this.props.open) {
+      this.focusCloseButton()
+    }
   }
 
   componentWillUnmount() {
@@ -70,6 +74,9 @@ class EditFloorAreaFormModal extends Component {
     const { saving, initialize, formValues } = this.props
     /* handle submit success / failure */
 
+    if (!prevProps.open && this.props.open) {
+      this.focusCloseButton()
+    }
     if (
       prevProps.submitting &&
       this.props.submitFailed &&
@@ -96,7 +103,11 @@ class EditFloorAreaFormModal extends Component {
   }
 
   handleKeyDown = (e) => {
-    focusTrapOnTabPressed(e, 'edit-floor-area-form-modal')
+    focusTrapOnTabPressed(e, MODAL_ID)
+  }
+
+  focusCloseButton = () => {
+    document.getElementById('close-floor-area-modal-button')?.focus()
   }
 
   getFloorAreaTotalsComponent = () => {
@@ -142,33 +153,33 @@ class EditFloorAreaFormModal extends Component {
 
   render() {
     const { loading } = this.state
-    const { floorAreaSections, t } = this.props
+    const { floorAreaSections, open, t } = this.props
+
+    if (!open) {
+      return null
+    }
 
     return (
-      <Modal
-        id="edit-floor-area-form-modal"
+      <Dialog
+        id={MODAL_ID}
+        aria-labelledby="edit-floor-area-form-modal-title"
         className="form-modal edit-floor-area-form-modal"
-        size={'small'}
-        onClose={this.handleClose}
-        open={this.props.open}
-        closeIcon={<ModalCloseButton onClose={this.handleClose} id="close-floor-area-modal-button"/>}
-        onMount={() => {
-          const firstElement = document.querySelector('#close-floor-area-modal-button')
-          if (firstElement) {
-            firstElement.focus()
-          }
-        }}
+        isOpen
+        close={this.handleClose}
+        closeButtonLabelText={t('common.close')}
+        theme={{ '--overlay-color': 'rgba(0, 0, 0, 0.4)' }}
       >
-        <Modal.Header>{t('floor-areas.title')}</Modal.Header>
-        <Modal.Content>
+        <ModalCloseButton onClose={this.handleClose} id="close-floor-area-modal-button"/>
+        <div className="header" id="edit-floor-area-form-modal-title">{t('floor-areas.title')}</div>
+        <div className="content">
           {this.getFloorAreaTotalsComponent()}
-          <Form>
+          <form className="ui form" onSubmit={e => e.preventDefault()}>
             {floorAreaSections?.map((section, sectionIndex) =>
                 this.renderSection(section, sectionIndex)
               )}
-          </Form>
-        </Modal.Content>
-        <Modal.Actions>
+          </form>
+        </div>
+        <div className="actions">
           <span className="form-buttons">
             <Button  variant="secondary" disabled={loading} onClick={this.handleClose}>
               {t('common.cancel')}
@@ -185,8 +196,8 @@ class EditFloorAreaFormModal extends Component {
               {t('common.save')}
             </Button>
           </span>
-        </Modal.Actions>
-      </Modal>
+        </div>
+      </Dialog>
     )
   }
 }
