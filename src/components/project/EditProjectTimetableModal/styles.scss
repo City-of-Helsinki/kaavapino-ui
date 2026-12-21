@@ -64,6 +64,7 @@
 
   .collapse-content {
     padding: 0 12px;
+    overflow-y: auto;
   }
   .field,
   .ui.form .field {
@@ -74,9 +75,7 @@
     transition: none;
     padding-left: 16px;
   }
-  .collapse-content {
-    overflow-y: auto;
-  }
+  
   .warning-box {
     font-size: $size14 !important;
   }

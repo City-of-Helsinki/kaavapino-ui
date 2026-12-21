@@ -813,11 +813,16 @@
 
 .timeline-edit-right{
   height: calc(98% - 177px);
+  width: 529px;
   max-width: 529px !important;
+  border: 0;
+  margin: 0;
+  padding: 0;
   position: absolute !important;
   top: 83px;
   right: 16px;
   left: auto;
+  z-index: $z-index-bg-dimmer;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-gutter: stable;
