@@ -391,19 +391,7 @@
   border: 2px solid $black1;
 }
 
-.ui.label {
-  font-family: "Helsinki Grotesk Medium", sans-serif !important;
-  background-color: transparent !important; 
-  color: $black1 !important;
-  font-size: $size16 !important;
-  letter-spacing: 0 !important;
-  line-height: $size24 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  transition: none !important;
-}
-
-.ui.form input[type=text]:hover {
+.project-form input[type=text]:hover {
   border-color: $color-black !important;
 }
 
@@ -455,51 +443,51 @@
   border: 0;
   background-color: white;
 }
-.ui.form .field.error input[type=text] {
+.project-form .form-field.error input[type=text] {
   background: white !important;
   color: $color-error !important;
   border: 2px solid rgba(176, 16, 56, 1) !important;
   border-radius: 0;
 }
 // Override: Show gray background when field has error AND is disabled/passivated
-.ui.form .field.error input[type=text]:disabled,
-.ui.form .field.error.text-input.blurred input[type=text] {
+.project-form .form-field.error input[type=text]:disabled,
+.project-form .form-field.error.text-input.blurred input[type=text] {
   background: #E6E6E6 !important;
   color: #808080 !important; // NOSONAR - WCAG 1.4.3 exempts disabled/inactive UI components from contrast requirements
 }
-.ui.form .field.error input[type=number] {
+.project-form .form-field.error input[type=number] {
   background: white !important;
   color: $color-error !important;
   border: 2px solid rgba(176, 16, 56, 1) !important;
   border-radius: 0;
 }
 // Override: Show gray background when field has error AND is disabled/passivated
-.ui.form .field.error input[type=number]:disabled,
-.ui.form .field.error.text-input.blurred input[type=number] {
+.project-form .form-field.error input[type=number]:disabled,
+.project-form .form-field.error.text-input.blurred input[type=number] {
   background: #E6E6E6 !important;
   color: #808080 !important; // NOSONAR - WCAG 1.4.3 exempts disabled/inactive UI components from contrast requirements
 }
-.ui.form .field.error input[type=date] {
+.project-form .form-field.error input[type=date] {
   background: white !important;
   color: $color-error !important;
   border: 2px solid rgba(176, 16, 56, 1) !important;
   border-radius: 0;
 }
 // Override: Show gray background when field has error AND is disabled/passivated
-.ui.form .field.error input[type=date]:disabled,
-.ui.form .field.error.text-input.blurred input[type=date] {
+.project-form .form-field.error input[type=date]:disabled,
+.project-form .form-field.error.text-input.blurred input[type=date] {
   background: #E6E6E6 !important;
   color: #808080 !important; // NOSONAR - WCAG 1.4.3 exempts disabled/inactive UI components from contrast requirements
 }
 
-.ui.form input:focus {
+.project-form input:focus {
   border-color: unset !important;
   transform: translateZ(0) !important;
   transition: 85ms ease-out !important;
   transition-property: box-shadow,transform !important;
 }
 
-.ui.form .field.error input::placeholder { 
+.project-form .form-field.error input::placeholder { 
     color: $color-black-60 !important;
 }
 
@@ -734,7 +722,7 @@
     .input-container {
       background-color: $color-fog-light;
       padding-bottom: 27.5px;
-      .field{
+      .form-field{
         .text-input,.selection,.ad-combobox{
           max-width: 256px;
         }
@@ -798,7 +786,7 @@
       padding-bottom: 24px;
       padding-left: 0;
       padding-right: 0;
-      .field {
+      .form-field {
         border-left: none !important;
         margin-left: 0 !important;
         padding-left: 0;

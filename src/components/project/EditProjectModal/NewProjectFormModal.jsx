@@ -157,10 +157,9 @@ class NewProjectFormModal extends Component {
           title={isEdit ? t('project-base.modify') : t('project-base.add')}
         />
         <Dialog.Content id="new-project-form-modal-content">
-          <form className="ui form" onSubmit={event => event.preventDefault()}>
-            <section className="fields equal width">
+          <form className="project-form" onSubmit={event => event.preventDefault()}>
+            <section className="form-fields-row">
               {this.getFormField({
-                className: 'ui fluid input',
                 field: {
                   name: TYPE,
                   label: t('project-base.labels.project-type'),
@@ -178,7 +177,7 @@ class NewProjectFormModal extends Component {
                 }
               })}
             </section>
-            <section className="fields equal width">
+            <section className="form-fields-row-two-fields">
               {this.getFormField({
                 field: {
                   id : "new_project_" + PROJECT_NAME,
@@ -190,7 +189,7 @@ class NewProjectFormModal extends Component {
                 hideLabel: true
               })}
               {this.getFormField({
-                className: 'ui fluid input user-selection',
+                className: 'user-selection',
                 field: {
                   name: USER,
                   label: t('project-base.labels.responsible'),

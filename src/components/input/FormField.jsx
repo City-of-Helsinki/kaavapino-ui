@@ -1,7 +1,6 @@
 import React, {useCallback,useState} from 'react'
 import CustomField from './CustomField.jsx'
 import Matrix from './Matrix'
-import { Form } from 'semantic-ui-react'
 import Info from './Info.jsx'
 import projectUtils from '../../utils/projectUtils'
 import inputUtils from '../../utils/inputUtils'
@@ -253,12 +252,12 @@ const FormField = ({
 
     const LabelContainerAs = field.as === 'fieldset' ? 'legend' : 'div';
     const LabelAs = field.as === 'fieldset' ? 'div' : 'label'
+    const FieldContainerAs = field.as ? field.as : 'div'
     return (
-      <Form.Field
+      <FieldContainerAs
         id={field.name}
-        className={`input-container ${isOneLineField ? 'small-margin' : ''} ${
+        className={`field input-container ${isOneLineField ? 'small-margin' : ''} ${
           showError ? 'error' : ''} ${highlightStyle}`}
-        as={field.as ? field.as : 'div'}
       >
         {highlightStyle === "yellow" ? <div className={highlightStyle + " highlight-flag"}>{highlightedTag}</div> : ''}
         {!isOneLineField && !timetableBoolean && (
@@ -291,7 +290,7 @@ const FormField = ({
         {renderField(null)}
         {showError && !shouldHideError && <div className="error-text">{showError}</div>}
         {assistiveText && <div className='assistive-text'>{assistiveText}.</div>}
-      </Form.Field>
+      </FieldContainerAs>
     )
   }
   const renderComponent = () => {

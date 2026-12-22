@@ -101,62 +101,61 @@ h4 {
   }
 }
 
-// Semantic.css override.
-.ui.segment {
+.form-section {
   box-shadow: none;
   border: none;
   margin: 0;
 }
-.ui.form .field {
+.project-form .form-field {
   margin: 0 $size4 $size32 0;
 }
 .ui.dimmer {
   z-index: $z-index-bg-dimmer;
 }
-.ui.form input:not([type]),
-.ui.form input[type=date],
-.ui.form input[type=datetime-local],
-.ui.form input[type=email],
-.ui.form input[type=file],
-.ui.form input[type=number],
-.ui.form input[type=password],
-.ui.form input[type=search],
-.ui.form input[type=tel],
-.ui.form input[type=text],
-.ui.form input[type=time],
-.ui.form input[type=url] {
+.project-form input:not([type]),
+.project-form input[type=date],
+.project-form input[type=datetime-local],
+.project-form input[type=email],
+.project-form input[type=file],
+.project-form input[type=number],
+.project-form input[type=password],
+.project-form input[type=search],
+.project-form input[type=tel],
+.project-form input[type=text],
+.project-form input[type=time],
+.project-form input[type=url] {
   font-family: inherit;
   border-radius: 0;
   border-width: 2px;
   border-color: $color-black-50;
 }
-.ui.form input:not([type]):focus,
-.ui.form input[type=date]:focus,
-.ui.form input[type=datetime-local]:focus,
-.ui.form input[type=email]:focus,
-.ui.form input[type=file]:focus,
-.ui.form input[type=number]:focus,
-.ui.form input[type=password]:focus,
-.ui.form input[type=search]:focus,
-.ui.form input[type=tel]:focus,
-.ui.form input[type=text]:focus,
-.ui.form input[type=time]:focus,
-.ui.form input[type=url]:focus {
+.project-form input:not([type]):focus,
+.project-form input[type=date]:focus,
+.project-form input[type=datetime-local]:focus,
+.project-form input[type=email]:focus,
+.project-form input[type=file]:focus,
+.project-form input[type=number]:focus,
+.project-form input[type=password]:focus,
+.project-form input[type=search]:focus,
+.project-form input[type=tel]:focus,
+.project-form input[type=text]:focus,
+.project-form input[type=time]:focus,
+.project-form input[type=url]:focus {
   border-radius: 0;
   transition: 85ms ease-out !important;
 }
-.ui.form input:not([type]):hover,
-.ui.form input[type=date]:hover,
-.ui.form input[type=datetime-local]:hover,
-.ui.form input[type=email]:hover,
-.ui.form input[type=file]:hover,
-.ui.form input[type=number]:hover,
-.ui.form input[type=password]:hover,
-.ui.form input[type=search]:hover,
-.ui.form input[type=tel]:hover,
-.ui.form input[type=text]:hover,
-.ui.form input[type=time]:hover,
-.ui.form input[type=url]:hover {
+.project-form input:not([type]):hover,
+.project-form input[type=date]:hover,
+.project-form input[type=datetime-local]:hover,
+.project-form input[type=email]:hover,
+.project-form input[type=file]:hover,
+.project-form input[type=number]:hover,
+.project-form input[type=password]:hover,
+.project-form input[type=search]:hover,
+.project-form input[type=tel]:hover,
+.project-form input[type=text]:hover,
+.project-form input[type=time]:hover,
+.project-form input[type=url]:hover {
   border-color: $color-black-90;
 }
 input[class^="Combobox-module"] {
@@ -280,13 +279,13 @@ ul {
   }
 }
 
-.project-input-container .ui.segment .field {
+.project-input-container .form-section .form-field {
   border-left: 6px solid transparent;
   margin-left: -22px;
 }
 
-.project-input-container .ui.segment {
-  .field.yellow {
+.project-input-container .form-section {
+  .form-field.yellow {
     border-left: 6px solid $tagyellow;
     margin-top: 63px;
 
@@ -301,7 +300,7 @@ ul {
     }
   }
 
-  .field.yellow-fieldset{
+  .form-field.yellow-fieldset{
     border-left: 6px solid #ffc61f;
     margin-left: -6px !important;
     margin-top: 20px;
@@ -585,17 +584,20 @@ header{
       flex-flow: column;
       align-items: center;
       margin-left: 0 !important;
+      top: 0;
       p{
         font-family: "Helsinki Grotesk Medium", sans-serif;
         color: $black1;
         font-size: $size16;
         line-height: $size24;
         letter-spacing: 0.5px;
+        margin: 0;
       }
       .phase-section{
         display: flex;
         align-items: center;
         gap: 4px;
+        padding-top: 4px;
         span{
           font-family: "Helsinki Grotesk Regular", sans-serif;
           font-size: $size12;

@@ -135,8 +135,7 @@ body > div:has(> #edit-project-timetable-modal) {
     padding: 0 12px;
     overflow-y: auto;
   }
-  .field,
-  .ui.form .field {
+  .form-field {
     margin-top: 0;
   }
   .ui.dropdown > .text {

@@ -1,5 +1,4 @@
 import React, { Component } from 'react'
-import { Form } from 'semantic-ui-react'
 import { reduxForm } from 'redux-form'
 import FormSection from './FormSection.jsx'
 import { EDIT_PROJECT_FORM } from '../../constants'
@@ -94,7 +93,7 @@ class EditForm extends Component {
     return (
       <>
         {showSection ?
-        <Form as="div" className="form-container" autoComplete="off" id="accordion-title" aria-labelledby="edit-form-section-title">
+        <div className="ui form form-container" autoComplete="off" id="accordion-title" aria-labelledby="edit-form-section-title">
           <div className="edit-form-buttons" aria-hidden="true">
             {/*<Shoutbox project={projectId} />*/}
           </div>
@@ -127,7 +126,7 @@ class EditForm extends Component {
           >
             <div>{t('footer.to-start')}</div>
           </Button>
-        </Form>
+        </div>
         :
         <>
         </>
