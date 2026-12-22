@@ -32,9 +32,7 @@ body > div:has(> #edit-floor-area-form-modal) {
     background: #fff;
     border-bottom: 0;
     color: rgba(0, 0, 0, 0.85);
-    font-family: 'Lato', 'Helvetica Neue', Arial, Helvetica, sans-serif;
     font-size: $size24;
-    font-weight: bold;
     line-height: $size24;
   }
 
@@ -109,6 +107,10 @@ body > div:has(> #edit-floor-area-form-modal) {
       margin-top: 16px;
       display: flex;
       justify-content: space-between;
+
+      .input-container {
+        margin-bottom: 0;
+      }
 
       .single-total-container {
         &:not(:first-of-type) {

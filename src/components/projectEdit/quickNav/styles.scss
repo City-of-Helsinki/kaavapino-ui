@@ -164,6 +164,7 @@
             border-radius: 2px;
             margin-left: $size4;
             justify-content: center;
+            border-left: 0;
 
             span {
               margin: 0;
@@ -354,9 +355,6 @@
     outline: 1px solid $color-bus-dark !important; 
   }
 
-.secondary .ui.active.inline.loader:before {
-  border-color: $color-bus-dark;
-}
 
   @media screen and (max-width: 545px) {
     border: 1px solid gainsboro;

@@ -52,55 +52,6 @@ h4 {
   margin: 44px 0 8px;
 }
 
-.ui.button {
-  font-family: "Helsinki Grotesk Medium", sans-serif;
-  border-radius: 0;
-  font-size: $size16;
-  font-weight: 500;
-  height: 36px;
-  letter-spacing: 0;
-  line-height: $size16;
-  margin: 0;
-  padding: 0 $size16;
-  text-align: center;
-  transition: opacity 0.2s ease, border 0.2s ease, background-color 0.2s ease,
-    color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
-    -webkit-box-shadow 0.2s ease;
-
-  &.large {
-    align-items: center;
-    display: flex;
-    height: 56px;
-  }
-
-  &.secondary {
-    background: none;
-    border: 2px solid $color-primary;
-    color: $color-primary;
-
-    &:hover,
-    &:focus,
-    &:active {
-      background-color: white;
-      border-color: $color-button-emphasis;
-      padding-bottom: $size5;
-      color: $color-button-emphasis;
-    }
-  }
-
-  &.primary {
-    color: white;
-    background-color: $color-primary;
-
-    &:hover,
-    &:focus,
-    &:active {
-      color: white;
-      background-color: $color-button-emphasis;
-    }
-  }
-}
-
 .form-section {
   box-shadow: none;
   border: none;
@@ -109,9 +60,7 @@ h4 {
 .project-form .form-field {
   margin: 0 $size4 $size32 0;
 }
-.ui.dimmer {
-  z-index: $z-index-bg-dimmer;
-}
+
 .project-form input:not([type]),
 .project-form input[type=date],
 .project-form input[type=datetime-local],
@@ -187,8 +136,8 @@ ul {
   }
 }
 
-.project-card-container .ui.segment,
-.overview .ui.segment {
+.project-card-container
+.overview .segment {
   background-color: $color-black-5;
   border: 0;
   border-radius: 0;
@@ -284,30 +233,25 @@ ul {
   margin-left: -22px;
 }
 
-.project-input-container .form-section {
-  .form-field.yellow {
+.project-input-container{
+  .yellow {
     border-left: 6px solid $tagyellow;
-    margin-top: 63px;
 
     .highlight-flag {
-      position: absolute;
-      top: -29px;
-      left: -6px;
+      width: fit-content;
       padding: 3px 8px 3px 10px;
       border-radius: 2px 2px 2px 0;
       font-size: $size14;
       background-color: $tagyellow;
+      z-index: 2;
     }
   }
 
-  .form-field.yellow-fieldset{
+  .yellow-fieldset{
     border-left: 6px solid #ffc61f;
     margin-left: -6px !important;
     margin-top: 20px;
     .highlight-flag {
-      position: absolute;
-      top: -29px;
-      left: -6px;
       padding: 3px 8px 3px 10px;
       border-radius: 2px 2px 2px 0;
       font-size: $size14;
@@ -329,65 +273,9 @@ footer{
   }
 }
 
-.ui.segment.footer-container {
-  background: $light-gray2;
-  font-family: 'Helsinki Grotesk Regular', sans-serif;
-
-  .footer-image {
-    width: 152px;
-    height: 70px;
-    filter: invert(1);
-  }
-  .footer-logo-column {
-    text-align: left;
-  }
-  .footer-link-group {
-    h4 {
-      font-family: 'Helsinki Grotesk Bold', sans-serif;
-      font-size: $size20;
-      color: #000000;
-      text-align: left;
-    }
-    a {
-      font-family: 'Helsinki Grotesk Regular', sans-serif;
-      font-size: $size16;
-      color: #000000 !important;
-      text-align: left;
-      line-height: $size26;
-    }
-  }
-  .footer-copyright {
-    font-family: 'Helsinki Grotesk Regular', sans-serif;
-    font-size: $size14;
-    color: #666666;
-    text-align: left;
-    line-height: $size18;
-    a {
-      font-family: 'Helsinki Grotesk Regular', sans-serif;
-      font-size: $size14;
-      color: $color-black;
-      letter-spacing: 0;
-      text-decoration: underline $color-black;
-      line-height: $size24;
-    }
-  }
-  .footer-feedback {
-    a {
-      font-family: 'Helsinki Grotesk Regular', sans-serif;
-      font-size: $size14;
-      color: $color-black;
-      letter-spacing: 0;
-      text-decoration: underline $color-black;
-      line-height: $size24;
-      text-align: right;
-    }
-  }
-}
-
 .prompt {
   display: none;
 }
-
 
 .warning-box {
   background-color: $color-warning;
@@ -399,107 +287,6 @@ footer{
   padding: 16px 32px;
 }
 
-/* using # root to eliminate the need of using !important*/
-#root ~ .ui {
-  .modals {
-    margin-top: 0;
-  }
-
-  .modal {
-    &.small,
-    &.tiny {
-      left: 50%;
-      top: $size24;
-      transform: translateX(-50%);
-      max-width: calc(100vw - 48px);
-      height: 80vh;
-      width: 740px;
-      margin-top: 0;
-      scrollbar-gutter: stable;
-
-      > .header {
-        border-bottom: 0;
-        font-size: $size24;
-        line-height: $size24;
-        margin: 16px 0;
-        padding: 0;
-      }
-
-      @media screen and (min-width: 600px) {
-        top: 32px;
-      }
-    }
-    &.tiny {
-      height: 350px;
-    }
-    .close.icon {
-      position: relative;
-      float: right;
-      margin-right: 0;
-      margin-top: $size16;
-      color: $color-black;
-    }
-    .content {
-      margin-left: 0;
-      margin-right: 0;
-      padding: 0;
-      width: auto;
-    }
-    .actions {
-      background-color: transparent;
-      border-top: 0;
-      margin: 16px 0 8px;
-      padding: 0;
-
-      .button:not(:first-child) {
-        margin-left: $size16;
-      }
-    }
-  }
-
-
-  @media screen and (min-width: 600px) {
-    .modal {
-      &.small {
-        top: 96px;
-
-        > .header {
-          margin: 76px 96px 32px;
-        }
-      }
-
-      .close.icon {
-        margin-right: 45px;
-        margin-top: 45px;
-      }
-
-      .content {
-        margin-left: 96px;
-        margin-right: 96px;
-      }
-
-      .actions {
-        margin: 66px 56px 80px;
-
-        .button:not(:first-child) {
-          margin-left: $size20;
-        }
-      }
-
-      &.tiny {
-        top: 160px;
-
-        > .header {
-          margin: 64px 96px 32px;
-        }
-
-        .actions {
-          margin: 32px 48px 48px;
-        }
-      }
-    }
-  }
-}
 .header {
   margin-bottom: 0;
   --header-background-color: transparent;
@@ -597,7 +384,6 @@ header{
         display: flex;
         align-items: center;
         gap: 4px;
-        padding-top: 4px;
         span{
           font-family: "Helsinki Grotesk Regular", sans-serif;
           font-size: $size12;
@@ -872,11 +658,6 @@ header{
             display: flex;
             align-items: center;
           }
-        }
-
-        .ui{
-          margin-top: 0;
-          margin-bottom: 0;
         }
 
         .column{

@@ -1,12 +1,12 @@
 @use 'hds-core';
 
 .input-container {
+  margin-top: 20px;
   .input-header-container{
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 4px;
-    margin-top: 20px;
     min-height: 34px;
   }
   .input-header {
@@ -265,8 +265,7 @@
   display: flex;
   flex-direction: column;
 
-  label,
-  .ui.checkbox label {
+  label {
     align-items: center;
     display: flex;
     font-size: $size16;
@@ -284,14 +283,6 @@
     }
   }
 
-  .ui.checkbox:not(.disabled) label:hover::before {
-    border-color: $color-input-emphasis;
-  }
-
-  .ui.checkbox:first-of-type label {
-    margin-top: 8px;
-  }
-
   &.inverted {
     .radio {
       > label {
@@ -301,46 +292,6 @@
           color: white;
         }
       }
-    }
-    .ui.checkbox input:focus ~ label {
-      color: white;
-    }
-  }
-
-  .ui.radio.checkbox input:checked ~ label:after {
-    color: $color-bus-dark;
-    background-color: $color-bus-dark;
-    width: 24px;
-    height: 24px;
-  }
-  .ui.radio.checkbox input:focus:checked ~ label:after {
-    color: $color-bus-dark;
-    background-color: $color-bus-dark;
-    width: 24px;
-    height: 24px;
-  }
-  .ui.checkbox input:checked ~ label:before {
-    border-color: $color-bus-dark;
-  }
-  .ui.radio.checkbox label:before {
-    width: 24px;
-    height: 24px;
-  }
-  .ui.radio.checkbox {
-    width: 200px;
-  }
-
-  .ui.toggle.checkbox label {
-    padding-left: 60px !important;
-    padding-top: 0;
-
-    &::before {
-      border: 0;
-      height: 24px;
-    }
-    &::after {
-      height: 24px;
-      width: 24px;
     }
   }
 }
@@ -352,43 +303,6 @@
   label {
     margin-left: 8px;
   }
-}
-
-.ui.search.selection.dropdown {
-  border-radius: 2px;
-  min-height: 56px;
-  line-height: $size32;
-  padding: 12px 32px 12px 8px;
-  margin-top: 4px;
-
-  &.multiple > .label {
-    margin-top: 8px;
-  }
-
-  > .delete.icon,
-  > .dropdown.icon,
-  > .search.icon {
-    line-height: $size56;
-    padding: 0;
-    right: 20px;
-  }
-
-  > input.search {
-    position: absolute;
-    height: 56px;
-    line-height: $size56;
-    padding: 0 32px 0 8px;
-    margin: 0;
-  }
-
-  .placeholder {
-    color: $gray;
-  }
-}
-
-.ui.selection.active.dropdown .menu,
-.ui.selection.active.dropdown:hover .menu {
-  border: 2px solid $black1;
 }
 
 .project-form input[type=text]:hover {
@@ -786,12 +700,15 @@
       padding-bottom: 24px;
       padding-left: 0;
       padding-right: 0;
-      .form-field {
+      margin-top: 0px;
+      .field {
         border-left: none !important;
         margin-left: 0 !important;
         padding-left: 0;
         padding-right: 0;
         .text-input:not(.rolling-info-container .text-input),.selection,.ad-combobox{
+          font-family: Helsinki Grotesk Regular, sans-serif;
+          font-size: $size15;
           max-width: 256px;
         }
       }
@@ -1196,7 +1113,7 @@
     padding-left: $size14;
     padding-right: $size14;
     &:disabled {
-      opacity: 1 !important; // Override semantic-ui
+      opacity: 1 !important;
     }
   }
 

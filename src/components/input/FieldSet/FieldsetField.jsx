@@ -75,7 +75,7 @@ const FieldsetField = ({
   const getInputHeader = () => {
     return (
     <div className="input-header fieldset-input-header">
-      <label className={`ui label input-title${required ? ' highlight' : ''} ${errorText ? 'error' : ''}`}>
+      <label className={`input-title${required ? ' highlight' : ''} ${errorText ? 'error' : ''}`}>
         {title}
       </label>
       <div className="input-header-icons">

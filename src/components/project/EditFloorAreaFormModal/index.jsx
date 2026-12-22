@@ -173,7 +173,7 @@ class EditFloorAreaFormModal extends Component {
         <div className="header" id="edit-floor-area-form-modal-title">{t('floor-areas.title')}</div>
         <div className="content">
           {this.getFloorAreaTotalsComponent()}
-          <form className="ui form" onSubmit={e => e.preventDefault()}>
+          <form className="" onSubmit={e => e.preventDefault()}>
             {floorAreaSections?.map((section, sectionIndex) =>
                 this.renderSection(section, sectionIndex)
               )}

@@ -93,7 +93,7 @@ class EditForm extends Component {
     return (
       <>
         {showSection ?
-        <div className="ui form form-container" autoComplete="off" id="accordion-title" aria-labelledby="edit-form-section-title">
+        <div className="form-container" autoComplete="off" id="accordion-title" aria-labelledby="edit-form-section-title">
           <div className="edit-form-buttons" aria-hidden="true">
             {/*<Shoutbox project={projectId} />*/}
           </div>

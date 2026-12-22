@@ -95,28 +95,6 @@ body > div:has(> #edit-project-timetable-modal) {
   .selection {
     width: 80%;
   }
-  .ui.form .input input:not(textarea) {
-    font-size: $size14;
-    line-height: $size14;
-  }
-  .radio-input-container .ui.checkbox:first-of-type label {
-    margin-top: 4px;
-  }
-
-  .ui.input {
-    margin: 0;
-    height: 42px;
-  }
-  .ui.label {
-    font-size: $size12;
-    margin-top: 5px;
-    width: 100%;
-  }
-  .ui.form .field > .selection.dropdown {
-    padding: 6px 16px 6px 4px;
-    min-height: 40px;
-    font-size: $size14;
-  }
   .deadline-info-icon {
     margin-right: 10px;
     margin-left: 10px;
@@ -138,12 +116,6 @@ body > div:has(> #edit-project-timetable-modal) {
   .form-field {
     margin-top: 0;
   }
-  .ui.dropdown > .text {
-    display: inline-block;
-    transition: none;
-    padding-left: 16px;
-  }
-  
   .warning-box {
     font-size: $size14 !important;
   }

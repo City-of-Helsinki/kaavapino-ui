@@ -30,42 +30,6 @@ body > div:has(#new-project-form-modal) {
   .subtype-input-container .radio-input-container {
     display: flex;
     flex-direction: row;
-
-    .ui.checkbox {
-      align-items: center;
-      display: flex;
-      justify-content: center;
-
-      box-sizing: border-box;
-      margin-left: 10px;
-      margin-top: 8px;
-      padding: 0;
-
-      &:first-of-type {
-        margin-left: 0;
-      }
-
-      label {
-        height: 36px;
-        width: 62px;
-        border: 2px solid #1a1a1a;
-
-        justify-content: center;
-        margin: 8px 0 0;
-        padding: 0;
-        padding-left: 0;
-
-        &::before,
-        &::after {
-          display: none;
-        }
-
-        &:hover {
-          border-color: $color-button-emphasis;
-          color: $color-button-emphasis;
-        }
-      }
-    }
   }
 
   h3 {
@@ -174,16 +138,6 @@ body > div:has(#new-project-form-modal) {
     #new-project-form-modal-content {
       padding: 1rem;
       padding-bottom: 0.5rem;
-    }
-  }
-}
-
-@media screen and (min-width: 600px) {
-  .form-modal {
-    .subtype-input-container .radio-input-container {
-      .ui.checkbox {
-        margin-left: 22px;
-      }
     }
   }
 }

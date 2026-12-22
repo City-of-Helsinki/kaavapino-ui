@@ -42,7 +42,7 @@ const FormSection = ({
   let count = 0;
   if(section?.title && section?.fields){
   return (
-    <div className="ui segment" id="field-segment">
+    <div className="segment" id="field-segment">
       {section.fields.map((field, i) => {
         let rollingInfo
         if(field?.categorization.includes("katsottava tieto") || field?.categorization.includes("päivitettävä tieto")){
