@@ -1,6 +1,5 @@
 import React from 'react'
 import { isObject } from 'lodash'
-import { Popup, Grid } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
 import { QuillDeltaToHtmlConverter } from 'quill-delta-to-html'
 import parse from 'html-react-parser'
@@ -20,6 +19,30 @@ import projectUtils from '../../utils/projectUtils'
 import { personnelSelector } from '../../selectors/projectSelector'
 
 import { useSelector } from 'react-redux'
+
+import AnchoredPopup from './AnchoredPopup'
+import './LoggingComponent.scss'
+
+function LoggingPopup({ children, label }) {
+  return (
+    <AnchoredPopup
+      className="popup-logger"
+      label={label}
+      trigger={
+        <button type="button" className="info-icon-button">
+          <IconInfoCircle className="info-icon" aria-hidden />
+        </button>
+      }
+    >
+      {children}
+    </AnchoredPopup>
+  )
+}
+
+LoggingPopup.propTypes = {
+  children: PropTypes.node.isRequired,
+  label: PropTypes.string.isRequired
+}
 
 function LoggingComponent(props) {
   const { t } = useTranslation()
@@ -223,8 +246,8 @@ function LoggingComponent(props) {
         </Button>
       )}
       <Card role={undefined} border aria-label="Loki" className="log-card" {...contentProps}>
-        <Grid stackable columns="equal" as="ul">
-          {infoOptions?.map((option, index) => {
+        <ul>
+          {infoOptions?.map(option => {
             const listKey = option.key || option.text;
             if (option.type === "fieldset") {
               //Filter fieldset values from new and old that have not changed from last edit. 
@@ -233,57 +256,40 @@ function LoggingComponent(props) {
             }
             if (option.newValue === option.oldValue) return null;
             return (
-              <Grid.Row key={listKey} as="li">
-                <Grid.Column width={14}>
-                  <div className="show-value">{option.text}</div>
-                </Grid.Column>
-                <Grid.Column>
-                  <Popup
-                    hideOnScroll={false}
-                    offset={[50, 50]}
-                    key={listKey + "-popup"}
-                    on="click"
-                    className="popup-logger"
-                    position="right center"
-                    wide="very"
-                    trigger={
-                      <Grid.Column>
-                        <IconInfoCircle className="info-icon" />
-                      </Grid.Column>
-                    }
-                  >
-                    <div className="show-value">
-                      <div>
-                        <b>{t('projects.logging.modified')}</b>
-                      </div>
-                      <div className="field-value">
-                        {getFormattedValue(
-                          option.newValue,
-                          option.name,
-                          option.schema,
-                          option.type
-                        )}
-                      </div>
-                    </div>
-                    <div>
-                      <div>
-                        <b>{t('projects.logging.old')}</b>
-                      </div>
-                      <div className="field-value">
-                        {getFormattedValue(
-                          option.oldValue,
-                          option.name,
-                          option.schema,
-                          option.type
-                        )}
-                      </div>
-                    </div>
-                  </Popup>
-                </Grid.Column>
-              </Grid.Row>
+            <li key={listKey} className="changelog-item">
+              <div className="show-value">{option.text}</div>
+              <LoggingPopup label={option.text}>
+                <div className="show-value">
+                  <div>
+                    <b>{t('projects.logging.modified')}</b>
+                  </div>
+                  <div className="field-value">
+                    {getFormattedValue(
+                      option.newValue,
+                      option.name,
+                      option.schema,
+                      option.type
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <div>
+                    <b>{t('projects.logging.old')}</b>
+                  </div>
+                  <div className="field-value">
+                    {getFormattedValue(
+                      option.oldValue,
+                      option.name,
+                      option.schema,
+                      option.type
+                    )}
+                  </div>
+                </div>
+              </LoggingPopup>
+            </li>
             );
           })}
-        </Grid>
+        </ul>
       </Card>
     </div>
   )

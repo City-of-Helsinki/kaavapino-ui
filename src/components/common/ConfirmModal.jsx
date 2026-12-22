@@ -1,38 +1,54 @@
-import React, { useEffect } from 'react';
-import PropTypes from 'prop-types';
-import { Modal } from 'semantic-ui-react';
-import { Button,IconAlertCircle } from 'hds-react';
-import { focusTrapOnTabPressed } from '../project/projectModalUtils';
-function ConfirmModal({ openConfirmModal,headerText, contentText, button1Text, button2Text, onButtonPress1, onButtonPress2, style, buttonStyle1, buttonStyle2 }) {
-  
-  useEffect(() => {
-    const handleKeyDown = (event) => focusTrapOnTabPressed(event, 'confirm-modal');
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+import React from 'react'
+import PropTypes from 'prop-types'
+import { Button, Dialog, IconAlertCircle, IconTrash } from 'hds-react'
+import './ConfirmModal.scss'
+
+function ConfirmModal({
+  openConfirmModal,
+  headerText,
+  contentText,
+  button1Text,
+  button2Text,
+  onButtonPress1,
+  onButtonPress2
+}) {
+  if (!openConfirmModal) return null
 
   return (
-    <Modal
+    <Dialog
       id="confirm-modal"
-      open={openConfirmModal}
-      className={style}
-      onMount={() => {
-          const firstElement = document.querySelector('#confirm-modal-cancel-button')
-          if (firstElement) {
-            firstElement.focus();
-          }
-      }}
-      >
-      <Modal.Header><IconAlertCircle className='header-icon' size="s" aria-hidden="true"/><span className='header-text'>{headerText}</span></Modal.Header>
-      <Modal.Content>
+      aria-labelledby="confirm-modal-title"
+      aria-describedby="confirm-modal-content"
+      isOpen
+      variant="danger"
+    >
+      <Dialog.Header
+        id="confirm-modal-title"
+        title={headerText}
+        iconLeft={<IconAlertCircle size="s" aria-hidden />}
+      />
+      <Dialog.Content id="confirm-modal-content">
         {contentText}
-      </Modal.Content>
-      <Modal.Actions>
-        <Button id="confirm-modal-cancel-button" onClick={onButtonPress1} className={`button-${buttonStyle1}`} variant={buttonStyle1}>{button1Text}</Button>
-        <Button id="confirm-modal-confirm-button" onClick={onButtonPress2} variant={buttonStyle2}>{button2Text}</Button>
-      </Modal.Actions>
-    </Modal>
-  );
+      </Dialog.Content>
+      <Dialog.ActionButtons>
+        <Button
+          id="confirm-modal-cancel-button"
+          onClick={onButtonPress1}
+          variant="secondary"
+        >
+          {button1Text}
+        </Button>
+        <Button
+          id="confirm-modal-confirm-button"
+          onClick={onButtonPress2}
+          variant="danger"
+          iconLeft={<IconTrash />}
+        >
+          {button2Text}
+        </Button>
+      </Dialog.ActionButtons>
+    </Dialog>
+  )
 }
 
 ConfirmModal.propTypes = {
@@ -42,10 +58,7 @@ ConfirmModal.propTypes = {
   button1Text: PropTypes.string,
   button2Text: PropTypes.string,
   onButtonPress1: PropTypes.func,
-  onButtonPress2: PropTypes.func,
-  style: PropTypes.string,
-  buttonStyle1: PropTypes.string,
-  buttonStyle2: PropTypes.string
-};
+  onButtonPress2: PropTypes.func
+}
 
-export default ConfirmModal;
+export default ConfirmModal

@@ -1,0 +1,63 @@
+body[class*='Dialog-module_dialogVisibleBodyWithHiddenScrollbars'] {
+  overflow: visible !important;
+}
+
+body > div:has(#confirm-phase-end-modal) {
+  z-index: $z-index-bg-dimmer + 1;
+}
+
+#confirm-phase-end-modal {
+  border-top: 0 !important;
+  border-radius: 0.28571429rem;
+  width: 540px;
+
+  > :first-child {
+    padding: 1.25rem 1.5rem 0;
+    border-bottom: 1px solid rgba(34, 36, 38, 0.15);
+  }
+
+  #confirm-phase-end-modal-title {
+    font-size: 1.3em;
+    line-height: 1.28571429;
+  }
+
+  #confirm-phase-end-modal-content {
+    padding: 1.5rem;
+  }
+
+  > :last-child {
+    padding: 1rem;
+    border-top: 1px solid rgba(34, 36, 38, 0.15);
+    background: #f9fafb;
+
+    .form-buttons {
+      width: 100%;
+    }
+  }
+}
+
+@media screen and (max-width: 1199px) {
+  #confirm-phase-end-modal {
+    width: 510px;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  #confirm-phase-end-modal {
+    width: 52.8%;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #confirm-phase-end-modal {
+    width: 95%;
+
+    > :first-child {
+      padding: 0.75rem 1rem 0;
+    }
+
+    #confirm-phase-end-modal-content {
+      padding: 1rem;
+    }
+  }
+}

@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Grid } from 'semantic-ui-react'
 import DropdownFilter from '../overview/Filters/DropdownFilter.jsx'
 import CustomADUserCombobox from '../input/CustomADUserCombobox.jsx'
 import { SearchInput } from 'hds-react'
@@ -75,8 +74,8 @@ function OwnProjectFilters({ filters, ...props }) {
 
     return (
         <search className="filters-list projects-filters">
-            <Grid stackable columns="equal">
-                <Grid.Column key="own1">
+            <div className="projects-filters__items">
+                <div className="projects-filters__item">
                     <label id="person_combo-label" htmlFor="person_combo-input">{t('common.person')}</label>
                     <CustomADUserCombobox
                         id="person_combo"
@@ -90,8 +89,8 @@ function OwnProjectFilters({ filters, ...props }) {
                         placeholder={t('common.person')}
                         name={t('common.person')}
                     />
-                </Grid.Column>
-                <Grid.Column key="own2">
+                </div>
+                <div className="projects-filters__item">
                     <label id="unit_combo-label" htmlFor="unit_combo-toggle-button">{t('common.unit')}</label>
                     <DropdownFilter
                         id="unit_combo"
@@ -104,8 +103,8 @@ function OwnProjectFilters({ filters, ...props }) {
                         multiSelect={false}
                         yearSelect={false}
                     />
-                </Grid.Column>
-                <Grid.Column key="own3">
+                </div>
+                <div className="projects-filters__item">
                     {/* Fix the id's and htmlfor after HDS update */}
                     <label id="downshift-1-label" htmlFor="downshift-0-input">{t('common.keyword')}</label>
                     <SearchInput
@@ -115,8 +114,8 @@ function OwnProjectFilters({ filters, ...props }) {
                         placeholder={t('common.keyword')}
                         onChange={value => onSearchChange(value)}
                     />
-                </Grid.Column>
-            </Grid>
+                </div>
+            </div>
         </search>
     )
 }

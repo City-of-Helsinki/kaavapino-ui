@@ -1,11 +1,10 @@
 import React, { useEffect } from 'react'
-import { Modal } from 'semantic-ui-react'
 import { connect } from 'react-redux'
 import { currentProjectSelector } from '../../selectors/projectSelector'
-import { Button } from 'hds-react'
+import { Button, Dialog } from 'hds-react'
 import { useTranslation } from 'react-i18next'
-import { focusTrapOnTabPressed } from '../project/projectModalUtils';
 import PropTypes from 'prop-types'
+import './PhaseChangeConfirmModal.scss'
 
 const PhaseChangeConfirmModal = ({
   open,
@@ -17,26 +16,35 @@ const PhaseChangeConfirmModal = ({
   const { t } = useTranslation()
 
   useEffect(() => {
-    const handleKeyDown = (event) => focusTrapOnTabPressed(event, 'confirm-phase-end-modal');
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    if (!open) return undefined
+
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('confirm-phase-end-modal-cancel')?.focus()
+    })
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      document.getElementById('quicknav-end-phase-button')?.focus()
+    }
+  }, [open])
+
+  if (!open) return null
+
+  const title = notLastPhase
+    ? t('quick-nav.confirm-dialog.end-phase')
+    : t('quick-nav.confirm-dialog.archive-phase')
 
   return (
-    <Modal 
-      open={open}
-      centered={false}
-      size={'tiny'} 
-      id="confirm-phase-end-modal" 
-      onMount={() => document.getElementById('confirm-phase-end-modal-cancel')?.focus()}
-      onUnmount={() => document.getElementById('quicknav-end-phase-button')?.focus()}
-      >
-      <Modal.Header>{`${
-        notLastPhase
-          ? t('quick-nav.confirm-dialog.end-phase')
-          : t('quick-nav.confirm-dialog.archive-phase')
-      }`}</Modal.Header>
-      <Modal.Content>
+    <Dialog
+      id="confirm-phase-end-modal"
+      aria-labelledby="confirm-phase-end-modal-title"
+      aria-describedby="confirm-phase-end-modal-content"
+      className="phase-change-confirm-modal"
+      isOpen
+      boxShadow
+    >
+      <Dialog.Header id="confirm-phase-end-modal-title" title={title} />
+      <Dialog.Content id="confirm-phase-end-modal-content">
         <div>{`${
           notLastPhase
             ? t('quick-nav.confirm-dialog.question-phase')
@@ -48,8 +56,8 @@ const PhaseChangeConfirmModal = ({
             {t('quick-nav.confirm-dialog.info')}
           </div>
         )}
-      </Modal.Content>
-      <Modal.Actions>
+      </Dialog.Content>
+      <Dialog.ActionButtons>
         <div className="form-buttons">
           <Button
             id="confirm-phase-end-modal-cancel"
@@ -70,8 +78,8 @@ const PhaseChangeConfirmModal = ({
             {t('common.continue')}
           </Button>
         </div>
-      </Modal.Actions>
-    </Modal>
+      </Dialog.ActionButtons>
+    </Dialog>
   )
 }
 

@@ -28,7 +28,6 @@
   padding: 0;
   margin-top: -12px;
   position: initial !important;
-  padding-left: $size20;
 
   #field-segment {
     position: initial;
@@ -813,11 +812,16 @@
 
 .timeline-edit-right{
   height: calc(98% - 177px);
+  width: 529px;
   max-width: 529px !important;
-  position: absolute !important;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  position: fixed !important;
   top: 83px;
   right: 16px;
   left: auto;
+  z-index: $z-index-bg-dimmer;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-gutter: stable;
@@ -914,6 +918,7 @@
         background: url('/src/assets/icons/angle-right.svg') no-repeat;
         width: 6px;
         height: 9px;
+        box-sizing: inherit;
       }
       button{
         position: absolute;
@@ -970,6 +975,7 @@
         flex: 1 0 48%;
         max-width: 328px;
         margin-bottom: 32px;
+        margin-top: 0px;
         .input-header-container {
           margin-top: 0;
           .input-header-icons {
@@ -1147,15 +1153,6 @@
     right: 20px;
     margin: 0 !important;
   }
-}
-
-//Allow clicking other elements when modal is open
-.ui.dimmer {
-  pointer-events: none;
-}
-
-.ui.modal {
-  pointer-events: auto;
 }
 
 .filterModal {

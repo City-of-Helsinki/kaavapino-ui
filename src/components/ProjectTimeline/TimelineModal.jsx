@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
-import { Modal } from 'semantic-ui-react'
 import { Button, Tabs, IconCross } from 'hds-react'
 import { isGroupAfterLockedGroup } from '../../utils/timeUtil';
 import { EDIT_PROJECT_TIMETABLE_FORM } from '../../constants'
@@ -39,21 +39,88 @@ const TimelineModal = ({
 
   const { t } = useTranslation();
 
-  const [returnFocusId, setReturnFocusId] = React.useState(null);
+  const panelRef = React.useRef(null);
+  const onCloseRef = React.useRef(onClose);
   const timelineLockedGroup = useSelector(state => state.project.timelineLockedGroup);
 
   useEffect(() => {
-    if (open && returnFocusGroupId) {
-      setReturnFocusId(`edit-button-${returnFocusGroupId}`);
-    }
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const previouslyFocusedElement = document.activeElement;
+    const returnFocusElement = returnFocusGroupId
+      ? document.getElementById(`edit-button-${returnFocusGroupId}`)
+      : null;
+
+    const focusFrame = window.requestAnimationFrame(() => {
+      const firstFocusableElement = getFocusableElements('timeline-edit-side-panel')[0];
+      (firstFocusableElement || panelRef.current)?.focus();
+    });
+
+    const handleKeyDown = (event) => {
+      const activeDialog = document.activeElement?.closest?.('dialog[open]');
+      if (activeDialog && activeDialog !== panelRef.current) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current?.();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusableElements = getFocusableElements('timeline-edit-side-panel');
+      if (focusableElements.length === 0) {
+        event.preventDefault();
+        panelRef.current?.focus();
+        return;
+      }
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements.at(-1);
+      const activeElement = document.activeElement;
+      let focusTarget;
+
+      if (!panelRef.current?.contains(activeElement)) {
+        focusTarget = firstElement;
+      } else if (event.shiftKey && activeElement === firstElement) {
+        focusTarget = lastElement;
+      } else if (!event.shiftKey && activeElement === lastElement) {
+        focusTarget = firstElement;
+      }
+
+      if (focusTarget) {
+        event.preventDefault();
+        focusTarget.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      document.removeEventListener('keydown', handleKeyDown);
+      (returnFocusElement || previouslyFocusedElement)?.focus();
+    };
   }, [open, returnFocusGroupId]);
 
-  const getFormField = (fieldProps, key, disabled, deadlineSection, title, confirmedValue, type, tooltip, lautakuntaInPast, isDeadlineLocked) => {
+  const getFormField = (fieldProps, key, {
+    disabled,
+    deadlineSection,
+    title,
+    confirmedValue,
+    type,
+    tooltip,
+    lautakuntaInPast,
+    isDeadlineLocked
+  }) => {
     if (!showField(fieldProps.field, visValues)) {
       return null
     }
-    //Hide ehdotus_nahtaville_aineiston_maaraaika if kaavaprosessin_kokoluokka is L or XL 
-    // TODO: should be fixed in backend or Excel, remove this when mistake is found there
+    // Hide ehdotus_nahtaville_aineiston_maaraaika for process sizes L and XL.
     if (fieldProps.field.name.includes("ehdotus_nahtaville_aineiston_maaraaika") && (visValues['kaavaprosessin_kokoluokka'] === 'L' || visValues['kaavaprosessin_kokoluokka'] === 'XL')) {
       return null
     }
@@ -115,7 +182,7 @@ const TimelineModal = ({
     )
   }
 
-  const getFormFields = (sections, sectionIndex, disabled, deadlineSection, title, confirmedValue, tooltip, lautakuntaInPast, isDeadlineLocked) => {
+  const getFormFields = (sections, sectionIndex, context) => {
     // Separate the section with the label "Mielipiteet viimeistään"
     const filteredSections = sections.filter(section => section.label !== "Mielipiteet viimeistään");
     const lastSection = sections.find(section => section.label === "Mielipiteet viimeistään");
@@ -127,7 +194,14 @@ const TimelineModal = ({
 
     const formFields = []
     filteredSections.forEach((field, fieldIndex) => {
-      formFields.push(getFormField({ field }, `${sectionIndex} - ${fieldIndex}`, { disabled }, { deadlineSection }, title, confirmedValue, field?.type, tooltip, lautakuntaInPast, isDeadlineLocked))
+      formFields.push(getFormField(
+        { field },
+        `${sectionIndex} - ${fieldIndex}`,
+        {
+          ...context,
+          type: field?.type
+        }
+      ))
     })
     return formFields
   }
@@ -452,7 +526,15 @@ const TimelineModal = ({
               // Special case: Tiedottaminen tab unaffected by confirmation
               const confirmationKey = key === "Tiedottaminen" ? null : confirmedValue
               return <Tabs.TabPanel style={{ marginBottom: 'var(--spacing-m)' }} key={`tabPanel-${index}-${subsection}`}>
-                {getFormFields(subsection, sectionIndex, disabled, attr[deadlinegroup], normalizedTitle, confirmationKey, tooltip, lautakuntaInPast, isDeadlineLocked)}
+                {getFormFields(subsection, sectionIndex, {
+                  disabled: { disabled },
+                  deadlineSection: { deadlineSection: attr[deadlinegroup] },
+                  title: normalizedTitle,
+                  confirmedValue: confirmationKey,
+                  tooltip,
+                  lautakuntaInPast,
+                  isDeadlineLocked
+                })}
               </Tabs.TabPanel>
             })}
           </Tabs>
@@ -462,30 +544,35 @@ const TimelineModal = ({
     return renderedSections
   }
 
-  return (
-    <Modal
-      open={open} 
-      size={'large'} 
-      className='timeline-edit-right' 
-      id="timeline-edit-side-panel" 
-      role="region"
+  if (!open) return null;
+
+  return createPortal(
+    <dialog
+      ref={panelRef}
+      className='timeline-edit-right'
+      id="timeline-edit-side-panel"
+      aria-modal="true"
       aria-label={(group && content) ? `${group} - ${content}` : t('deadlines.edit-deadline-section')}
-      onMount={() => getFocusableElements("timeline-edit-side-panel")[0]?.focus()}
-      onUnmount={() => {
-        document.getElementById(returnFocusId)?.focus();
-      }}
+      tabIndex={-1}
+      open
     >
       <div className="timeline-edit-container">
-        {open && <div className="timeline-edit-shadow"></div>}
+        <div className="timeline-edit-shadow"></div>
         <div className="timeline-edit-content">
-          <Modal.Header>
+          <header className="header">
             <ul className="breadcrumb">
               <li>{group}</li>
               <li>{content}</li>
-              <Button variant="supplementary" onClick={onClose}><IconCross /></Button>
+              <Button
+                variant="supplementary"
+                onClick={onClose}
+                aria-label={t('common.close')}
+              >
+                <IconCross aria-hidden="true" />
+              </Button>
             </ul>
-          </Modal.Header>
-          <Modal.Content>
+          </header>
+          <section className="content">
             <div className='date-content'>
               {deadlineSections.map((section, i) => {
                 if (section.title === group) {
@@ -494,10 +581,11 @@ const TimelineModal = ({
                 return null;
               })}
             </div>
-          </Modal.Content>
+          </section>
         </div>
       </div>
-    </Modal>
+    </dialog>,
+    document.body
   );
 }
 

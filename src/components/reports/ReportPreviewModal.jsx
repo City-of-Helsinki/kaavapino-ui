@@ -1,7 +1,6 @@
 import React from 'react'
-import { Modal } from 'semantic-ui-react'
 import { useTranslation } from 'react-i18next'
-import { Button } from 'hds-react'
+import { Button, Dialog } from 'hds-react'
 import ReportTable from './ReportTable'
 
 function ReportPreviewModal({
@@ -17,6 +16,8 @@ function ReportPreviewModal({
 }) {
   const { t } = useTranslation()
 
+  if (!open) return null
+
   const renderReportContent = () => {
     if (!report || report.length === 0) {
       return null
@@ -25,7 +26,7 @@ function ReportPreviewModal({
     return report.map(current => {
       return (
         <div key={current.date} className="report-date">
-          {`${blockColumn ? blockColumn : ''} ${current.date }`}
+          {`${blockColumn || ''} ${current.date }`}
           {current.rows && (
             <ReportTable columns={headers.slice(1, headers.length)} data={current.rows} />
           )}
@@ -35,51 +36,52 @@ function ReportPreviewModal({
   }
 
   return (
-    <Modal
+    <Dialog
+      id="report-preview-modal"
+      aria-labelledby="report-preview-modal-title"
+      aria-describedby="report-preview-modal-content"
       className="preview-modal"
-      size="large"
-      onClose={handleClose}
-      open={open}
-      closeIcon
-      closeOnDocumentClick={false}
-      closeOnTriggerBlur={false}
-      closeOnTriggerMouseLeave={false}
-      closeOnDimmerClick={false}
-      closeOnPortalMouseLeave={false}
+      isOpen
+      close={handleClose}
+      closeButtonLabelText={t('common.close')}
+      scrollable
     >
-      <Modal.Actions>
-          <Button
-            variant="secondary"
-            isLoading={isReportLoading}
-            className="report-create-button"
-            loadingText={t('reports.create-report')}
-            type="button"
-            onClick={handleSubmit}
-          >
-            {t('reports.create-report')}
-          </Button>
-          <Button
-              type="button"
-              variant="secondary"
-              onClick={() => cancelReportLoading()}
-              loadingText={t('reports.cancel-report')}
-              className="report-cancel-button"
-              disabled={!isReportLoading}
-            >
-              {t('reports.cancel-report')}
-            </Button>
-      </Modal.Actions>
-      <Modal.Content>
-        <h3>{t('reports.presentation-report.title')}</h3>
-        {!noData && <div>{t('reports.presentation-report.infoText')}</div>}
-        {!noData && renderReportContent()}
-        {noData && (
-          <div className="empty-report">
-            {t('reports.presentation-report.empty-report')}
-          </div>
-        )}
-      </Modal.Content>
-    </Modal>
+      <Dialog.Header
+        id="report-preview-modal-title"
+        title={t('reports.presentation-report.title')}
+      />
+      <Dialog.ActionButtons className="preview-modal__actions">
+        <Button
+          variant="secondary"
+          isLoading={isReportLoading}
+          loadingText={t('reports.create-report')}
+          type="button"
+          onClick={handleSubmit}
+        >
+          {t('reports.create-report')}
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={cancelReportLoading}
+          loadingText={t('reports.cancel-report')}
+          disabled={!isReportLoading}
+        >
+          {t('reports.cancel-report')}
+        </Button>
+      </Dialog.ActionButtons>
+      <Dialog.Content id="report-preview-modal-content">
+        <div className="preview-modal__content">
+          {!noData && <div>{t('reports.presentation-report.infoText')}</div>}
+          {!noData && renderReportContent()}
+          {noData && (
+            <div className="empty-report">
+              {t('reports.presentation-report.empty-report')}
+            </div>
+          )}
+        </div>
+      </Dialog.Content>
+    </Dialog>
   )
 }
 

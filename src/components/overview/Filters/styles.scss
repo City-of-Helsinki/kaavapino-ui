@@ -1,16 +1,44 @@
 .filters-list {
   height: auto;
-  
+
+  &__items {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin: -12px;
+  }
+
+  &__item {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 12px;
+  }
+
   .filter-button {
     height: 49px !important;  
     font-size: $size14 !important;
- }
- ul {
-  overflow-x: hidden;
-  overflow-y: scroll;
- }
- 
+  }
+
+  ul {
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
 }
+
+@media (max-width: 767px) {
+  .filters-list {
+    &__items {
+      margin: 0;
+    }
+
+    &__item {
+      flex-basis: 100%;
+      width: 100%;
+      padding: 1rem;
+    }
+  }
+}
+
 .filter-modal {
   font-size: $size12;
  

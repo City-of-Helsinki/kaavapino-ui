@@ -12,6 +12,7 @@
   .card-segment {
     h2 {
       font-size: $size18 !important;
+      margin-top: 0;
     }
     background-color: $color-black-5;
   }
@@ -134,6 +135,23 @@
     min-height: 120px;
     overflow: auto;
     margin: $size24;
+
+    &__items {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+
+    &__item {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 1rem;
+
+      &:first-of-type {
+        border-right: 1px solid $color-black;
+      }
+    }
   }
   .floor-area-field {
     padding-left: 0;
@@ -230,16 +248,16 @@
   }
   }
 
-  .ui.grid {
-    margin: 0;
-  }
-
   .floor-area-information .floor-area-value {
     font-weight: bold;
     font-size: larger;
   }
-  .floor-area-information .column:first-of-type {
-    border-right: 1px solid black;
+
+  @media only screen and (max-width: 767px) {
+    .floor-area-information__item {
+      flex-basis: 100%;
+      width: 100%;
+    }
   }
   .geometry-input-container {
     .geometry-input {

@@ -3,7 +3,6 @@ import { connect } from 'react-redux'
 import { projectFileUpload, projectFileRemove } from '../../actions/projectActions'
 import { savingSelector,lastModifiedSelector,formErrorListSelector,connectionErrorFieldsSelector } from '../../selectors/projectSelector'
 import { downloadFile } from '../../actions/apiActions'
-import { Progress } from 'semantic-ui-react'
 import { showField } from '../../utils/projectVisibilityUtils'
 import { withTranslation } from 'react-i18next'
 import { Button, IconDownload, IconCrossCircle, IconUpload } from 'hds-react'
@@ -12,6 +11,45 @@ import PropTypes from 'prop-types'
 import NetworkErrorState from './NetworkErrorState.jsx'
 import { shouldPassivateField } from '../../hooks/useFieldPassivation'
 import { resizeLargeImage } from '../../utils/imageUtils'
+
+const getUploadProgressColor = percent => {
+  if (percent === 0) return '#888'
+  if (percent < 30) return '#d95c5c'
+  if (percent < 40) return '#efbc72'
+  if (percent < 60) return '#e6bb48'
+  if (percent < 70) return '#ddc928'
+  if (percent < 90) return '#b4d95c'
+  return '#66da81'
+}
+
+const UploadProgress = ({ label, percent }) => {
+  const normalizedPercent = Math.min(100, Math.max(0, percent))
+
+  return (
+    <div
+      className="file-upload-progress"
+      style={{ '--file-upload-progress-color': getUploadProgressColor(normalizedPercent) }}
+    >
+      <progress
+        className="file-upload-progress-bar"
+        aria-label={label}
+        max="100"
+        value={normalizedPercent}
+      />
+      <span
+        className="file-upload-progress-value"
+        style={{ left: `clamp(2em, ${normalizedPercent}%, 100%)` }}
+      >
+        {normalizedPercent}%
+      </span>
+    </div>
+  )
+}
+
+UploadProgress.propTypes = {
+  label: PropTypes.string.isRequired,
+  percent: PropTypes.number.isRequired
+}
 
 class File extends Component {
   constructor(props) {
@@ -245,7 +283,12 @@ class File extends Component {
           disabled={isDisabled || this.props.saving}
           accept="image/png, image/jpeg"
         />
-        {uploading && <Progress percent={percentCompleted} progress indicating />}
+        {uploading && (
+          <UploadProgress
+            label={t('file.loading')}
+            percent={percentCompleted}
+          />
+        )}
         {filePreview}
         {current && (
           <div><b>{t('file.file-name')} </b>{this.state.current}</div>
