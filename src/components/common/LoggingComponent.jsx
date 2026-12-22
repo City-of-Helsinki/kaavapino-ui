@@ -1,5 +1,4 @@
-import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import React from 'react'
 import { isObject } from 'lodash'
 import { useTranslation } from 'react-i18next'
 import { QuillDeltaToHtmlConverter } from 'quill-delta-to-html'
@@ -21,119 +20,22 @@ import { personnelSelector } from '../../selectors/projectSelector'
 
 import { useSelector } from 'react-redux'
 
+import AnchoredPopup from './AnchoredPopup'
 import './LoggingComponent.scss'
 
 function LoggingPopup({ children, label }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [position, setPosition] = useState(null)
-  const popupId = useId()
-  const triggerRef = useRef(null)
-  const popupRef = useRef(null)
-
-  useLayoutEffect(() => {
-    if (!isOpen) return
-
-    const updatePosition = () => {
-      const triggerRect = triggerRef.current?.getBoundingClientRect()
-      const popup = popupRef.current
-
-      if (!triggerRect || !popup) return
-
-      const margin = 8
-      const offset = 50
-      const popupWidth = popup.offsetWidth
-      const popupHeight = popup.offsetHeight
-      const fitsOnRight =
-        triggerRect.right + offset + popupWidth <= window.innerWidth - margin
-      const placement = fitsOnRight ? 'right' : 'left'
-      const left =
-        placement === 'right'
-          ? triggerRect.right + offset
-          : Math.max(margin, triggerRect.left - popupWidth - offset)
-      const triggerCenter = triggerRect.top + triggerRect.height / 2
-      const top = Math.min(
-        Math.max(margin, triggerCenter - popupHeight / 2 + offset),
-        window.innerHeight - popupHeight - margin
-      )
-      const arrowTop = Math.min(
-        Math.max(12, triggerCenter - top),
-        popupHeight - 12
-      )
-
-      setPosition({ left, top, placement, arrowTop })
-    }
-
-    updatePosition()
-    window.addEventListener('resize', updatePosition)
-    window.addEventListener('scroll', updatePosition, true)
-
-    return () => {
-      window.removeEventListener('resize', updatePosition)
-      window.removeEventListener('scroll', updatePosition, true)
-    }
-  }, [isOpen])
-
-  useEffect(() => {
-    if (!isOpen) return
-
-    const handlePointerDown = event => {
-      if (
-        !triggerRef.current?.contains(event.target) &&
-        !popupRef.current?.contains(event.target)
-      ) {
-        setIsOpen(false)
-      }
-    }
-    const handleKeyDown = event => {
-      if (event.key === 'Escape') {
-        setIsOpen(false)
-        triggerRef.current?.focus()
-      }
-    }
-
-    document.addEventListener('pointerdown', handlePointerDown)
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [isOpen])
-
   return (
-    <>
-      <button
-        ref={triggerRef}
-        type="button"
-        className="info-icon-button"
-        aria-label={label}
-        aria-controls={isOpen ? popupId : undefined}
-        aria-expanded={isOpen}
-        aria-haspopup="dialog"
-        onClick={() => setIsOpen(open => !open)}
-      >
-        <IconInfoCircle className="info-icon" aria-hidden />
-      </button>
-      {isOpen &&
-        createPortal(
-          <dialog
-            ref={popupRef}
-            id={popupId}
-            className={`popup-logger popup-logger--${position?.placement || 'right'}`}
-            open
-            aria-label={label}
-            style={{
-              left: position?.left ?? 0,
-              top: position?.top ?? 0,
-              visibility: position ? 'visible' : 'hidden',
-              '--popup-arrow-top': `${position?.arrowTop ?? 0}px`
-            }}
-          >
-            {children}
-          </dialog>,
-          document.body
-        )}
-    </>
+    <AnchoredPopup
+      className="popup-logger"
+      label={label}
+      trigger={
+        <button type="button" className="info-icon-button">
+          <IconInfoCircle className="info-icon" aria-hidden />
+        </button>
+      }
+    >
+      {children}
+    </AnchoredPopup>
   )
 }
 
