@@ -88,7 +88,9 @@ class EditForm extends Component {
       deadlines,
       isCurrentPhase,
       selectedPhase,
-      phaseIsClosed
+      phaseIsClosed,
+      isAdmin,
+      isResponsible
     } = this.props
     return (
       <>
@@ -117,6 +119,8 @@ class EditForm extends Component {
               isCurrentPhase={isCurrentPhase}
               selectedPhase={selectedPhase}
               phaseIsClosed={phaseIsClosed}
+              isAdmin={isAdmin}
+              isResponsible={isResponsible}
             />
           <Button
             variant="supplementary"

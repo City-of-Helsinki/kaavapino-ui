@@ -33,7 +33,9 @@ const FormSection = ({
   deadlines,
   isCurrentPhase,
   selectedPhase,
-  phaseIsClosed
+  phaseIsClosed,
+  isAdmin,
+  isResponsible
 }) => {
   const { t } = useTranslation()
 
@@ -93,6 +95,8 @@ const FormSection = ({
             selectedPhase={selectedPhase}
             phaseIsClosed={phaseIsClosed}
             isTabActive={isTabActive}
+            isAdmin={isAdmin}
+            isResponsible={isResponsible}
           />)
         }
         else{

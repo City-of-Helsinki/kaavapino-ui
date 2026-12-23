@@ -1,0 +1,174 @@
+
+.field-state-container {
+  font-size: 14px;
+  font-family: "Helsinki Grotesk Regular", Arial, sans-serif;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: 28px;
+  border: 1px solid $color-black-50;
+  position: relative;
+  box-sizing: content-box;
+  border-radius: 2px;
+  margin-bottom: 4px;
+  &.owned {
+    background-color: #e5e5ff;
+    border: 0;
+    padding: 1px;
+  }
+  &.readonly {
+    background-color: #fff;
+  }
+  &.passive:not(.owned){
+    background-color: #fff;
+    pointer-events: none;
+    color: $color-black-40;
+    border-color: $color-black-40;
+  }
+}
+
+.field-state-select {
+  min-width: fit-content;
+  position: relative;
+  font-size: 14px;
+  font-family: "Helsinki Grotesk Regular", Arial, sans-serif;
+  font-weight: 400;
+}
+
+.field-state-select-control {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 $size8;
+  border: 0;
+  gap: $size8;
+  color: #1a1a1a;
+  font: inherit;
+  cursor: pointer;
+  background: #ffffff;
+  &:focus {
+    outline: 2px solid $color-coat-of-arms;
+    outline-offset: -2px;
+  }
+  &.owned {
+    background-color: #e5e5ff;
+    .field-state-option-dot {
+      outline: 2px solid #fff;
+    }
+  }
+  &.readonly {
+    background-color: #fff !important;
+    pointer-events: none;
+  }
+  &.passive {
+    color: $color-black-40;
+    cursor: wait;
+  }
+}
+
+.field-state-select-menu {
+  position: absolute;
+  top: 32px;
+  width: 120px;
+  margin: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px 0 $color-black-50;
+  list-style: none;
+  z-index: 10;
+}
+
+.field-state-select-option {
+  display: flex;
+  min-height: 28px;
+  padding: $size2 $size8;
+  color: $color-black-90;
+  background: #ffffff;
+  cursor: pointer;
+  border-radius: 2px;
+
+  &:hover {
+    background: $color-bus-light;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-coat-of-arms;
+    outline-offset: -2px;
+  }
+}
+
+.field-state-option {
+  display: flex;
+  align-items: center;
+  gap: $size8;
+  white-space: nowrap;
+}
+
+.field-state-option-dot {
+  width: $size8;
+  height: $size8;
+  flex: 0 0 $size8;
+  border-radius: 50%;
+}
+
+.field-state-role {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  width: fit-content;
+  padding-left: 8px;
+  padding-right: $size8;
+  border-left: 1px solid $color-black-50;
+  color: #1a1a1a;
+  white-space: nowrap;
+  &.no-dropdown {
+    border-left: 0 !important;
+  }
+}
+.passive > .field-state-role {
+  color: $color-black-40;
+}
+.owned > .field-state-role {
+  border-left: 1px solid #fff;
+}
+
+.field-state-role:has(.icon-shield) {
+  padding-left: 2px;
+}
+
+.icon-shield {
+  background-image: url("../../assets/shield.svg");
+  width: $size24;
+  height: $size24;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  border: 0;
+  cursor: pointer;
+  &:hover {
+    background-color: #fff;
+  }
+  &:active,
+  &:focus {
+    outline: 2px solid $color-coat-of-arms;
+    outline-offset: -2px;
+  }
+}
+
+.passive > .field-state-role > .icon-shield {
+  opacity: 0.4;
+}
+
+.protected-field-tooltip {
+  position: absolute;
+  top: -2rem;
+  left: 7.5rem;
+  background-color: #fff;
+  box-shadow: 0 2px 8px 0 $color-black-50;
+  padding: $size4 $size8;
+}

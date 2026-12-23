@@ -128,6 +128,45 @@ export const RESET_NETWORK_STATUS = 'Reset network status'
 export const SET_TIMELINE_LOCKED_GROUP = 'Set timeline locked group';
 export const RESTORE_TIMELINE_SNAPSHOT = 'restoreTimelineSnapshot';
 export const CLEAR_SUPPRESS_TIMELINE_VALIDATION = 'clearSuppressTimelineValidation';
+export const FETCH_PROJECT_ATTRIBUTE_STATES = 'Fetch project attribute states'
+export const FETCH_PROJECT_ATTRIBUTE_STATES_SUCCESSFUL = 'Fetch project attribute states successful'
+export const FETCH_PROJECT_ATTRIBUTE_STATES_FAILED = 'Fetch project attribute states failed'
+export const SET_PROJECT_ATTRIBUTE_STATE = 'Set project attribute state'
+export const SET_PROJECT_ATTRIBUTE_STATE_SUCCESSFUL = 'Set project attribute state successful'
+export const SET_PROJECT_ATTRIBUTE_STATE_FAILED = 'Set project attribute state failed'
+
+export const fetchProjectAttributeStates = projectId => ({
+  type: FETCH_PROJECT_ATTRIBUTE_STATES,
+  payload: projectId
+})
+
+export const fetchProjectAttributeStatesSuccessful = attributeStates => ({
+  type: FETCH_PROJECT_ATTRIBUTE_STATES_SUCCESSFUL,
+  payload: attributeStates
+})
+
+export const fetchProjectAttributeStatesFailed = () => ({
+  type: FETCH_PROJECT_ATTRIBUTE_STATES_FAILED
+})
+
+export const setProjectAttributeState = (
+  projectName,
+  attributeIdentifier,
+  attributeState
+) => ({
+  type: SET_PROJECT_ATTRIBUTE_STATE,
+  payload: { projectName, attributeIdentifier, attributeState }
+})
+
+export const setProjectAttributeStateSuccessful = (attributeState, requestedState) => ({
+  type: SET_PROJECT_ATTRIBUTE_STATE_SUCCESSFUL,
+  payload: { attributeState, requestedState }
+})
+
+export const setProjectAttributeStateFailed = (attributeIdentifier, requestedState) => ({
+  type: SET_PROJECT_ATTRIBUTE_STATE_FAILED,
+  payload: { attributeIdentifier, requestedState }
+})
 
 export const updateAttribute = (field,value) => ({
   type: UPDATE_ATTRIBUTE,

@@ -25,6 +25,7 @@ import RollingInfo from '../input/RollingInfo.jsx'
 import NetworkErrorState from '../input/NetworkErrorState.jsx'
 import { useIsMount } from '../../hooks/IsMounted'
 import { useFieldPassivation } from '../../hooks/useFieldPassivation'
+import { useFieldState } from '../../hooks/useFieldState'
 import { isEqual } from 'lodash'
 import { getFocusableElements } from '../project/projectModalUtils.js';
 
@@ -67,7 +68,7 @@ const formats = [
 function RichTextEditor(props) {
   const {
     input: { value, ...inputProps },
-    fieldData: { required, name },
+    fieldData: { required, field_roles: fieldRole },
     largeField,
     disabled,
     meta,
@@ -91,7 +92,8 @@ function RichTextEditor(props) {
     attributeData,
     phaseIsClosed,
     fieldDisabled,
-    checking
+    checking,
+    formValues
   } = props
 
   const dispatch = useDispatch()
@@ -103,6 +105,7 @@ function RichTextEditor(props) {
   const lockedStatus = useSelector(state => lockedSelector(state))
   const fieldComments = useSelector(fieldCommentsSelector)
   const userId = useSelector(userIdSelector)
+  const loggedInUserId = useSelector(state => state.user?.myUser?.id)
   const projectId = useSelector(currentProjectIdSelector)
   const connection = useSelector(state => pollSelector(state))
   const lastSaved = useSelector(state => lastSavedSelector(state))
@@ -111,6 +114,12 @@ function RichTextEditor(props) {
   const connectionErrorFields = useSelector(connectionErrorFieldsSelector) || []
   const fieldsWithAnyError = useSelector(fieldsWithAnyErrorSelector) || []
   const testingConnection = useSelector(testingConnectionSelector)
+  const { setFieldState } = useFieldState(inputProps.name, {
+    fieldRole,
+    isResponsible:
+      formValues?.vastuuhenkilo_nimi &&
+      formValues.vastuuhenkilo_nimi === loggedInUserId
+  })
 
   const [showComments, setShowComments] = useState(false)
   const [toolbarVisible, setToolbarVisible] = useState(false)
@@ -746,6 +755,16 @@ function RichTextEditor(props) {
 
     const dataChanged = !isEqual(originalData, editor?.ops);
     const hadPreviousError = lastSaved?.status === 'field_error';
+
+    if (
+      editor &&
+      dataChanged &&
+      !isOnlyPlaceholder &&
+      !valueIsSet &&
+      fieldFormName === EDIT_PROJECT_FORM
+    ) {
+      setFieldState('in_progress')
+    }
 
     //Prevent saving if data has not changed or is empty and field is required
     // Exception: If previous save failed (field_error), retry even if data looks unchanged

@@ -172,7 +172,7 @@ class CustomField extends Component {
 
   renderRichText = props => {
     const { handleBlurSave, handleLockField, handleUnlockField, checkLocked, meta, formName, lockField, unlockAllFields, fieldSetDisabled,
-      insideFieldset,nonEditable, rollingInfo, modifyText, rollingInfoText, isCurrentPhase, selectedPhase, attributeData, phaseIsClosed, checking } = this.props
+      insideFieldset,nonEditable, rollingInfo, modifyText, rollingInfoText, isCurrentPhase, selectedPhase, attributeData, phaseIsClosed, checking, formValues } = this.props
     return (
       <RichTextEditor
         lockField={lockField}
@@ -200,13 +200,14 @@ class CustomField extends Component {
         isTabActive={this.props.isTabActive}
         fieldDisabled={this.props.disabled}
         checking={checking}
+        formValues={formValues}
       />
     )
   }
 
   renderRichTextShort = props => {
-    const { handleBlurSave, handleLockField, handleUnlockField, checkLocked, meta, setRef, lockField,unlockAllFields,fieldSetDisabled,
-      insideFieldset, nonEditable, rollingInfo, modifyText, rollingInfoText, isCurrentPhase, selectedPhase, attributeData, phaseIsClosed, checking } = this.props
+    const { handleBlurSave, handleLockField, handleUnlockField, checkLocked, meta, setRef, lockField,unlockAllFields,fieldSetDisabled, formName,
+      insideFieldset, nonEditable, rollingInfo, modifyText, rollingInfoText, isCurrentPhase, selectedPhase, attributeData, phaseIsClosed, checking, formValues } = this.props
     return (
       <RichTextEditor 
         lockField={lockField} 
@@ -232,6 +233,8 @@ class CustomField extends Component {
         phaseIsClosed={phaseIsClosed}
         fieldDisabled={this.props.disabled}
         checking={checking}
+        formName={formName}
+        formValues={formValues}
       />
     )
   }
