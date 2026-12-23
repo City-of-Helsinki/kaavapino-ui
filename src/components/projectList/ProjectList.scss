@@ -307,13 +307,6 @@
             width: 68px;
             color: $color-bus-light;
 
-            .ui.toggle.checkbox input:checked ~ label:after {
-              left: 1.977rem;
-            }
-            .ui.toggle.checkbox input:checked ~ label:before {
-              background-color: $color-black !important;
-            }
-
             .toggle {
               padding-left: 6px;
               position: absolute;
@@ -460,10 +453,6 @@
             position: absolute;
             margin-left: 2px;
   
-            .ui.toggle.checkbox input:checked ~ label:before {
-              background-color: $color-black !important;
-            }
-  
             .toggle {
               z-index: 0;
               margin-right: 8px;
@@ -505,17 +494,36 @@
   }
 
   .projects-filters{
-    .column{
+    &__items {
+      display: flex;
+      align-items: stretch;
+      margin: -$size12;
+    }
+
+    &__item {
+      flex: 1 1 0;
+      min-width: 0;
       max-width: 328px;
-    }
-    .column label + div {
-      margin-top: 4px;
-    }
-    .ui.grid > .column:not(.row) {
       padding: $size12;
     }
-    .ui.grid {
-      margin: -($size12);
+
+    &__item label + div {
+      margin-top: 4px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .projects-filters {
+      &__items {
+        flex-direction: column;
+        margin: 0;
+      }
+
+      &__item {
+        max-width: none;
+        width: 100%;
+        padding: $size12;
+      }
     }
   }
 
@@ -536,31 +544,7 @@
       font-family: "Helsinki Grotesk Bold", sans-serif;
     }
   }
-  .ui.tabular.menu {
-    font-family: "Helsinki Grotesk Medium", sans-serif;
-    border: none;
-    height: 50px;
-    margin-bottom: 30px;
-    font-size: $size16;
-    .item {
-      border-radius: 0;
-      border-bottom: 2px solid $border-gray;
-      margin-right: 2px;
-    }
-    .active {
-      border: none;
-      color: $color-primary !important;
-      border-bottom: 2px solid $color-primary !important;
-      margin-bottom: 0 !important;
-      font-weight: normal !important;
-    }
-    @media screen and (max-width: 1049px) {
-      margin-top: -46px;
-    }
-    @media screen and (max-width: 599px) {
-      font-size: $size16;
-    }
-  }
+
   .project-list-result{
     display: flex;
     justify-content: space-between;

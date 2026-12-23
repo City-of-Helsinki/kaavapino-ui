@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Grid, Segment } from 'semantic-ui-react'
 import CustomMap from './CustomMap'
 import FloorAreaChart from './FloorAreaChart'
 import ProjectsChart from './ProjectsChart'
@@ -16,7 +15,6 @@ import { fetchUsers } from '../../actions/userActions'
 import { usersSelector } from '../../selectors/userSelector'
 import { userIdSelector } from '../../selectors/authSelector'
 import authUtils from '../../utils/authUtils'
-import MobileView from './MobileView'
 import Header from '../common/Header/Header'
 import PropTypes from 'prop-types'
 
@@ -63,19 +61,7 @@ const Overview = ({
     return filters
   }
 
-  const isResponsible = authUtils.isResponsible( currentUserId, users)
   const isExpert = authUtils.isExpert( currentUserId, users)
-  
-  if (isMobile) {
-    return (
-      <MobileView
-        filterList={filterData}
-        isExpert={isExpert}
-        isResponsible={isResponsible}
-      />
-    )
-  }
-
   return (
     <>
       <Header/>
@@ -83,34 +69,24 @@ const Overview = ({
         <NavHeader
           title={t('overview.title')}
         />
-        <Grid stackable columns="equal">
-          <Grid.Column>
-            <Segment>
-              <CustomMap
-                isPrivileged={isExpert}
-                filters={getFilters('filters_on_map')}
-                isMobile={isMobile}
-              />
-            </Segment>
-          </Grid.Column>
-        </Grid>
-        <Grid stackable columns="equal">
-          <Grid.Column>
-            <Segment>
-              <FloorAreaChart
-                filters={getFilters('filters_floor_area')}
-                isPrivileged={isExpert}
-              />
-            </Segment>
-          </Grid.Column>
-        </Grid>
-        <Grid stackable columns="equal">
-          <Grid.Column width={8}>
-            <Segment>
-              <ProjectsChart filters={getFilters('filters_by_subtype')} />
-            </Segment>
-          </Grid.Column>
-        </Grid>
+        <div className="overview-content-container">
+          <div className="overview-map-container">
+          <CustomMap
+            isPrivileged={isExpert}
+            filters={getFilters('filters_on_map')}
+            isMobile={isMobile}
+          />
+          </div>
+          <div className="overview-floor-area-container">
+          <FloorAreaChart
+            filters={getFilters('filters_floor_area')}
+            isPrivileged={isExpert}
+          />
+          </div>
+          <div className="overview-projects-container">
+            <ProjectsChart filters={getFilters('filters_by_subtype')} />
+          </div>
+        </div>
       </main>
     </>
   )

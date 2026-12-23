@@ -264,7 +264,8 @@
     "cancel": "Peruuta",
     "remove": "Poista",
     "file-name":"Tiedostonimi: ",
-    "invalid-image-type": "Valitse PNG- tai JPG-kuva."
+    "invalid-image-type": "Valitse PNG- tai JPG-kuva.",
+    "image-processing-error": "Kuvan käsittely epäonnistui. Yritä uudelleen."
 
   },
   "map": {

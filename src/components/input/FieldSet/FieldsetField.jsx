@@ -1,6 +1,5 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { Label } from 'semantic-ui-react';
 import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import { checkingSelector, formErrorListSelector } from '../../../selectors/projectSelector.js';
@@ -76,9 +75,9 @@ const FieldsetField = ({
   const getInputHeader = () => {
     return (
     <div className="input-header fieldset-input-header">
-      <Label className={`input-title${required ? ' highlight' : ''} ${errorText ? 'error' : ''}`}>
+      <label className={`input-title${required ? ' highlight' : ''} ${errorText ? 'error' : ''}`}>
         {title}
-      </Label>
+      </label>
       <div className="input-header-icons">
         {!isReadOnly && (
           inputUtils.renderUpdatedFieldInfo({ savingField, fieldName: currentName, updated: null, t, isFieldset: false, testingConnection })
@@ -95,7 +94,7 @@ const FieldsetField = ({
   const containerClass = `input-container ${errorText || isNetworkErrorField ? 'error' : ''} ${fieldsetDisabled ? 'disabled-fieldset' : ''}`;
   return (
     <div className={containerClass}>
-      <div className={`form-field${required ? 'required' : ''}${isHighlighted ? "yellow-fieldset" : ""}`}>
+      <div className={`${required ? 'required ' : ''}field${isHighlighted ? ' yellow-fieldset' : ''}`}>
         {isHighlighted && <div className={"yellow-fieldset" + " highlight-flag"}>{highlightedTag}</div>}
         {getInputHeader()}
         <CustomField

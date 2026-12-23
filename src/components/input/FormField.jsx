@@ -263,7 +263,7 @@ const FormField = ({
     return (
       <FieldContainer
         id={field.name}
-        className={`form-field input-container ${isOneLineField ? 'small-margin' : ''} ${
+        className={`field input-container ${isOneLineField ? 'small-margin' : ''} ${
           showError ? 'error' : ''} ${highlightStyle}`}
       >
         {showFieldState && (
@@ -314,11 +314,6 @@ const FormField = ({
     // Only for project timetable modal
     if (isCheckBox && formName === EDIT_PROJECT_TIMETABLE_FORM) {
       return renderCheckBox()
-    }
-
-    // Only for project timetable modal
-    if (field.type === 'checkbox-onhold') {
-      return renderOnHoldCheckbox()
     }
     // Only for project timetable modal
     if (isDeadlineInfo && formName === EDIT_PROJECT_TIMETABLE_FORM) {

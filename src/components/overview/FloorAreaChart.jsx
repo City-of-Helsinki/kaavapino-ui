@@ -14,7 +14,6 @@ import {
 } from 'recharts'
 import { useTranslation } from 'react-i18next'
 import FilterList from './Filters/FilterList'
-import { Grid, Popup } from 'semantic-ui-react'
 import { isNaN, isEqual, isArray } from 'lodash'
 import {
   getFloorAreaChartData,
@@ -37,10 +36,12 @@ import {
   getProjectsOverviewFloorAreaTargets
 } from '../../actions/projectActions'
 import { connect } from 'react-redux'
-import { LoadingSpinner, Button } from 'hds-react'
+import { LoadingSpinner } from 'hds-react'
 import { withRouter } from 'react-router-dom'
 import dayjs from 'dayjs'
 import Legends from './Legends'
+import ProjectTooltipContent from './ProjectTooltipContent'
+import ChartProjectPopup from './ChartProjectPopup'
 function FloorAreaChart({
   filters,
   chartData,
@@ -178,28 +179,27 @@ function FloorAreaChart({
       const rects = []
       for (let index = 1; index <= value; index++) {
         let currentY = y + index * currentHeight - currentHeight
+        const project = getProjectInformation(index)
         rects.push(
-          <Popup
-            on="click"
+          <ChartProjectPopup
             key={index + props.payload.date}
+            label={project?.name || t('floor-area.tooltip.show-project-card')}
             trigger={
-              <g key={index}>
-                <rect
-                  x={x}
-                  y={currentY}
-                  width={width}
-                  height={currentHeight - 3}
-                  stroke="none"
-                  fill={getProjectColour(index)}
-                  className="bar"
-                  style={{ stroke: 'black', strokeWidth: 1 }}
-                  data-for="test"
-                ></rect>
-              </g>
+              <rect
+                x={x}
+                y={currentY}
+                width={width}
+                height={currentHeight - 3}
+                stroke="none"
+                fill={getProjectColour(index)}
+                className="bar"
+                style={{ stroke: 'black', strokeWidth: 1 }}
+                data-for="test"
+              />
             }
           >
             {renderPopupValue(index)}
-          </Popup>
+          </ChartProjectPopup>
         )
       }
 
@@ -242,58 +242,12 @@ function FloorAreaChart({
       }
 
       return (
-        <Grid columns="equal" className="tooltip">
-          <Grid.Row>
-            <Grid.Column>{project.pino_number}</Grid.Column>
-          </Grid.Row>
-          <Grid.Row>
-            <Grid.Column className="header">{project.name}</Grid.Column>
-          </Grid.Row>
-          <Grid.Row>
-            <Grid.Column>{t('floor-area.tooltip.phase')}</Grid.Column>
-            <Grid.Column textAlign="right">
-              <span
-                style={{ backgroundColor: project.phase.color_code }}
-                className="dot"
-              ></span>
-              <span className="value">{project.phase.name}</span>
-            </Grid.Column>
-          </Grid.Row>
-          <Grid.Row>
-            <Grid.Column>{t('floor-area.tooltip.process-size')}</Grid.Column>
-            <Grid.Column className="value" textAlign="right">
-              {project.subtype.name}
-            </Grid.Column>
-          </Grid.Row>
-          <Grid.Row>
-            <Grid.Column>{t('floor-area.tooltip.responsible-person')}</Grid.Column>
-            <Grid.Column className="value" textAlign="right">
-              {project.user_name}
-            </Grid.Column>
-          </Grid.Row>
-          <Grid.Row>
-            <Grid.Column className="button-area">
-              <Button
-                onClick={() => goToProjectCard(project.id)}
-                className="tooltip-button"
-                variant="supplementary"
-              >
-                {t('floor-area.tooltip.show-project-card')}
-              </Button>
-            </Grid.Column>
-            <Grid.Column className="button-area" textAlign="right">
-              {isPrivileged && (
-                <Button
-                  onClick={() => goToProjectEdit(project.id)}
-                  className="tooltip-button"
-                  variant="supplementary"
-                >
-                  {t('floor-area.tooltip.modify')}
-                </Button>
-              )}
-            </Grid.Column>
-          </Grid.Row>
-        </Grid>
+        <ProjectTooltipContent
+          project={project}
+          isPrivileged={isPrivileged}
+          onOpenProject={goToProjectCard}
+          onEditProject={goToProjectEdit}
+        />
       )
     }
 

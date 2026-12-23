@@ -265,8 +265,7 @@
   display: flex;
   flex-direction: column;
 
-  label,
-  .ui.checkbox label {
+  label {
     align-items: center;
     display: flex;
     font-size: $size16;
@@ -284,14 +283,6 @@
     }
   }
 
-  .ui.checkbox:not(.disabled) label:hover::before {
-    border-color: $color-input-emphasis;
-  }
-
-  .ui.checkbox:first-of-type label {
-    margin-top: 8px;
-  }
-
   &.inverted {
     .radio {
       > label {
@@ -301,46 +292,6 @@
           color: white;
         }
       }
-    }
-    .ui.checkbox input:focus ~ label {
-      color: white;
-    }
-  }
-
-  .ui.radio.checkbox input:checked ~ label:after {
-    color: $color-bus-dark;
-    background-color: $color-bus-dark;
-    width: 24px;
-    height: 24px;
-  }
-  .ui.radio.checkbox input:focus:checked ~ label:after {
-    color: $color-bus-dark;
-    background-color: $color-bus-dark;
-    width: 24px;
-    height: 24px;
-  }
-  .ui.checkbox input:checked ~ label:before {
-    border-color: $color-bus-dark;
-  }
-  .ui.radio.checkbox label:before {
-    width: 24px;
-    height: 24px;
-  }
-  .ui.radio.checkbox {
-    width: 200px;
-  }
-
-  .ui.toggle.checkbox label {
-    padding-left: 60px !important;
-    padding-top: 0;
-
-    &::before {
-      border: 0;
-      height: 24px;
-    }
-    &::after {
-      height: 24px;
-      width: 24px;
     }
   }
 }
@@ -354,56 +305,7 @@
   }
 }
 
-.ui.search.selection.dropdown {
-  border-radius: 2px;
-  min-height: 56px;
-  line-height: $size32;
-  padding: 12px 32px 12px 8px;
-  margin-top: 4px;
-
-  &.multiple > .label {
-    margin-top: 8px;
-  }
-
-  > .delete.icon,
-  > .dropdown.icon,
-  > .search.icon {
-    line-height: $size56;
-    padding: 0;
-    right: 20px;
-  }
-
-  > input.search {
-    position: absolute;
-    height: 56px;
-    line-height: $size56;
-    padding: 0 32px 0 8px;
-    margin: 0;
-  }
-
-  .placeholder {
-    color: $gray;
-  }
-}
-
-.ui.selection.active.dropdown .menu,
-.ui.selection.active.dropdown:hover .menu {
-  border: 2px solid $black1;
-}
-
-.ui.label {
-  font-family: "Helsinki Grotesk Medium", sans-serif !important;
-  background-color: transparent !important; 
-  color: $black1 !important;
-  font-size: $size16 !important;
-  letter-spacing: 0 !important;
-  line-height: $size24 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  transition: none !important;
-}
-
-.ui.form input[type=text]:hover {
+.project-form input[type=text]:hover {
   border-color: $color-black !important;
 }
 
@@ -455,51 +357,51 @@
   border: 0;
   background-color: white;
 }
-.ui.form .form-field.error input[type=text] {
+.project-form .form-field.error input[type=text] {
   background: white !important;
   color: $color-error !important;
   border: 2px solid rgba(176, 16, 56, 1) !important;
   border-radius: 0;
 }
 // Override: Show gray background when field has error AND is disabled/passivated
-.ui.form .form-field.error input[type=text]:disabled,
-.ui.form .form-field.error.text-input.blurred input[type=text] {
+.project-form .form-field.error input[type=text]:disabled,
+.project-form .form-field.error.text-input.blurred input[type=text] {
   background: #E6E6E6 !important;
   color: #808080 !important; // NOSONAR - WCAG 1.4.3 exempts disabled/inactive UI components from contrast requirements
 }
-.ui.form .form-field.error input[type=number] {
+.project-form .form-field.error input[type=number] {
   background: white !important;
   color: $color-error !important;
   border: 2px solid rgba(176, 16, 56, 1) !important;
   border-radius: 0;
 }
 // Override: Show gray background when field has error AND is disabled/passivated
-.ui.form .form-field.error input[type=number]:disabled,
-.ui.form .form-field.error.text-input.blurred input[type=number] {
+.project-form .form-field.error input[type=number]:disabled,
+.project-form .form-field.error.text-input.blurred input[type=number] {
   background: #E6E6E6 !important;
   color: #808080 !important; // NOSONAR - WCAG 1.4.3 exempts disabled/inactive UI components from contrast requirements
 }
-.ui.form .form-field.error input[type=date] {
+.project-form .form-field.error input[type=date] {
   background: white !important;
   color: $color-error !important;
   border: 2px solid rgba(176, 16, 56, 1) !important;
   border-radius: 0;
 }
 // Override: Show gray background when field has error AND is disabled/passivated
-.ui.form .form-field.error input[type=date]:disabled,
-.ui.form .form-field.error.text-input.blurred input[type=date] {
+.project-form .form-field.error input[type=date]:disabled,
+.project-form .form-field.error.text-input.blurred input[type=date] {
   background: #E6E6E6 !important;
   color: #808080 !important; // NOSONAR - WCAG 1.4.3 exempts disabled/inactive UI components from contrast requirements
 }
 
-.ui.form input:focus {
+.project-form input:focus {
   border-color: unset !important;
   transform: translateZ(0) !important;
   transition: 85ms ease-out !important;
   transition-property: box-shadow,transform !important;
 }
 
-.ui.form .form-field.error input::placeholder {
+.project-form .form-field.error input::placeholder { 
     color: $color-black-60 !important;
 }
 
@@ -532,6 +434,51 @@
 
   .file-action-buttons button {
     margin-left: $size12;
+  }
+}
+
+.file-upload-progress {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  margin: $size16 0 2.5em;
+  font-size: 1rem;
+
+  .file-upload-progress-bar {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 1.75em;
+    border: none;
+    border-radius: 0.28571429rem;
+    background: rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+
+    &::-webkit-progress-bar {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    &::-webkit-progress-value {
+      background: var(--file-upload-progress-color);
+      transition: width 0.1s ease, background-color 0.1s ease;
+    }
+
+    &::-moz-progress-bar {
+      background: var(--file-upload-progress-color);
+      transition: width 0.1s ease, background-color 0.1s ease;
+    }
+  }
+
+  .file-upload-progress-value {
+    position: absolute;
+    top: 50%;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.92857143em;
+    font-weight: bold;
+    line-height: 1;
+    margin-top: -0.5em;
+    transform: translateX(calc(-100% - 0.5em));
+    white-space: nowrap;
   }
 }
 
@@ -753,12 +700,15 @@
       padding-bottom: 24px;
       padding-left: 0;
       padding-right: 0;
-      .form-field {
+      margin-top: 0px;
+      .field {
         border-left: none !important;
         margin-left: 0 !important;
         padding-left: 0;
         padding-right: 0;
         .text-input:not(.rolling-info-container .text-input),.selection,.ad-combobox{
+          font-family: Helsinki Grotesk Regular, sans-serif;
+          font-size: $size15;
           max-width: 256px;
         }
       }
@@ -1163,7 +1113,7 @@
     padding-left: $size14;
     padding-right: $size14;
     &:disabled {
-      opacity: 1 !important; // Override semantic-ui
+      opacity: 1 !important;
     }
   }
 

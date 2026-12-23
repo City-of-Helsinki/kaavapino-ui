@@ -1,9 +1,9 @@
 import React, { Component } from 'react'
-import { Dropdown } from 'semantic-ui-react'
 import projectUtils from '../../../utils/projectUtils'
 import { TextInput, Button } from 'hds-react'
 import { withTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
+import CommentActionMenu from './CommentActionMenu'
 import './Comments.scss'
 
 class Comment extends Component {
@@ -77,22 +77,13 @@ class Comment extends Component {
           </div>
           <div className="comment-edit-container">
             {(showEdit || menuOpen) && (
-              <Dropdown
-                pointing="left"
-                icon="setting"
-                onOpen={() => this.setState({ menuOpen: true })}
-                onClose={() => this.setState({ menuOpen: false })}
-                direction="left"
-              >
-                <Dropdown.Menu>
-                  <Dropdown.Item
-                    icon="pencil"
-                    text={t('shoutbox.modify')}
-                    onClick={() => this.setState({ editing: true })}
-                  />
-                  <Dropdown.Item icon="trash" text={t('shoutbox.remove')} onClick={this.handleDelete} />
-                </Dropdown.Menu>
-              </Dropdown>
+              <CommentActionMenu
+                editLabel={t('shoutbox.modify')}
+                deleteLabel={t('shoutbox.remove')}
+                onEdit={() => this.setState({ editing: true })}
+                onDelete={this.handleDelete}
+                onOpenChange={open => this.setState({ menuOpen: open })}
+              />
             )}
           </div>
         </div>

@@ -28,7 +28,6 @@ import CustomFooter from './common/CustomFooter'
 
 import FakeLoginPage from './auth/FakeLogin'
 import Overview from './overview'
-import Terms from './common/Terms'
 import IdleMonitor from './auth/IdleMonitor'
 import { withTranslation } from 'react-i18next'
 class App extends Component {
@@ -140,7 +139,6 @@ class App extends Component {
                   <Overview/>
                 )}
               />
-              <Route exact path="/terms" render={() => <Terms />} />
               <Route
                 exact
                 path="/projects"

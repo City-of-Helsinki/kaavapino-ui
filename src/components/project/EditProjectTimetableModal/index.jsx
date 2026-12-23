@@ -1,7 +1,5 @@
 import React, { Component, createRef } from 'react'
-import ReactDOM from 'react-dom'
 import PropTypes from 'prop-types'
-import { Modal } from 'semantic-ui-react'
 import { reduxForm, getFormSubmitErrors, getFormValues, change } from 'redux-form'
 import { connect } from 'react-redux'
 import { EDIT_PROJECT_TIMETABLE_FORM } from '../../../constants'
@@ -9,7 +7,7 @@ import './styles.scss'
 import { deadlineSectionsSelector } from '../../../selectors/schemaSelector'
 import { withTranslation } from 'react-i18next'
 import { deadlinesSelector,validatedSelector,dateValidationResultSelector,cancelTimetableSaveSelector, validatingTimetableSelector, timelineLockedGroupSelector, suppressTimelineValidationSelector } from '../../../selectors/projectSelector'
-import { Button,IconInfoCircle, LoadingSpinner } from 'hds-react'
+import { Button, Dialog, IconInfoCircle, LoadingSpinner } from 'hds-react'
 import { isEqual } from 'lodash'
 import VisTimelineGroup from '../../ProjectTimeline/VisTimelineGroup.jsx'
 import * as visdata from 'vis-data'
@@ -58,6 +56,19 @@ class EditProjectTimeTableModal extends Component {
     initialize(attributeData)
     this.initializeTimelineState(this.props)
     this.props.dispatch(setTimelineLockedGroup(null));
+    this.focusInitialElement()
+  }
+
+  isTimelineReady = () => !!(this.props.formValues && this.state.groups)
+
+  // Move focus into the dialog once the timeline content has rendered.
+  focusInitialElement = () => {
+    if (this.initialFocusDone || !this.props.open || !this.isTimelineReady()) return
+    const firstFocusableElement = getFocusableElements('edit-project-timetable-modal')[0]
+    if (firstFocusableElement) {
+      firstFocusableElement.focus()
+      this.initialFocusDone = true
+    }
   }
 
   // Returns true if all props required to build the timeline data are available.
@@ -102,6 +113,9 @@ class EditProjectTimeTableModal extends Component {
   }
 
   setBackgroundInert = (isInert) => {
+    // HDS drops its own scroll lock whenever any dialog closes (e.g. a nested ConfirmModal),
+    // so keep the background locked independently while this modal is open.
+    document.documentElement.classList.toggle('edit-project-timetable-scroll-lock', !!isInert);
     const appRoot = document.getElementById('root');
     if (!appRoot) return;
     appRoot.inert = !!isInert;
@@ -120,6 +134,7 @@ class EditProjectTimeTableModal extends Component {
     if (prevProps.open !== this.props.open) {
       this.setBackgroundInert(this.props.open);
     }
+    this.focusInitialElement()
     if (!this.state.groups && this.hasTimelineData(this.props)) {
       this.initializeTimelineState(this.props)
     }
@@ -951,62 +966,63 @@ class EditProjectTimeTableModal extends Component {
   };
 
   render() {
-    const { loading } = this.state
-    const { 
-      attributeData,
-      open, 
-      formValues, 
-      deadlines, 
-      deadlineSections, 
-      t, 
-      formSubmitErrors, 
-      projectPhaseIndex, 
-      currentProject, 
-      allowedToEdit, 
-      isAdmin, 
-      disabledDates, 
-      lomapaivat,
-      dateTypes } = this.props
+    const { open, t } = this.props
 
-    if (!formValues || !this.state.groups) {
-      // Placeholder modal while deps loading
-      return (
-        <>
-          {open && ReactDOM.createPortal(
-            <div className="edit-project-timetable-backdrop" aria-hidden="true" />,
-            document.body
-          )}
-          <Modal
-            size="large"
-            open={open}
-            closeIcon={false}
-            closeOnDocumentClick={false}
-            closeOnDimmerClick={false}
-            className='modal-center-big'
-            id="edit-project-timetable-modal"
-          >
-            <Modal.Header>
-              <IconInfoCircle size="m" aria-hidden="true"/>
-              <h2 className='header-title'>{t('deadlines.modify-timeline')}</h2>
-            </Modal.Header>
-            <Modal.Content>
+    if (!open) {
+      return null
+    }
+
+    const isTimelineReady = this.isTimelineReady()
+
+    return (
+      <Dialog
+        id="edit-project-timetable-modal"
+        aria-labelledby="edit-project-timetable-modal-title"
+        className='modal-center-big'
+        isOpen
+        theme={{ '--overlay-color': 'rgba(0, 0, 0, 0.4)' }}
+      >
+        <div className="header">
+          <IconInfoCircle size="m" aria-hidden="true"/>
+          <h2 id="edit-project-timetable-modal-title" className='header-title'>{t('deadlines.modify-timeline')}</h2>
+        </div>
+        {isTimelineReady ? this.renderTimelineContent() : (
+          <>
+            <div className="content">
               <div className="timeline-loading-container">
                 <LoadingSpinner theme={{ '--spinner-color': '#0000BF' }}>
                   {t('loading')}
                 </LoadingSpinner>
               </div>
-            </Modal.Content>
-            <Modal.Actions>
+            </div>
+            <div className="actions">
               <span className="form-buttons">
                 <Button variant="secondary" onClick={this.handleClose}>
                   {t('common.close')}
                 </Button>
               </span>
-            </Modal.Actions>
-          </Modal>
-        </>
-      )
-    }
+            </div>
+          </>
+        )}
+      </Dialog>
+    )
+  }
+
+  renderTimelineContent = () => {
+    const { loading } = this.state
+    const {
+      attributeData,
+      deadlines,
+      deadlineSections,
+      t,
+      formSubmitErrors,
+      projectPhaseIndex,
+      currentProject,
+      allowedToEdit,
+      isAdmin,
+      disabledDates,
+      lomapaivat,
+      dateTypes } = this.props
 
     // Calculate ongoingPhase, phaseList, and currentPhaseIndex here:
     const ongoingPhase = this.trimPhase(attributeData?.kaavan_vaihe);
@@ -1015,27 +1031,7 @@ class EditProjectTimeTableModal extends Component {
     
     return (
       <>
-      {open && ReactDOM.createPortal(
-        <div className="edit-project-timetable-backdrop" aria-hidden="true" />,
-        document.body
-      )}
-      <Modal
-        size="large"
-        open={open}
-        closeIcon={false}
-        closeOnDocumentClick={false}
-        closeOnDimmerClick={false}
-        className='modal-center-big'
-        id="edit-project-timetable-modal"
-        onMount={() => {
-          getFocusableElements("edit-project-timetable-modal")[0]?.focus();
-        }}
-      >
-        <Modal.Header>
-          <IconInfoCircle size="m" aria-hidden="true"/>
-          <h2 className='header-title'>{t('deadlines.modify-timeline')}</h2>
-        </Modal.Header>
-        <Modal.Content>
+        <div className="content">
             <div className='timeline-group-header'>
               <h3 className='timeline-group-title'>{t('deadlines.timeline-group-header')}</h3>
             </div>
@@ -1071,12 +1067,9 @@ class EditProjectTimeTableModal extends Component {
               button2Text={"Hylkää muutokset"} 
               onButtonPress1={this.handleCancelCancel} 
               onButtonPress2={this.handleContinueCancel}
-              style={"timetable-danger-modal"}
-              buttonStyle1={"secondary"}
-              buttonStyle2={"danger"}
             />
-        </Modal.Content>
-        <Modal.Actions>
+        </div>
+        <div className="actions">
         {allowedToEdit ? (
           <span className="form-buttons">
             <Button
@@ -1100,8 +1093,7 @@ class EditProjectTimeTableModal extends Component {
             </Button>
           </span>
         )}
-        </Modal.Actions>
-      </Modal>
+        </div>
       </>
     )
   }
