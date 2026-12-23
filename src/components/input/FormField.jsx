@@ -266,6 +266,7 @@ const FormField = ({
         className={`field input-container ${isOneLineField ? 'small-margin' : ''} ${
           showError ? 'error' : ''} ${highlightStyle}`}
       >
+        {highlightStyle === "yellow" ? <div className={highlightStyle + " highlight-flag"}>{highlightedTag}</div> : ''}
         {showFieldState && (
           <FieldState
             t={t}
@@ -276,7 +277,6 @@ const FormField = ({
             showStateDropdown={showStateDropdown}
           />
         )}
-        {highlightStyle === "yellow" ? <div className={highlightStyle + " highlight-flag"}>{highlightedTag}</div> : ''}
         {!isOneLineField && !timetableBoolean && (
           <LabelContainerAs className='input-header-container'>
             <div className="input-header">
