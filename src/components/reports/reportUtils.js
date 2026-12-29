@@ -35,17 +35,9 @@ export const parseReport = (headers, csvRows, blockColumn, timeRange) => {
     const dayArraySecond = b.date ? b.date.split('.') : []
 
     if (dayArray.length > 2 && dayArraySecond.length > 2) {
-      const first = new Date()
-      first.setDate(dayArray[0])
       // First month is 0 in date
-      first.setMonth(dayArray[1] - 1)
-      first.setFullYear(dayArray[2])
-
-      const second = new Date()
-      second.setDate(dayArraySecond[0])
-      // First month is 0 in date
-      second.setMonth(dayArraySecond[1] - 1)
-      second.setFullYear(dayArraySecond[2])
+      const first = new Date(dayArray[2], dayArray[1] - 1, dayArray[0])
+      const second = new Date(dayArraySecond[2], dayArraySecond[1] - 1, dayArraySecond[0])
 
       return first < second ? -1 : first > second ? 1 : 0
     }
